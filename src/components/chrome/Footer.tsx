@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ISSUE, SECTIONS, SUBSCRIBE } from "@/content/site";
+import { ISSUE, SECTIONS, BACK_PAGES, SUBSCRIBE } from "@/content/site";
 import { SettingsRow } from "./SettingsRow";
 import { FooterBuggy } from "./FooterBuggy";
 import styles from "./Footer.module.css";
@@ -22,7 +22,7 @@ export function Footer() {
         </div>
         <nav aria-label="Back cover contents" className={styles.links}>
           <ul>
-            {[...SECTIONS, SUBSCRIBE].map((s) => (
+            {[...SECTIONS, BACK_PAGES, SUBSCRIBE].map((s) => (
               <li key={s.href}>
                 <Link href={s.href}>
                   <span className={styles.pg}>p.{s.page}</span> {s.title}

@@ -1,0 +1,192 @@
+/* Printables (N-16). Laid out in millimetres to fit both A4 (210 × 297) and US Letter (216 × 279):
+   the usable area is 190 × 259 mm with 10 mm margins on either paper. */
+@page {
+  margin: 10mm;
+}
+.sheet {
+  width: 190mm;
+  margin: 0 auto;
+  padding: 0;
+  background: #fff;
+  color: #121a2e;
+  font-family: var(--font-sans);
+}
+.page {
+  height: 259mm;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 4mm;
+  break-after: page;
+}
+.page:last-child {
+  break-after: auto;
+}
+.pageHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-pixel);
+  font-size: 7pt;
+}
+.pageFoot {
+  font-size: 7pt;
+  color: #4a5568;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 63mm);
+  grid-auto-rows: 82mm;
+  gap: 0.5mm;
+  align-content: start;
+}
+.card {
+  position: relative;
+  overflow: hidden;
+  border: 0.4mm dashed #999;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.front {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: linear-gradient(160deg, #26325a, #121a2e 65%);
+  color: #f4ecd6;
+  border: 2.4mm solid var(--c);
+}
+.front .top {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.5mm 2mm 0;
+  font-family: var(--font-pixel);
+  font-size: 5pt;
+}
+.front .art {
+  position: relative;
+  overflow: hidden;
+}
+.front .art img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  translate: -50% 0;
+}
+.front .name {
+  padding: 1mm 2mm 2mm;
+  background: #121a2e;
+  border-top: 0.6mm solid #b08d3b;
+}
+.front .name b {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 13pt;
+  line-height: 1;
+  color: #e8c86a;
+}
+.front .name span {
+  font-family: var(--font-lore);
+  font-style: italic;
+  font-size: 8pt;
+}
+.back {
+  display: grid;
+  align-content: start;
+  gap: 1.2mm;
+  padding: 3mm;
+  background: #f4ecd6;
+  border: 2.4mm solid #121a2e;
+  font-size: 6.5pt;
+  line-height: 1.3;
+}
+.back h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 11pt;
+  line-height: 1;
+}
+.back .role {
+  font-family: var(--font-pixel);
+  font-size: 4.6pt;
+  color: #b23a14;
+}
+.grades {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  border: 0.3mm solid #121a2e;
+}
+.grades span {
+  display: grid;
+  font-family: var(--font-pixel);
+  font-size: 4.5pt;
+  padding: 0.8mm 0;
+}
+.grades b {
+  font-size: 8pt;
+  font-weight: 400;
+}
+.quote {
+  font-family: var(--font-lore);
+  font-style: italic;
+  font-size: 7.5pt;
+}
+.stickers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5mm;
+  align-content: start;
+  justify-items: center;
+}
+.sticker {
+  display: grid;
+  place-items: center;
+  width: 42mm;
+  height: 42mm;
+  padding: 3mm;
+  border-radius: 50%;
+  background: #fff;
+  border: 0.4mm dashed #999;
+  box-shadow: 0 0 0 1.6mm #121a2e inset;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.sticker img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.stickerRound img {
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 15%;
+}
+.stickerWide {
+  grid-column: span 2;
+  width: 88mm;
+  height: 30mm;
+  border-radius: 6mm;
+}
+.stickerWide img {
+  width: auto;
+  height: 24mm;
+}
+.label {
+  font-family: var(--font-display);
+  font-size: 18pt;
+  color: #121a2e;
+}
+@media screen {
+  .sheet {
+    margin: 24px auto;
+  }
+  .page {
+    padding: 10mm;
+    width: 190mm;
+    box-sizing: content-box;
+    margin-left: -10mm;
+    box-shadow: 0 4px 20px rgb(0 0 0 / 0.25);
+    margin-bottom: 24px;
+  }
+}

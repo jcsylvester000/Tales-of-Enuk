@@ -1,0 +1,102 @@
+.wrap {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-5);
+  align-items: center;
+}
+.sleeve {
+  padding: 14px;
+  background: rgb(255 255 255 / 0.08);
+  border: 2px solid rgb(255 255 255 / 0.25);
+  border-radius: 6px;
+}
+.disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 22px, #d9dde5 23px 34px, transparent 35px),
+    conic-gradient(from 0deg, #c7ccd6, #f2f4f8, #ff9ad5, #8fe3ff, #fff38a, #c7ccd6, #f2f4f8, #b6a2ff, #c7ccd6);
+  border: 3px solid #1a1d24;
+  box-shadow: var(--shadow-hard);
+  animation: spin 6s linear infinite;
+}
+.wrap[data-loading="y"] .disc {
+  animation-duration: 0.5s;
+}
+.wrap:hover .disc {
+  filter: saturate(1.6) brightness(1.08);
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.hole {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--night);
+  border: 2px solid #1a1d24;
+}
+.print {
+  position: absolute;
+  bottom: 30px;
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  color: var(--night);
+}
+.menu {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1;
+  color: var(--gold);
+}
+.menu button {
+  min-height: 44px;
+  padding: 8px 12px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--parchment);
+  background: var(--ink);
+  border: 2px solid var(--brass);
+  box-shadow: 3px 3px 0 var(--black);
+  text-align: left;
+  cursor: pointer;
+}
+.menu button small {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--text-on-night-muted);
+}
+.menu button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.status {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--glow);
+}
+:global(:root[data-motion="reduced"]) .disc {
+  animation: none;
+}
+@media (max-width: 600px) {
+  .wrap {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .disc {
+    width: 120px;
+    height: 120px;
+  }
+}

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { SECTIONS, SUBSCRIBE, sectionFor } from "@/content/site";
+import { SECTIONS, BACK_PAGES, SUBSCRIBE, sectionFor } from "@/content/site";
 import styles from "./MobileMenu.module.css";
 
 /**
@@ -43,7 +43,7 @@ export function MobileMenu() {
           </button>
         </div>
         <ul className={styles.list}>
-          {[...SECTIONS, SUBSCRIBE].map((s) => (
+          {[...SECTIONS, BACK_PAGES, SUBSCRIBE].map((s) => (
             <li key={s.href}>
               <Link href={s.href} className={styles.item} aria-current={s.href === current?.href ? "page" : undefined}>
                 <span className={styles.page}>{s.page}</span>

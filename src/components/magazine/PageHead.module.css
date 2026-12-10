@@ -1,0 +1,47 @@
+.head {
+  padding: var(--space-7) var(--space-5) var(--space-6);
+  color: var(--night);
+  border-bottom: 4px solid var(--black);
+}
+.night {
+  color: var(--parchment);
+  background: radial-gradient(ellipse at 20% 30%, #2b3a66, var(--ink) 70%);
+  border-bottom-color: var(--brass);
+}
+.inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  gap: var(--space-3);
+}
+.kicker {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--accent);
+}
+.h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(38px, 5.4vw, 76px);
+  line-height: 0.95;
+  color: var(--gold);
+  -webkit-text-stroke: 2px var(--black);
+  paint-order: stroke fill;
+  text-shadow:
+    5px 5px 0 var(--black),
+    9px 9px 0 var(--accent);
+}
+.deck {
+  max-width: 62ch;
+  font-family: var(--font-lore);
+  font-size: 21px;
+  line-height: 1.35;
+}
+@media (max-width: 900px) {
+  .head {
+    padding: var(--space-6) var(--space-4) var(--space-5);
+  }
+  .deck {
+    font-size: 19px;
+  }
+}

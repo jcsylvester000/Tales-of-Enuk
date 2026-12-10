@@ -18,7 +18,7 @@ import { useInView } from "@/lib/useInView";
 import { playBlip } from "@/lib/sound";
 import styles from "./TurnRibbon.module.css";
 
-const START_CT: Record<string, number> = { malakor: 120, lyra: 60, vesper: 150, bardock: 30, behemoth: 90 };
+const START_CT: Record<string, number> = { malakor: 120, lyra: 60, vesper: 150, kaelen: 30, behemoth: 90 };
 const WEIGHTS = Object.keys(RECOIL) as Weight[];
 const BEAT_MS = 1400;
 const SHOW = 8;

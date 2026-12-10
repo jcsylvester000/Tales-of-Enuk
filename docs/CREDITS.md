@@ -4,6 +4,10 @@
 
 All characters, art, names, logos and world content of **ENUK – Tales of Luna** belong to the Enuk studio. They are copied from the game project by `scripts/import-assets.ts` and may not be reused outside this site without permission.
 
+## Music and sound
+
+The sampler-tape tunes (Frostfell Lullaby, Turn Clock Shuffle, Neon Dome Nights) and every UI cue are original, written for this site and synthesised in the browser (`src/lib/chiptune.ts`, `src/lib/sound.ts`). No audio files are used. The game's own soundtrack is not on the site yet: it has no licence entry in the game's ASSETS_AND_CREDITS.md.
+
 ## Fonts
 
 All fonts are self-hosted from the `@fontsource` packages and are licensed under the **SIL Open Font License 1.1** (https://openfontlicense.org). Each licence is in `src/fonts/licenses/`.

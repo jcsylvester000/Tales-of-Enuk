@@ -57,6 +57,16 @@ export const SECTIONS: Section[] = [
   },
 ];
 
+/** The back of the issue: letters, hotline, reviews, contest and printables. Not in the desktop nav rail
+ * (it is full); reached from the contents, the phone menu, the footer and the Media page. */
+export const BACK_PAGES: Section = {
+  href: "/back-pages",
+  label: "Back Pages",
+  title: "The Back Pages",
+  page: "40",
+  blurb: "Letters, the Gyver Hotline, reviews and a contest.",
+};
+
 export const SUBSCRIBE: Section = {
   href: "/subscribe",
   label: "Wishlist",
@@ -75,6 +85,7 @@ export const ISSUE = {
 /** The section a path belongs to, or null for pages outside the issue (e.g. /dev/kit). */
 export function sectionFor(pathname: string): Section | null {
   if (pathname.startsWith(SUBSCRIBE.href)) return SUBSCRIBE;
+  if (pathname.startsWith(BACK_PAGES.href)) return BACK_PAGES;
   // Longest matching prefix wins, so /heroes/lyra maps to Heroes.
   const match = [...SECTIONS]
     .filter((s) => (s.href === "/" ? pathname === "/" : pathname === s.href || pathname.startsWith(s.href + "/")))

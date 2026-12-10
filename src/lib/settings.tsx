@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { setCuesEnabled } from "./sound";
 
 /**
  * Visitor settings (S-08): motion, sound, CRT overlay, 16-bit mode, and whether the title gate was seen.
@@ -94,6 +95,10 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     setSettings(readSettings());
     setReady(true);
   }, []);
+
+  useEffect(() => {
+    setCuesEnabled(ready && settings.sound);
+  }, [ready, settings.sound]);
 
   useEffect(() => {
     if (!ready) return;

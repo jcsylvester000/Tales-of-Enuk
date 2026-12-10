@@ -46,3 +46,6 @@ next-env.d.ts
 
 # private studio documents (story spoilers) — never pushed to the public repo
 /docs/private/
+
+# trailer encodes waiting for the owner's spoiler sign-off (A-06 / D6)
+/media-pending/

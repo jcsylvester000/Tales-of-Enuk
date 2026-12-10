@@ -1,0 +1,171 @@
+.wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  max-width: 640px;
+  margin: 0 auto;
+  filter: drop-shadow(6px 6px 0 var(--black));
+}
+.stub {
+  display: grid;
+  place-items: center;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  gap: 10px;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--parchment);
+  background: var(--ember);
+  border: 3px solid var(--black);
+  border-left: 0;
+}
+.card {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-6) var(--space-5) var(--space-6);
+  color: var(--night);
+  background: repeating-linear-gradient(transparent 0 30px, rgb(47 166 184 / 0.18) 30px 31px), #fffdf5;
+  border: 3px solid var(--black);
+  border-left: 0;
+  transform-origin: 0 100%;
+}
+.perf {
+  position: absolute;
+  left: -2px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: radial-gradient(circle, var(--night) 0 2px, transparent 2.5px) 0 0 / 4px 10px repeat-y;
+}
+.wrap[data-sent="y"] .card {
+  animation: tearOff 900ms steps(9) forwards;
+}
+@keyframes tearOff {
+  0% {
+    clip-path: inset(0);
+  }
+  30% {
+    transform: rotate(-3deg);
+  }
+  100% {
+    transform: translate(140%, -60%) rotate(28deg);
+    opacity: 0;
+  }
+}
+.stamp {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px;
+  background: #fff;
+  border: 2px dashed var(--ember);
+  rotate: 6deg;
+  font-family: var(--font-pixel);
+  font-size: 7px;
+}
+.h {
+  max-width: 14ch;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 0.95;
+}
+.sub {
+  font-family: var(--font-lore);
+  font-size: 18px;
+}
+.field {
+  display: grid;
+  gap: 4px;
+}
+.field span {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--slate);
+}
+.field input,
+.field select {
+  min-height: 44px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 17px;
+  color: var(--night);
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid var(--night);
+}
+.field input[aria-invalid="true"] {
+  border-bottom-color: var(--ember);
+  background: rgb(217 84 43 / 0.08);
+}
+.send {
+  justify-self: start;
+  min-height: 48px;
+  padding: 10px 18px;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: var(--ink);
+  background: var(--gold);
+  border: 3px solid var(--black);
+  box-shadow: 4px 4px 0 var(--black);
+  cursor: pointer;
+}
+.send:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.msg {
+  min-height: 1.5em;
+  font-weight: 700;
+}
+.msg[data-kind="error"] {
+  color: #b23a14;
+}
+.msg[data-kind="closed"] {
+  color: var(--night);
+}
+.msg[data-kind="sent"] {
+  color: #2b6a2b;
+}
+:global(:root[data-motion="reduced"]) .wrap[data-sent="y"] .card {
+  animation: fadeAway 300ms forwards;
+}
+@keyframes fadeAway {
+  to {
+    opacity: 0.25;
+  }
+}
+@media (max-width: 600px) {
+  .wrap {
+    grid-template-columns: 36px 1fr;
+  }
+  .card {
+    padding: var(--space-5) var(--space-4);
+  }
+  .stamp {
+    position: static;
+    justify-self: end;
+    margin-bottom: -40px;
+  }
+}
+.after {
+  position: absolute;
+  inset: 0 0 0 70px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 30px;
+  color: var(--ember);
+  rotate: -8deg;
+  animation: stampIn 400ms steps(4) 700ms both;
+}
+@keyframes stampIn {
+  from {
+    scale: 2;
+    opacity: 0;
+  }
+}

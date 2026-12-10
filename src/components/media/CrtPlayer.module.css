@@ -1,0 +1,200 @@
+.tv {
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+.bezel {
+  padding: 22px 22px 14px;
+  background: linear-gradient(160deg, #3a3f4c, #1c1f27 70%);
+  border: 4px solid var(--black);
+  border-radius: 28px;
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.12),
+    var(--shadow-hard-lg);
+}
+.screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #050608;
+  border-radius: 22px / 34px;
+  box-shadow:
+    inset 0 0 40px rgb(0 0 0 / 0.9),
+    0 0 0 6px #0c0d11;
+}
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+.tv[data-on="y"] .video {
+  animation: powerOn 420ms steps(6);
+}
+@keyframes powerOn {
+  0% {
+    transform: scale(1, 0.01);
+    filter: brightness(4);
+  }
+  60% {
+    transform: scale(1, 1.05);
+  }
+}
+.noTape {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.static {
+  position: absolute;
+  inset: -20%;
+  background-color: #2b2d33;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: 0.6;
+  animation: snow 0.4s steps(4) infinite;
+}
+@keyframes snow {
+  25% {
+    transform: translate(-3%, 2%);
+  }
+  50% {
+    transform: translate(2%, -3%);
+  }
+  75% {
+    transform: translate(-2%, -1%);
+  }
+}
+.noTapeText {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  text-align: center;
+  background: rgb(0 0 0 / 0.7);
+}
+.noTapeText b {
+  font-family: var(--font-pixel);
+  font-size: clamp(16px, 3vw, 28px);
+  font-weight: 400;
+  color: #fff;
+  animation: var(--blink);
+}
+.noTapeText span {
+  font-size: 15px;
+  color: #d8dde8;
+}
+.vhs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-family: var(--font-pixel);
+  color: #fff;
+  text-shadow: 2px 2px 0 #000;
+}
+.tracking {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14%;
+  top: -14%;
+  background: linear-gradient(transparent, rgb(255 255 255 / 0.14) 40%, rgb(255 255 255 / 0.05) 60%, transparent);
+  mix-blend-mode: screen;
+}
+.vhs[data-state="play"] .tracking {
+  animation: roll 3.2s steps(24) infinite;
+}
+@keyframes roll {
+  to {
+    top: 100%;
+  }
+}
+.osdTop {
+  position: absolute;
+  top: 6%;
+  left: 5%;
+  font-size: clamp(10px, 1.6vw, 18px);
+}
+.vhs[data-state="play"] .osdTop {
+  animation: fadeOsd 3s steps(2) forwards;
+}
+@keyframes fadeOsd {
+  to {
+    opacity: 0;
+  }
+}
+.osdBottom {
+  position: absolute;
+  bottom: 18%;
+  right: 5%;
+  font-size: clamp(9px, 1.3vw, 14px);
+}
+.glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgb(255 255 255 / 0.12), transparent 45%),
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.16) 0 1px, transparent 1px 3px);
+  border-radius: inherit;
+}
+.panel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-top: 12px;
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  color: #c9ccd6;
+  margin-right: auto;
+}
+.knob {
+  min-height: 40px;
+  padding: 6px 12px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: #e8ebf2;
+  background: #2a2e38;
+  border: 2px solid #11131a;
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.15);
+  cursor: pointer;
+}
+.led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4a1010;
+}
+.led[data-on="y"] {
+  background: #ff3b30;
+  box-shadow: 0 0 8px #ff3b30;
+}
+.caption {
+  font-family: var(--font-lore);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--text-on-night-muted);
+  text-align: center;
+}
+:global(:root[data-motion="reduced"]) .static,
+:global(:root[data-motion="reduced"]) .tracking,
+:global(:root[data-motion="reduced"]) .video,
+:global(:root[data-motion="reduced"]) .noTapeText b {
+  animation: none !important;
+}
+@media (max-width: 600px) {
+  .bezel {
+    padding: 12px 12px 8px;
+    border-radius: 18px;
+  }
+  .brand {
+    font-size: 12px;
+  }
+}

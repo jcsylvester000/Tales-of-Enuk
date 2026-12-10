@@ -1,5 +1,5 @@
 import type { ElementId } from "./elements";
-import type { HeroSlug } from "./heroes";
+import { heroBySlug, type HeroSlug } from "./heroes";
 
 /* ------------------------------------------------------------------ */
 /* B-01 The Affinity Wheel                                             */
@@ -60,12 +60,16 @@ export interface RibbonUnit {
   foe?: boolean;
 }
 
-/** Hero SPD is each hero's Lv 90 anchor (heroes.ts). The foe's SPD is set for the demo, not taken from data. */
+/**
+ * Hero SPD is read from each hero's Lv 90 anchor in heroes.ts (never copied by hand: an earlier version had
+ * Bardock at Kaelen's 65). The party is the four heroes who join in Chapter II. The foe's SPD is set for the demo.
+ */
+const ribbonHero = (slug: HeroSlug): RibbonUnit => {
+  const h = heroBySlug(slug)!;
+  return { id: slug, name: h.name, spd: h.lv90.spd, img: `${slug}-portrait` };
+};
 export const RIBBON_UNITS: RibbonUnit[] = [
-  { id: "malakor", name: "Malakor", spd: 135, img: "malakor-portrait" },
-  { id: "lyra", name: "Lyra", spd: 114, img: "lyra-portrait" },
-  { id: "vesper", name: "Vesper", spd: 98, img: "vesper-portrait" },
-  { id: "bardock", name: "Bardock", spd: 65, img: "bardock-portrait" },
+  ...(["malakor", "lyra", "vesper", "kaelen"] as HeroSlug[]).map(ribbonHero),
   { id: "behemoth", name: "Ice Behemoth", spd: 90, img: "enemy-ice-behemoth", foe: true },
 ];
 

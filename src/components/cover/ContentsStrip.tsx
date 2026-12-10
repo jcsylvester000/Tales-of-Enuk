@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { SECTIONS, SUBSCRIBE } from "@/content/site";
+import { BACK_PAGES, SECTIONS, SUBSCRIBE } from "@/content/site";
 import styles from "./ContentsStrip.module.css";
 
 /** G-06 "In this issue": the table of contents printed under the cover, on parchment. */
 export function ContentsStrip() {
-  const items = [...SECTIONS.filter((s) => s.href !== "/"), SUBSCRIBE];
+  const items = [...SECTIONS.filter((s) => s.href !== "/"), BACK_PAGES, SUBSCRIBE];
   return (
     <section className={`${styles.strip} tex-paper tex-grain`} aria-labelledby="contents-heading">
       <div className={styles.head}>

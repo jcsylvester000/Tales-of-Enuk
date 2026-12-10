@@ -8,7 +8,18 @@
  */
 let ctx: AudioContext | null = null;
 
-function audio(): AudioContext | null {
+/**
+ * The one gate for UI cues: SettingsProvider keeps it in step with the visitor's sound setting, so a
+ * component can call playBlip() without checking. (Batches 5–6 forgot to check and played cues with
+ * sound off; gating here makes that impossible.) Media the visitor starts on purpose (the cassette deck)
+ * does not use this gate: pressing Play is the opt-in.
+ */
+let cuesOn = false;
+export function setCuesEnabled(on: boolean) {
+  cuesOn = on;
+}
+
+export function audio(): AudioContext | null {
   if (typeof window === "undefined") return null;
   try {
     ctx ??= new (
@@ -39,6 +50,7 @@ function tone(freq: number, start: number, dur: number, type: OscillatorType, ga
 
 /** The "Press Start" chime: a rising arpeggio with a bell-like shimmer. */
 export function playStartChime() {
+  if (!cuesOn) return;
   const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
   notes.forEach((f, i) => {
     tone(f, i * 0.09, 0.9 - i * 0.1, "triangle", 0.16);
@@ -48,11 +60,13 @@ export function playStartChime() {
 
 /** Menu cursor blip. */
 export function playBlip() {
+  if (!cuesOn) return;
   tone(880, 0, 0.06, "square", 0.05);
 }
 
 /** Confirm: two quick rising notes. */
 export function playConfirm() {
+  if (!cuesOn) return;
   tone(660, 0, 0.08, "square", 0.06);
   tone(990, 0.07, 0.12, "square", 0.06);
 }

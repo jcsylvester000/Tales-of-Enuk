@@ -1,0 +1,78 @@
+/* Shared page shells for the Batch 7 pages. */
+.night {
+  color: var(--text-on-night);
+  background: var(--night);
+}
+.paperPage {
+  color: var(--night);
+}
+.block {
+  padding: var(--space-7) var(--space-5);
+  border-bottom: 4px solid var(--black);
+}
+.block > * {
+  max-width: 1180px;
+  margin-inline: auto;
+}
+.paper {
+  color: var(--night);
+}
+.h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1;
+  margin-bottom: var(--space-4);
+  color: var(--gold);
+  text-shadow: 3px 3px 0 var(--black);
+}
+.paper .h2 {
+  color: var(--night);
+  text-shadow: 3px 3px 0 var(--brass);
+}
+.lede {
+  max-width: 64ch;
+  font-family: var(--font-lore);
+  font-size: 20px;
+  line-height: 1.4;
+  margin-bottom: var(--space-5);
+}
+.ads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: var(--space-6);
+}
+.two {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+.note {
+  font-size: 14px;
+  color: var(--text-on-night-muted);
+}
+.paper .note {
+  color: var(--slate);
+}
+@media (max-width: 900px) {
+  .block {
+    padding: var(--space-6) var(--space-4);
+  }
+  .ads,
+  .two {
+    grid-template-columns: 1fr;
+  }
+}
+.more {
+  display: inline-block;
+  min-height: 44px;
+  padding: 12px 16px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--gold);
+  border: 3px solid var(--black);
+  box-shadow: 4px 4px 0 var(--black);
+}

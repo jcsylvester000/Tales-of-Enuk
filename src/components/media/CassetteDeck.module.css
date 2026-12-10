@@ -1,0 +1,140 @@
+.deck {
+  display: grid;
+  gap: var(--space-3);
+}
+.tape {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px 14px;
+  background: linear-gradient(#e9e4d6, #cfc8b3);
+  border: 4px solid var(--black);
+  border-radius: 12px;
+  box-shadow: var(--shadow-hard);
+}
+.label {
+  padding: 6px 10px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  line-height: 1.4;
+  color: var(--night);
+  background: repeating-linear-gradient(transparent 0 14px, rgb(31 42 68 / 0.15) 14px 15px), #fffdf5;
+  border-top: 6px solid var(--ember);
+}
+.label b {
+  color: var(--ember);
+  font-weight: 400;
+}
+.window {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 70px;
+  margin: 0 18%;
+  background: #2b241c;
+  border: 3px solid #111;
+  border-radius: 36px;
+}
+.reel {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background:
+    conic-gradient(
+      #f4ecd6 0 20deg,
+      transparent 20deg 60deg,
+      #f4ecd6 60deg 80deg,
+      transparent 80deg 120deg,
+      #f4ecd6 120deg 140deg,
+      transparent 140deg 180deg,
+      #f4ecd6 180deg 200deg,
+      transparent 200deg 240deg,
+      #f4ecd6 240deg 260deg,
+      transparent 260deg 300deg,
+      #f4ecd6 300deg 320deg,
+      transparent 320deg
+    ),
+    radial-gradient(circle, #f4ecd6 0 8px, #4a3a28 9px 100%);
+  border: 3px solid #111;
+}
+.left {
+  box-shadow: 0 0 0 10px #3d2f20;
+}
+.deck[data-playing="y"] .reel {
+  animation: spin 1.2s steps(8) infinite;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.vu {
+  display: flex;
+  gap: 3px;
+  justify-content: center;
+}
+.vu i {
+  width: 10px;
+  height: 8px;
+  background: #5a5244;
+}
+.vu i[data-on="y"] {
+  background: var(--el-earth);
+}
+.vu i:nth-child(n + 8)[data-on="y"] {
+  background: var(--ember);
+}
+.keys {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.keys button {
+  min-width: 56px;
+  min-height: 44px;
+  padding: 6px 10px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: #e8ebf2;
+  background: linear-gradient(#4a4f5c, #2a2e38);
+  border: 2px solid #111;
+  box-shadow: 0 4px 0 #111;
+  cursor: pointer;
+}
+.keys button:active {
+  translate: 0 3px;
+  box-shadow: 0 1px 0 #111;
+}
+.keys .main {
+  min-width: 110px;
+  color: var(--ink);
+  background: linear-gradient(var(--gold), var(--brass));
+}
+.list {
+  margin: 0;
+  padding: 0 0 0 1.4em;
+  display: grid;
+  gap: 2px;
+  font-size: 15px;
+}
+.list button {
+  padding: 4px 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline dotted;
+}
+.list li[aria-current="true"] button {
+  color: var(--gold);
+  font-weight: 800;
+}
+.status {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--text-on-night-muted);
+}
+:global(:root[data-motion="reduced"]) .deck[data-playing="y"] .reel {
+  animation: none;
+}

@@ -1,12 +1,50 @@
 # Changelog
 
+## Batch 7 — Gallery, Codex, Media, Subscribe, 404 and the back pages (2026-12-11)
+
+Checklist tasks: M-01 to M-07, M-09, A-07, N-11 to N-18; A-06 and A-09 are done on our side and wait for the owner's sign-off. M-10 is the owner's review.
+
+- **Gallery** (`/gallery`, M-01 to M-03): `content/gallery.ts` lists the ten "None"-labelled pieces with written alt text. `Coverflow` is an Embla carousel whose slides tilt in 3D as it scrolls (AN-26). You can drag, swipe, use the arrows, the dots or the arrow keys, and filter to Wallpapers or Posters; it uses carousel and slide roles. `UnfoldLightbox` is a native `<dialog>` (focus stays inside, Esc closes) where the poster unfolds along four creases (AN-27), with a full-size download. **Change from the plan:** the plan asked for 4K and phone-size downloads, but the source art is 1672 × 941, so there is one full-size download and no upscaling.
+- **Talen Codex** (`/codex`, M-04, A-09): eight glyphs drawn as SVG strokes. SEAL, LIGHT, TIME, ANCHOR and GIVER come from the canon seed set (concepts only; the readings and uses in the design doc are left out because some give the story away). FIRE, ICE and EARTH are new drafts. In "Decode the Talen" you drag a glyph to its meaning, or pick a glyph and then a word (keyboard, tap). A right answer draws the glyph in light with sparks (AN-28); a wrong one shakes. Progress is saved (`enuk.codex.v1`). The glyph sheet for the owner's approval is in the studio docs.
+- **Media** (`/media`, M-05, M-06, N-12, N-18):
+  - The trailer sits in a CRT television with a switchable VHS overlay: tracking band, "PLAY ▶" display and tape counter (AN-29, AN-45). It has captions on by default and never autoplays.
+  - The trailer stays **off the site** until the owner decides on the spoiler review (A-06/D6); until then the set shows "NO TAPE". Encodes are ready but git-ignored in `media-pending/` (MP4 14.3 MB, WebM 14.5 MB, poster, captions).
+  - The free demo disc spins with a rainbow sheen and "loads" the trailer or the tape (AN-42).
+  - The sampler cassette plays three original chiptunes made in the browser (`src/lib/chiptune.ts`); its reels turn only while playing (AN-30). The game's soundtrack is not used because it has no licence entry.
+- **Subscribe** (`/subscribe`, M-07): a tear-out postcard with email validation and clear success and error messages. It tears off and flies away on success (AN-33). No provider is chosen yet (D5): with `NEXT_PUBLIC_SIGNUP_ENDPOINT` set it POSTs there; without it, it tells the visitor nothing was sent. There is also a "Wishlist: coming soon" note (D4).
+- **Game Over 404** (`app/not-found.tsx`, M-09, AN-34): "Continue?" counts down from 9 to the cover. "Yes" goes at once, and "Stay here" stops the timer. Real 404 status.
+- **The Back Pages** (`/back-pages`, page 40; in the contents, footer and phone menu, not in the full desktop rail):
+  - The Mailbag (N-13): four in-world letters, labelled as fiction.
+  - The Gyver Hotline (N-14): the fictional number 555-0142 and five tips from the game's journal and dungeon data.
+  - Hero reviews (N-15): Bardock, Cera and Syd rate in-world things in the voices from the Character Sheets, with no scores for the game.
+  - An in-world joke contest (N-17, D9).
+  - Printable trading cards and a sticker sheet (N-16): PDFs in A4 and US Letter rendered by `npm run print-pdfs`. Card backs are mirrored for double-sided printing.
+- **In-world ads** (N-11): Haldor's Frost-Forge, Marta's Trading Post, Scrap-Forge Turbo Kits, Ironwood Watch and the Neo-Luxor Arena. Each is marked as an in-world ad, not a real product, and they are spread over the gallery, media and back pages.
+- **Shared:** `PageHead` (feature opener) and `app/pages.module.css`. Printing any page drops the site chrome.
+- **Fixes to earlier batches:**
+  - UI sounds played even with sound off on the World, Battle and Bestiary pages; components called `playBlip()` without checking the setting. The sound gate now lives inside `src/lib/sound.ts` and SettingsProvider keeps it in step, so no component can forget.
+  - The turn ribbon had Bardock with Kaelen's SPD (65; Bardock's is 50, and he joins in Chapter III). The party is now the four Chapter II heroes, with SPD read from `heroes.ts` instead of typed in.
+- **Performance fix:** the fold-out viewer first ran at 23 fps on desktop. Removing the backdrop blur and the brightness animation on the panels brought it to 60.
+- Tests: 74 pass, 6 skipped by design (new `tests/extras.spec.ts`: gallery filters, arrows, dialog and download; codex keyboard placement, wrong answer and persistence; media with no trailer and the tape deck playing and pausing; subscribe validation and its honest "not open" message; 404 status, stoppable countdown and Yes link; back-page labels, the 555 number and the PDFs; no sideways scroll).
+
+### Measurements (headless Chrome, no GPU)
+
+| Page / action               | Setup          | FPS       | Worst frame |
+| --------------------------- | -------------- | --------- | ----------- |
+| /gallery coverflow, 5 moves | 1440×900       | 60.3      | 17 ms       |
+| /gallery unfold (after fix) | 1440×900       | 59.8–60.0 | 33 ms       |
+| /media TV + disc + tape     | 1440×900       | 60.0      | 33 ms       |
+| /gallery coverflow, 5 moves | 412 px, CPU ×4 | 59.3      | 50 ms       |
+| /gallery unfold             | 412 px, CPU ×4 | 59.5      | 67 ms       |
+| /media TV + disc + tape     | 412 px, CPU ×4 | 60.3      | 17 ms       |
+
 ## Batch 6 — Battle Guide and Bestiary (2026-12-11)
 
 Checklist tasks: B-01 to B-07 (B-08 is the owner's review).
 
 - **Rules as data** (`src/content/battle.ts`): `multiplier()` is a line-for-line port of the game's `Elements.multiplier()` (`core/systems/elements.gd`, DEC-007): Fire ▶ Ice ▶ Earth ▶ Fire at 2× (½× the other way), Light ⇄ Shadow 2×, Aether and Physical 1×. The turn rules (`TURN_COST` 1000; recoil 0 / 200 / 500 / 900; `nextActor`, `predictOrder`) are ported from `core/systems/battle_rules.gd`.
 - **Affinity Wheel** (`AffinityWheel`, B-01, AN-22): five slices around an Aether hub. Choosing an element pops its slice, spins it to the top, and draws its arrows (gold = it deals 2×, red = it takes 2×). A readout states the four relationships, and a 7 × 7 damage chart is generated from the same function. The test checks all 49 cells against a table written separately from `elements.gd`.
-- **Turn ribbon** (`TurnRibbon`, B-02, AN-23): a live CTB demo with Malakor, Lyra, Vesper and Bardock (their Lv 90 SPD) against an Ice Behemoth. The foe's SPD is set for the demo, and the page says so. It shows the acting unit, the next 8 turns and a clock bar per unit. Visitors pick the heroes' move weight (Quick / Standard / Heavy / Ultimate) and watch the queue reshuffle. It runs only while on screen and never plays by itself under reduced motion (Next turn button). **Change from the plan:** the plan's "Stun" button was replaced by the move weights, because the battle rules have no stun or delay; recoil is the real mechanic.
+- **Turn ribbon** (`TurnRibbon`, B-02, AN-23): a live CTB demo with the four Chapter II heroes, Malakor, Lyra, Vesper and Kaelen (their Lv 90 SPD; corrected in Batch 7 from Bardock, whose SPD had been copied wrong) against an Ice Behemoth. The foe's SPD is set for the demo, and the page says so. It shows the acting unit, the next 8 turns and a clock bar per unit. Visitors pick the heroes' move weight (Quick / Standard / Heavy / Ultimate) and watch the queue reshuffle. It runs only while on screen and never plays by itself under reduced motion (Next turn button). **Change from the plan:** the plan's "Stun" button was replaced by the move weights, because the battle rules have no stun or delay; recoil is the real mechanic.
 - **Tech cards** (`TechCards`, B-03, AN-24): Chrono Flash (Malakor + Lyra) and Siege Barrage (Bardock + Cera) play their real Tech animations. The import script's `move-reel` kind now also composites a Tech from `data/battle/move_packages.json` `techs` (both heroes, offset by their stage position, plus the effects layer). A holo foil follows the pointer. A locked Triple card shows "? ? ?".
 - **Power Tips** (B-04): five tips, each with a source note in `battle.ts` naming the code or data it restates.
 - **Monster Manual** (`/bestiary`, `src/content/enemies.ts`, B-05, B-06, AN-25): 13 Frostfell foes plus the Glacial Fissure boss (Chapter II), taken from the game's journal (`data/lore/journal.json`, Bestiary entries unlocked at the start or in Chapter II): name, family, habitat, element, weakness, level, rarity, abilities and the opening lines of each entry. Cards start as silhouettes ("? ? ?") and flip with a flash to the art and entry. They work by keyboard and tap, reveals are remembered in this browser (`enuk.bestiary.v1`), and there are Reveal all and Hide all buttons. Left out: foes tied to later story beats, the Iron Vault, later regions and later bosses. Glacial Cinder and Rime Crawler are left out because their art files in the game are almost empty (1.9 % and 0.7 % opaque pixels).

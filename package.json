@@ -10,7 +10,8 @@
     "assets": "tsx scripts/import-assets.ts",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "print-pdfs": "tsx scripts/print-pdfs.ts"
   },
   "dependencies": {
     "embla-carousel-react": "8.6.0",

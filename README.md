@@ -20,15 +20,16 @@ Open `/dev/kit` to see every component and state: tokens, type, textures, button
 
 ## Scripts
 
-| Command                       | What it does                                       |
-| ----------------------------- | -------------------------------------------------- |
-| `npm run dev`                 | Development server                                 |
-| `npm run build` / `npm start` | Production build / serve it                        |
-| `npm run lint`                | ESLint                                             |
-| `npm run typecheck`           | TypeScript check                                   |
-| `npm run format`              | Prettier                                           |
-| `npm run assets`              | Re-import art from the game folder (see below)     |
-| `npm run test:e2e`            | Playwright smoke tests (run `npm run build` first) |
+| Command                       | What it does                                                                                         |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `npm run dev`                 | Development server                                                                                   |
+| `npm run build` / `npm start` | Production build / serve it                                                                          |
+| `npm run lint`                | ESLint                                                                                               |
+| `npm run typecheck`           | TypeScript check                                                                                     |
+| `npm run format`              | Prettier                                                                                             |
+| `npm run assets`              | Re-import art from the game folder (see below)                                                       |
+| `npm run test:e2e`            | Playwright smoke tests (run `npm run build` first)                                                   |
+| `npm run print-pdfs`          | Re-render the printable cards and stickers to `public/print/` (needs `next start`; set `PRINT_BASE`) |
 
 First time running tests: `npx playwright install chromium`.
 
@@ -62,3 +63,8 @@ docs/               changelog, credits, motion register (docs/private/ is git-ig
 - No story spoilers past the early chapters, no real magazine trademarks, no invented reviews or quotes.
 
 © The Enuk studio. All game art and names are the property of their owners; see `docs/CREDITS.md`.
+
+## Trailer and sign-up (waiting on decisions)
+
+- **Trailer:** the encodes sit in the git-ignored `media-pending/` folder until the owner signs off the spoiler review (decision D6). To publish: move the four files into `public/media/` and set `TRAILER_APPROVED = true` in `src/content/media.ts`.
+- **Sign-up:** no provider is wired yet (decision D5). Set `NEXT_PUBLIC_SIGNUP_ENDPOINT` to a URL that accepts a JSON POST `{ email, hero }`, and the tear-out card will use it. Until then it tells visitors that nothing was sent.

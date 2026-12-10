@@ -1,0 +1,244 @@
+/* ---------- glyph (AN-28) ---------- */
+.glyph {
+  display: block;
+  overflow: visible;
+}
+.glyph path {
+  fill: none;
+  stroke: var(--parchment);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.glyph[data-lit="y"] path {
+  stroke: var(--glow-hot, #bff6ff);
+  filter: drop-shadow(0 0 4px var(--glow)) drop-shadow(0 0 10px var(--glow));
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: light 520ms steps(8) forwards;
+}
+@keyframes light {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- game ---------- */
+.game {
+  display: grid;
+  gap: var(--space-5);
+}
+.status {
+  min-height: 2.8em;
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-lore);
+  font-size: 20px;
+  color: var(--parchment);
+  background: var(--ink);
+  border: 3px solid var(--brass);
+  box-shadow: var(--shadow-hard);
+}
+.pool {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 112px;
+}
+.empty {
+  align-self: center;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--slate);
+}
+.tile {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  background: radial-gradient(circle at 50% 40%, #2a3a66, #121a2e 75%);
+  border: 3px solid var(--brass);
+  box-shadow: 4px 4px 0 var(--black);
+  cursor: grab;
+  animation: deal 300ms steps(4) both;
+}
+@keyframes deal {
+  from {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+.tile[aria-pressed="true"] {
+  border-color: var(--glow);
+  box-shadow:
+    0 0 0 3px var(--glow),
+    4px 4px 0 var(--black);
+  translate: 0 -4px;
+}
+.tile[aria-pressed="true"] .glyph path {
+  stroke: var(--gold);
+}
+.slots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+.slot {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: var(--space-3) var(--space-2) var(--space-4);
+  color: var(--night);
+  background: var(--parchment);
+  border: 3px dashed var(--night);
+  cursor: pointer;
+}
+.slot:disabled {
+  cursor: default;
+}
+.slot:not(:disabled):hover {
+  border-style: solid;
+  background: #fff8e0;
+}
+.slot[data-ok="y"] {
+  border-style: solid;
+  border-color: var(--glow);
+  background: var(--ink);
+  color: var(--parchment);
+}
+.slot[data-miss="y"] {
+  border-color: var(--ember);
+  animation: shake 400ms steps(6);
+}
+@keyframes shake {
+  25% {
+    translate: -6px 0;
+  }
+  50% {
+    translate: 6px 0;
+  }
+  75% {
+    translate: -3px 0;
+  }
+}
+.slotGlyph {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+}
+.q {
+  font-family: var(--font-display);
+  font-size: 40px;
+  color: rgb(31 42 68 / 0.3);
+}
+.word {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1;
+}
+.sparks {
+  position: absolute;
+  inset: -10px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, var(--gold) 0 2px, transparent 3px) 10% 20% / 12px 12px no-repeat,
+    radial-gradient(circle, var(--glow) 0 2px, transparent 3px) 85% 15% / 12px 12px no-repeat,
+    radial-gradient(circle, var(--gold) 0 2px, transparent 3px) 90% 80% / 12px 12px no-repeat,
+    radial-gradient(circle, var(--glow) 0 2px, transparent 3px) 15% 85% / 12px 12px no-repeat;
+  animation: sparks 700ms steps(7) forwards;
+}
+@keyframes sparks {
+  from {
+    scale: 0.4;
+    opacity: 1;
+  }
+  to {
+    scale: 1.4;
+    opacity: 0;
+  }
+}
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+}
+.foot button {
+  min-height: 40px;
+  padding: 6px 10px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--night);
+  background: transparent;
+  border: 2px solid var(--night);
+  cursor: pointer;
+}
+.foot button:disabled {
+  opacity: 0.4;
+}
+.win {
+  justify-self: center;
+  font-family: var(--font-display);
+  font-size: 40px;
+  color: var(--gold);
+  text-shadow:
+    3px 3px 0 var(--night),
+    0 0 20px var(--glow);
+  animation: var(--blink);
+}
+
+/* ---------- glyph sheet ---------- */
+.sheet {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+.sheet li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: var(--space-4) var(--space-2);
+  background: var(--ink);
+  border: 2px solid var(--brass);
+  color: var(--parchment);
+}
+
+:global(:root[data-motion="reduced"]) .glyph[data-lit="y"] path {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+:global(:root[data-motion="reduced"]) .tile,
+:global(:root[data-motion="reduced"]) .slot[data-miss="y"],
+:global(:root[data-motion="reduced"]) .sparks,
+:global(:root[data-motion="reduced"]) .win {
+  animation: none;
+}
+:global(:root[data-motion="reduced"]) .sparks {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .slots,
+  .sheet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tile {
+    width: 76px;
+    height: 76px;
+  }
+  .tile svg {
+    width: 54px;
+    height: 54px;
+  }
+}

@@ -130,3 +130,17 @@
   filter: url("#enuk-16bit");
   image-rendering: pixelated;
 }
+
+/* Printing any page drops the site chrome (nav, footer, folio, overlays); used by the printables (N-16). */
+@media print {
+  body > :not(main) {
+    display: none !important;
+  }
+  :root {
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+}
