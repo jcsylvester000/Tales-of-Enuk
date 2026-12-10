@@ -1,0 +1,637 @@
+{
+  "logo": {
+    "id": "logo",
+    "src": "/assets/brand/logo.webp",
+    "width": 1494,
+    "height": 1004
+  },
+  "mark": {
+    "id": "mark",
+    "src": "/assets/brand/mark.png",
+    "width": 486,
+    "height": 466
+  },
+  "title-screen": {
+    "id": "title-screen",
+    "src": "/assets/backgrounds/title-screen.webp",
+    "width": 1672,
+    "height": 941
+  },
+  "wp01-sealing-of-the-clock": {
+    "id": "wp01-sealing-of-the-clock",
+    "src": "/assets/gallery/wp01-sealing-of-the-clock.webp",
+    "width": 1672,
+    "height": 941,
+    "title": "The Sealing of the Gyver Clock",
+    "download": "/assets/gallery/wp01-sealing-of-the-clock-download.jpg"
+  },
+  "wp02-frostfell-first-snow": {
+    "id": "wp02-frostfell-first-snow",
+    "src": "/assets/gallery/wp02-frostfell-first-snow.webp",
+    "width": 1672,
+    "height": 941,
+    "title": "Frostfell Post, the First Snow",
+    "download": "/assets/gallery/wp02-frostfell-first-snow-download.jpg"
+  },
+  "wp03-glacial-fissure": {
+    "id": "wp03-glacial-fissure",
+    "src": "/assets/gallery/wp03-glacial-fissure.webp",
+    "width": 1672,
+    "height": 941,
+    "title": "The Glacial Fissure",
+    "download": "/assets/gallery/wp03-glacial-fissure-download.jpg"
+  },
+  "wp05-siege-of-ironwood-watch": {
+    "id": "wp05-siege-of-ironwood-watch",
+    "src": "/assets/gallery/wp05-siege-of-ironwood-watch.webp",
+    "width": 1672,
+    "height": 941,
+    "title": "The Siege of Ironwood Watch",
+    "download": "/assets/gallery/wp05-siege-of-ironwood-watch-download.jpg"
+  },
+  "wp06-neo-luxor-at-dusk": {
+    "id": "wp06-neo-luxor-at-dusk",
+    "src": "/assets/gallery/wp06-neo-luxor-at-dusk.webp",
+    "width": 1672,
+    "height": 941,
+    "title": "Neo-Luxor at Dusk",
+    "download": "/assets/gallery/wp06-neo-luxor-at-dusk-download.jpg"
+  },
+  "p11-stand-by-me": {
+    "id": "p11-stand-by-me",
+    "src": "/assets/gallery/p11-stand-by-me.webp",
+    "width": 1672,
+    "height": 941,
+    "title": "Stand By Me",
+    "download": "/assets/gallery/p11-stand-by-me-download.jpg"
+  },
+  "p12-outrun-the-glass-storm": {
+    "id": "p12-outrun-the-glass-storm",
+    "src": "/assets/gallery/p12-outrun-the-glass-storm.webp",
+    "width": 1672,
+    "height": 941,
+    "title": "Outrun the Glass Storm",
+    "download": "/assets/gallery/p12-outrun-the-glass-storm-download.jpg"
+  },
+  "p14-harpoon-run": {
+    "id": "p14-harpoon-run",
+    "src": "/assets/gallery/p14-harpoon-run.webp",
+    "width": 1672,
+    "height": 941,
+    "title": "Harpoon Run",
+    "download": "/assets/gallery/p14-harpoon-run-download.jpg"
+  },
+  "p17-graveyard-of-titans": {
+    "id": "p17-graveyard-of-titans",
+    "src": "/assets/gallery/p17-graveyard-of-titans.webp",
+    "width": 1672,
+    "height": 941,
+    "title": "Graveyard of Titans",
+    "download": "/assets/gallery/p17-graveyard-of-titans-download.jpg"
+  },
+  "p22-airstrike-on-the-raider-column": {
+    "id": "p22-airstrike-on-the-raider-column",
+    "src": "/assets/gallery/p22-airstrike-on-the-raider-column.webp",
+    "width": 1672,
+    "height": 941,
+    "title": "Airstrike on the Raider Column",
+    "download": "/assets/gallery/p22-airstrike-on-the-raider-column-download.jpg"
+  },
+  "malakor-full": {
+    "id": "malakor-full",
+    "src": "/assets/heroes/malakor-full.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  "malakor-portrait": {
+    "id": "malakor-portrait",
+    "src": "/assets/heroes/malakor-portrait.webp",
+    "width": 512,
+    "height": 600
+  },
+  "malakor-px-idle": {
+    "id": "malakor-px-idle",
+    "src": "/assets/pixel/malakor-idle.png",
+    "width": 72,
+    "height": 88,
+    "frames": 1,
+    "frameW": 72,
+    "frameH": 88,
+    "cols": 1,
+    "rows": 1
+  },
+  "lyra-full": {
+    "id": "lyra-full",
+    "src": "/assets/heroes/lyra-full.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  "lyra-portrait": {
+    "id": "lyra-portrait",
+    "src": "/assets/heroes/lyra-portrait.webp",
+    "width": 512,
+    "height": 601
+  },
+  "lyra-px-idle": {
+    "id": "lyra-px-idle",
+    "src": "/assets/pixel/lyra-idle.png",
+    "width": 576,
+    "height": 88,
+    "frames": 8,
+    "frameW": 72,
+    "frameH": 88,
+    "cols": 8,
+    "rows": 1
+  },
+  "kaelen-full": {
+    "id": "kaelen-full",
+    "src": "/assets/heroes/kaelen-full.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  "kaelen-portrait": {
+    "id": "kaelen-portrait",
+    "src": "/assets/heroes/kaelen-portrait.webp",
+    "width": 512,
+    "height": 601
+  },
+  "kaelen-px-idle": {
+    "id": "kaelen-px-idle",
+    "src": "/assets/pixel/kaelen-idle.png",
+    "width": 576,
+    "height": 88,
+    "frames": 8,
+    "frameW": 72,
+    "frameH": 88,
+    "cols": 8,
+    "rows": 1
+  },
+  "cera-full": {
+    "id": "cera-full",
+    "src": "/assets/heroes/cera-full.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  "cera-portrait": {
+    "id": "cera-portrait",
+    "src": "/assets/heroes/cera-portrait.webp",
+    "width": 512,
+    "height": 600
+  },
+  "cera-px-idle": {
+    "id": "cera-px-idle",
+    "src": "/assets/pixel/cera-idle.png",
+    "width": 576,
+    "height": 88,
+    "frames": 8,
+    "frameW": 72,
+    "frameH": 88,
+    "cols": 8,
+    "rows": 1
+  },
+  "bardock-full": {
+    "id": "bardock-full",
+    "src": "/assets/heroes/bardock-full.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  "bardock-portrait": {
+    "id": "bardock-portrait",
+    "src": "/assets/heroes/bardock-portrait.webp",
+    "width": 512,
+    "height": 600
+  },
+  "bardock-px-idle": {
+    "id": "bardock-px-idle",
+    "src": "/assets/pixel/bardock-idle.png",
+    "width": 576,
+    "height": 88,
+    "frames": 8,
+    "frameW": 72,
+    "frameH": 88,
+    "cols": 8,
+    "rows": 1
+  },
+  "syd-full": {
+    "id": "syd-full",
+    "src": "/assets/heroes/syd-full.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  "syd-portrait": {
+    "id": "syd-portrait",
+    "src": "/assets/heroes/syd-portrait.webp",
+    "width": 512,
+    "height": 600
+  },
+  "syd-px-idle": {
+    "id": "syd-px-idle",
+    "src": "/assets/pixel/syd-idle.png",
+    "width": 576,
+    "height": 88,
+    "frames": 8,
+    "frameW": 72,
+    "frameH": 88,
+    "cols": 8,
+    "rows": 1
+  },
+  "vesper-full": {
+    "id": "vesper-full",
+    "src": "/assets/heroes/vesper-full.webp",
+    "width": 1024,
+    "height": 1536
+  },
+  "vesper-portrait": {
+    "id": "vesper-portrait",
+    "src": "/assets/heroes/vesper-portrait.webp",
+    "width": 512,
+    "height": 601
+  },
+  "vesper-px-idle": {
+    "id": "vesper-px-idle",
+    "src": "/assets/pixel/vesper-idle.png",
+    "width": 576,
+    "height": 88,
+    "frames": 8,
+    "frameW": 72,
+    "frameH": 88,
+    "cols": 8,
+    "rows": 1
+  },
+  "malakor-px-walk": {
+    "id": "malakor-px-walk",
+    "src": "/assets/pixel/malakor-walk.png",
+    "width": 256,
+    "height": 256,
+    "cols": 4,
+    "rows": 4,
+    "frameW": 64,
+    "frameH": 64,
+    "frames": 16
+  },
+  "malakor-px-side": {
+    "id": "malakor-px-side",
+    "src": "/assets/pixel/malakor-side.png",
+    "width": 384,
+    "height": 64,
+    "cols": 6,
+    "rows": 1,
+    "frameW": 64,
+    "frameH": 64,
+    "frames": 6
+  },
+  "lyra-px": {
+    "id": "lyra-px",
+    "src": "/assets/pixel/lyra.png",
+    "width": 160,
+    "height": 240
+  },
+  "world-map": {
+    "id": "world-map",
+    "src": "/assets/world/world-map.webp",
+    "width": 1254,
+    "height": 1254
+  },
+  "frostfell-crest": {
+    "id": "frostfell-crest",
+    "src": "/assets/world/crests/frostfell.webp",
+    "width": 512,
+    "height": 512
+  },
+  "frostfell-banner": {
+    "id": "frostfell-banner",
+    "src": "/assets/world/banners/frostfell.webp",
+    "width": 768,
+    "height": 256
+  },
+  "ironwood-crest": {
+    "id": "ironwood-crest",
+    "src": "/assets/world/crests/ironwood.webp",
+    "width": 512,
+    "height": 512
+  },
+  "ironwood-banner": {
+    "id": "ironwood-banner",
+    "src": "/assets/world/banners/ironwood.webp",
+    "width": 768,
+    "height": 256
+  },
+  "kaeltora-crest": {
+    "id": "kaeltora-crest",
+    "src": "/assets/world/crests/kaeltora.webp",
+    "width": 512,
+    "height": 512
+  },
+  "kaeltora-banner": {
+    "id": "kaeltora-banner",
+    "src": "/assets/world/banners/kaeltora.webp",
+    "width": 768,
+    "height": 256
+  },
+  "luxor-crest": {
+    "id": "luxor-crest",
+    "src": "/assets/world/crests/luxor.webp",
+    "width": 512,
+    "height": 512
+  },
+  "luxor-banner": {
+    "id": "luxor-banner",
+    "src": "/assets/world/banners/luxor.webp",
+    "width": 768,
+    "height": 256
+  },
+  "solitude-crest": {
+    "id": "solitude-crest",
+    "src": "/assets/world/crests/solitude.webp",
+    "width": 512,
+    "height": 512
+  },
+  "solitude-banner": {
+    "id": "solitude-banner",
+    "src": "/assets/world/banners/solitude.webp",
+    "width": 768,
+    "height": 256
+  },
+  "stonehaven-crest": {
+    "id": "stonehaven-crest",
+    "src": "/assets/world/crests/stonehaven.webp",
+    "width": 512,
+    "height": 512
+  },
+  "stonehaven-banner": {
+    "id": "stonehaven-banner",
+    "src": "/assets/world/banners/stonehaven.webp",
+    "width": 768,
+    "height": 256
+  },
+  "vagris-crest": {
+    "id": "vagris-crest",
+    "src": "/assets/world/crests/vagris.webp",
+    "width": 512,
+    "height": 512
+  },
+  "vagris-banner": {
+    "id": "vagris-banner",
+    "src": "/assets/world/banners/vagris.webp",
+    "width": 768,
+    "height": 256
+  },
+  "frostfell-bg": {
+    "id": "frostfell-bg",
+    "src": "/assets/world/parallax/frostfell-bg.webp",
+    "width": 1672,
+    "height": 941
+  },
+  "frostfell-mid": {
+    "id": "frostfell-mid",
+    "src": "/assets/world/parallax/frostfell-mid.webp",
+    "width": 1672,
+    "height": 941
+  },
+  "frostfell-fg": {
+    "id": "frostfell-fg",
+    "src": "/assets/world/parallax/frostfell-fg.webp",
+    "width": 1672,
+    "height": 941
+  },
+  "ironwood-far": {
+    "id": "ironwood-far",
+    "src": "/assets/world/parallax/ironwood-far.webp",
+    "width": 1438,
+    "height": 941
+  },
+  "ironwood-mid": {
+    "id": "ironwood-mid",
+    "src": "/assets/world/parallax/ironwood-mid.webp",
+    "width": 913,
+    "height": 940
+  },
+  "ironwood-fg": {
+    "id": "ironwood-fg",
+    "src": "/assets/world/parallax/ironwood-fg.webp",
+    "width": 1672,
+    "height": 941
+  },
+  "kaeltora-far": {
+    "id": "kaeltora-far",
+    "src": "/assets/world/parallax/kaeltora-far.webp",
+    "width": 1438,
+    "height": 941
+  },
+  "kaeltora-mid": {
+    "id": "kaeltora-mid",
+    "src": "/assets/world/parallax/kaeltora-mid.webp",
+    "width": 909,
+    "height": 941
+  },
+  "kaeltora-fg": {
+    "id": "kaeltora-fg",
+    "src": "/assets/world/parallax/kaeltora-fg.webp",
+    "width": 1672,
+    "height": 940
+  },
+  "luxor-far": {
+    "id": "luxor-far",
+    "src": "/assets/world/parallax/luxor-far.webp",
+    "width": 1438,
+    "height": 941
+  },
+  "luxor-mid": {
+    "id": "luxor-mid",
+    "src": "/assets/world/parallax/luxor-mid.webp",
+    "width": 1161,
+    "height": 941
+  },
+  "luxor-fg": {
+    "id": "luxor-fg",
+    "src": "/assets/world/parallax/luxor-fg.webp",
+    "width": 1672,
+    "height": 941
+  },
+  "stonehaven-far": {
+    "id": "stonehaven-far",
+    "src": "/assets/world/parallax/stonehaven-far.webp",
+    "width": 1438,
+    "height": 941
+  },
+  "stonehaven-mid": {
+    "id": "stonehaven-mid",
+    "src": "/assets/world/parallax/stonehaven-mid.webp",
+    "width": 1011,
+    "height": 941
+  },
+  "stonehaven-fg": {
+    "id": "stonehaven-fg",
+    "src": "/assets/world/parallax/stonehaven-fg.webp",
+    "width": 1672,
+    "height": 941
+  },
+  "vagris-far": {
+    "id": "vagris-far",
+    "src": "/assets/world/parallax/vagris-far.webp",
+    "width": 1438,
+    "height": 941
+  },
+  "vagris-mid": {
+    "id": "vagris-mid",
+    "src": "/assets/world/parallax/vagris-mid.webp",
+    "width": 1248,
+    "height": 941
+  },
+  "vagris-fg": {
+    "id": "vagris-fg",
+    "src": "/assets/world/parallax/vagris-fg.webp",
+    "width": 1672,
+    "height": 940
+  },
+  "buggy-standard-vanguard": {
+    "id": "buggy-standard-vanguard",
+    "src": "/assets/vehicles/buggy-standard-vanguard.webp",
+    "width": 768,
+    "height": 583
+  },
+  "buggy-light-interceptor": {
+    "id": "buggy-light-interceptor",
+    "src": "/assets/vehicles/buggy-light-interceptor.webp",
+    "width": 768,
+    "height": 534
+  },
+  "buggy-heavy-crawler": {
+    "id": "buggy-heavy-crawler",
+    "src": "/assets/vehicles/buggy-heavy-crawler.webp",
+    "width": 633,
+    "height": 768
+  },
+  "enemy-aurora-galeling": {
+    "id": "enemy-aurora-galeling",
+    "src": "/assets/bestiary/aurora-galeling.webp",
+    "width": 768,
+    "height": 702
+  },
+  "enemy-aurora-wisp": {
+    "id": "enemy-aurora-wisp",
+    "src": "/assets/bestiary/aurora-wisp.webp",
+    "width": 768,
+    "height": 662
+  },
+  "enemy-blizzard-gorehound": {
+    "id": "enemy-blizzard-gorehound",
+    "src": "/assets/bestiary/blizzard-gorehound.webp",
+    "width": 768,
+    "height": 512
+  },
+  "enemy-blizzard-sprite": {
+    "id": "enemy-blizzard-sprite",
+    "src": "/assets/bestiary/blizzard-sprite.webp",
+    "width": 768,
+    "height": 804
+  },
+  "enemy-corrupted-ice-bat": {
+    "id": "enemy-corrupted-ice-bat",
+    "src": "/assets/bestiary/corrupted-ice-bat.webp",
+    "width": 420,
+    "height": 290
+  },
+  "enemy-frost-bite-crawler": {
+    "id": "enemy-frost-bite-crawler",
+    "src": "/assets/bestiary/frost-bite-crawler.webp",
+    "width": 768,
+    "height": 512
+  },
+  "enemy-frozen-nipper": {
+    "id": "enemy-frozen-nipper",
+    "src": "/assets/bestiary/frozen-nipper.webp",
+    "width": 768,
+    "height": 512
+  },
+  "enemy-hoar-broodling": {
+    "id": "enemy-hoar-broodling",
+    "src": "/assets/bestiary/hoar-broodling.webp",
+    "width": 768,
+    "height": 512
+  },
+  "enemy-hoar-wisp": {
+    "id": "enemy-hoar-wisp",
+    "src": "/assets/bestiary/hoar-wisp.webp",
+    "width": 768,
+    "height": 834
+  },
+  "enemy-rime-gnasher": {
+    "id": "enemy-rime-gnasher",
+    "src": "/assets/bestiary/rime-gnasher.webp",
+    "width": 768,
+    "height": 512
+  },
+  "enemy-sleet-wraith": {
+    "id": "enemy-sleet-wraith",
+    "src": "/assets/bestiary/sleet-wraith.webp",
+    "width": 768,
+    "height": 512
+  },
+  "enemy-snow-revenant": {
+    "id": "enemy-snow-revenant",
+    "src": "/assets/bestiary/snow-revenant.webp",
+    "width": 768,
+    "height": 875
+  },
+  "enemy-frost-bitten-wendigo": {
+    "id": "enemy-frost-bitten-wendigo",
+    "src": "/assets/bestiary/frost-bitten-wendigo.webp",
+    "width": 512,
+    "height": 428
+  },
+  "og-default": {
+    "id": "og-default",
+    "src": "/assets/og/default.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "og-world": {
+    "id": "og-world",
+    "src": "/assets/og/world.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "og-malakor": {
+    "id": "og-malakor",
+    "src": "/assets/og/malakor.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "og-lyra": {
+    "id": "og-lyra",
+    "src": "/assets/og/lyra.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "og-vesper": {
+    "id": "og-vesper",
+    "src": "/assets/og/vesper.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "og-kaelen": {
+    "id": "og-kaelen",
+    "src": "/assets/og/kaelen.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "og-bardock": {
+    "id": "og-bardock",
+    "src": "/assets/og/bardock.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "og-cera": {
+    "id": "og-cera",
+    "src": "/assets/og/cera.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "og-syd": {
+    "id": "og-syd",
+    "src": "/assets/og/syd.jpg",
+    "width": 1200,
+    "height": 630
+  }
+}

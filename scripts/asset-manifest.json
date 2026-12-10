@@ -1,0 +1,878 @@
+{
+  "gameRoot_note": "Paths are relative to the Godot studio folder. Set ENUK_GAME_ROOT to override the default (../../../Godot Games - Engine Creator).",
+  "entries": [
+    {
+      "id": "logo",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/title_logo_clean.png",
+      "kind": "image",
+      "out": "brand/logo",
+      "spoiler": "None",
+      "use": "Gate, cover lockup",
+      "maxWidth": 1494
+    },
+    {
+      "id": "mark",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/title_logo_clean.png",
+      "kind": "crop",
+      "out": "brand/mark",
+      "spoiler": "None",
+      "use": "Nav mark, favicon, loader",
+      "crop": {
+        "left": 505,
+        "top": 0,
+        "width": 486,
+        "height": 482
+      },
+      "sizes": [32, 64, 180, 512],
+      "fadeBottom": 70
+    },
+    {
+      "id": "title-screen",
+      "src": "5 - Final Application/Enuk - Tales/art/backgrounds/title_screen.png",
+      "kind": "image",
+      "out": "backgrounds/title-screen",
+      "spoiler": "None",
+      "use": "Title gate"
+    },
+    {
+      "id": "wp01-sealing-of-the-clock",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Desktop HD Images/enuk_wallpaper_01_sealing_of_the_clock.png.png",
+      "kind": "image",
+      "out": "gallery/wp01-sealing-of-the-clock",
+      "spoiler": "None (prologue)",
+      "use": "Gallery + section art",
+      "title": "The Sealing of the Gyver Clock",
+      "download": true
+    },
+    {
+      "id": "wp02-frostfell-first-snow",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Desktop HD Images/enuk_wallpaper_02_frostfell_first_snow.png.png",
+      "kind": "image",
+      "out": "gallery/wp02-frostfell-first-snow",
+      "spoiler": "None",
+      "use": "Gallery + section art",
+      "title": "Frostfell Post, the First Snow",
+      "download": true
+    },
+    {
+      "id": "wp03-glacial-fissure",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Desktop HD Images/enuk_wallpaper_03_glacial_fissure_time_stop.png.png",
+      "kind": "image",
+      "out": "gallery/wp03-glacial-fissure",
+      "spoiler": "None",
+      "use": "Gallery + section art",
+      "title": "The Glacial Fissure",
+      "download": true
+    },
+    {
+      "id": "wp05-siege-of-ironwood-watch",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Desktop HD Images/enuk_wallpaper_05_siege_of_ironwood_watch.png.png",
+      "kind": "image",
+      "out": "gallery/wp05-siege-of-ironwood-watch",
+      "spoiler": "None",
+      "use": "Gallery + section art",
+      "title": "The Siege of Ironwood Watch",
+      "download": true
+    },
+    {
+      "id": "wp06-neo-luxor-at-dusk",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Desktop HD Images/enuk_wallpaper_06_neo_luxor_at_dusk.png.png",
+      "kind": "image",
+      "out": "gallery/wp06-neo-luxor-at-dusk",
+      "spoiler": "None",
+      "use": "Gallery + section art",
+      "title": "Neo-Luxor at Dusk",
+      "download": true
+    },
+    {
+      "id": "p11-stand-by-me",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Desktop HD Images/enuk_poster_11_stand_by_me.png.png",
+      "kind": "image",
+      "out": "gallery/p11-stand-by-me",
+      "spoiler": "None",
+      "use": "Gallery + section art",
+      "title": "Stand By Me",
+      "download": true
+    },
+    {
+      "id": "p12-outrun-the-glass-storm",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Desktop HD Images/enuk_poster_12_outrun_the_glass_storm.png.png",
+      "kind": "image",
+      "out": "gallery/p12-outrun-the-glass-storm",
+      "spoiler": "None",
+      "use": "Gallery + section art",
+      "title": "Outrun the Glass Storm",
+      "download": true
+    },
+    {
+      "id": "p14-harpoon-run",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Desktop HD Images/enuk_poster_14_harpoon_run.png.png",
+      "kind": "image",
+      "out": "gallery/p14-harpoon-run",
+      "spoiler": "None",
+      "use": "Gallery + section art",
+      "title": "Harpoon Run",
+      "download": true
+    },
+    {
+      "id": "p17-graveyard-of-titans",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Desktop HD Images/enuk_poster_17_graveyard_of_titans.png.png",
+      "kind": "image",
+      "out": "gallery/p17-graveyard-of-titans",
+      "spoiler": "None",
+      "use": "Gallery + section art",
+      "title": "Graveyard of Titans",
+      "download": true
+    },
+    {
+      "id": "p22-airstrike-on-the-raider-column",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Desktop HD Images/enuk_poster_22_airstrike_on_the_raider_column.png.png",
+      "kind": "image",
+      "out": "gallery/p22-airstrike-on-the-raider-column",
+      "spoiler": "None",
+      "use": "Gallery + section art",
+      "title": "Airstrike on the Raider Column",
+      "download": true
+    },
+    {
+      "id": "malakor-full",
+      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/01 Malakor/Malakor_full_body.png",
+      "kind": "image",
+      "out": "heroes/malakor-full",
+      "spoiler": "None",
+      "use": "Hero select, hero page",
+      "maxWidth": 1024
+    },
+    {
+      "id": "malakor-portrait",
+      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/01 Malakor/Malakor_portrait.png",
+      "kind": "image",
+      "out": "heroes/malakor-portrait",
+      "spoiler": "None",
+      "use": "Tiles, turn ribbon",
+      "maxWidth": 768
+    },
+    {
+      "id": "malakor-px-idle",
+      "src": "5 - Final Application/Enuk - Tales/entities/characters/malakor/anim/idle.png",
+      "kind": "pixelate",
+      "out": "pixel/malakor-idle",
+      "spoiler": "None",
+      "use": "Pixel idle sprite",
+      "frameW": 360,
+      "frameH": 440,
+      "scale": 0.2,
+      "colours": 40
+    },
+    {
+      "id": "lyra-full",
+      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/02 Lyra/Lyra_full_body.png",
+      "kind": "image",
+      "out": "heroes/lyra-full",
+      "spoiler": "None",
+      "use": "Hero select, hero page",
+      "maxWidth": 1024
+    },
+    {
+      "id": "lyra-portrait",
+      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/02 Lyra/Lyra_portrait.png",
+      "kind": "image",
+      "out": "heroes/lyra-portrait",
+      "spoiler": "None",
+      "use": "Tiles, turn ribbon",
+      "maxWidth": 768
+    },
+    {
+      "id": "lyra-px-idle",
+      "src": "5 - Final Application/Enuk - Tales/entities/characters/lyra/anim/idle.png",
+      "kind": "pixelate",
+      "out": "pixel/lyra-idle",
+      "spoiler": "None",
+      "use": "Pixel idle sprite",
+      "frameW": 360,
+      "frameH": 440,
+      "scale": 0.2,
+      "colours": 40
+    },
+    {
+      "id": "kaelen-full",
+      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/03 Kaelen/Kaelen_full_body.png",
+      "kind": "image",
+      "out": "heroes/kaelen-full",
+      "spoiler": "None",
+      "use": "Hero select, hero page",
+      "maxWidth": 1024
+    },
+    {
+      "id": "kaelen-portrait",
+      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/03 Kaelen/Kaelen_portrait.png",
+      "kind": "image",
+      "out": "heroes/kaelen-portrait",
+      "spoiler": "None",
+      "use": "Tiles, turn ribbon",
+      "maxWidth": 768
+    },
+    {
+      "id": "kaelen-px-idle",
+      "src": "5 - Final Application/Enuk - Tales/entities/characters/kaelen/anim/idle.png",
+      "kind": "pixelate",
+      "out": "pixel/kaelen-idle",
+      "spoiler": "None",
+      "use": "Pixel idle sprite",
+      "frameW": 360,
+      "frameH": 440,
+      "scale": 0.2,
+      "colours": 40
+    },
+    {
+      "id": "cera-full",
+      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/04 Cera/Cera_full_body.png",
+      "kind": "image",
+      "out": "heroes/cera-full",
+      "spoiler": "None",
+      "use": "Hero select, hero page",
+      "maxWidth": 1024
+    },
+    {
+      "id": "cera-portrait",
+      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/04 Cera/Cera_portrait.png",
+      "kind": "image",
+      "out": "heroes/cera-portrait",
+      "spoiler": "None",
+      "use": "Tiles, turn ribbon",
+      "maxWidth": 768
+    },
+    {
+      "id": "cera-px-idle",
+      "src": "5 - Final Application/Enuk - Tales/entities/characters/cera/anim/idle.png",
+      "kind": "pixelate",
+      "out": "pixel/cera-idle",
+      "spoiler": "None",
+      "use": "Pixel idle sprite",
+      "frameW": 360,
+      "frameH": 440,
+      "scale": 0.2,
+      "colours": 40
+    },
+    {
+      "id": "bardock-full",
+      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/05 Bardock/Bardock_full_body.png",
+      "kind": "image",
+      "out": "heroes/bardock-full",
+      "spoiler": "None",
+      "use": "Hero select, hero page",
+      "maxWidth": 1024
+    },
+    {
+      "id": "bardock-portrait",
+      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/05 Bardock/Bardock_portrait.png",
+      "kind": "image",
+      "out": "heroes/bardock-portrait",
+      "spoiler": "None",
+      "use": "Tiles, turn ribbon",
+      "maxWidth": 768
+    },
+    {
+      "id": "bardock-px-idle",
+      "src": "5 - Final Application/Enuk - Tales/entities/characters/bardock/anim/idle.png",
+      "kind": "pixelate",
+      "out": "pixel/bardock-idle",
+      "spoiler": "None",
+      "use": "Pixel idle sprite",
+      "frameW": 360,
+      "frameH": 440,
+      "scale": 0.2,
+      "colours": 40
+    },
+    {
+      "id": "syd-full",
+      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/06 Syd/Syd_full_body.png",
+      "kind": "image",
+      "out": "heroes/syd-full",
+      "spoiler": "None",
+      "use": "Hero select, hero page",
+      "maxWidth": 1024
+    },
+    {
+      "id": "syd-portrait",
+      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/06 Syd/Syd_portrait.png",
+      "kind": "image",
+      "out": "heroes/syd-portrait",
+      "spoiler": "None",
+      "use": "Tiles, turn ribbon",
+      "maxWidth": 768
+    },
+    {
+      "id": "syd-px-idle",
+      "src": "5 - Final Application/Enuk - Tales/entities/characters/syd/anim/idle.png",
+      "kind": "pixelate",
+      "out": "pixel/syd-idle",
+      "spoiler": "None",
+      "use": "Pixel idle sprite",
+      "frameW": 360,
+      "frameH": 440,
+      "scale": 0.2,
+      "colours": 40
+    },
+    {
+      "id": "vesper-full",
+      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/07 Vesper/Vesper_full_body.png",
+      "kind": "image",
+      "out": "heroes/vesper-full",
+      "spoiler": "None",
+      "use": "Hero select, hero page",
+      "maxWidth": 1024
+    },
+    {
+      "id": "vesper-portrait",
+      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/07 Vesper/Vesper_portrait.png",
+      "kind": "image",
+      "out": "heroes/vesper-portrait",
+      "spoiler": "None",
+      "use": "Tiles, turn ribbon",
+      "maxWidth": 768
+    },
+    {
+      "id": "vesper-px-idle",
+      "src": "5 - Final Application/Enuk - Tales/entities/characters/vesper/anim/idle.png",
+      "kind": "pixelate",
+      "out": "pixel/vesper-idle",
+      "spoiler": "None",
+      "use": "Pixel idle sprite",
+      "frameW": 360,
+      "frameH": 440,
+      "scale": 0.2,
+      "colours": 40
+    },
+    {
+      "id": "malakor-px-walk",
+      "src": "5 - Final Application/Enuk - Tales/entities/characters/malakor/malakor_pixel_walk.png",
+      "kind": "pixel",
+      "out": "pixel/malakor-walk",
+      "spoiler": "None",
+      "use": "Nav walker (4x4 @64px; row 3 = walk right)",
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "frameW": 64,
+        "frameH": 64
+      }
+    },
+    {
+      "id": "malakor-px-side",
+      "src": "5 - Final Application/Enuk - Tales/entities/characters/malakor/malakor_pixel_side.png",
+      "kind": "pixel",
+      "out": "pixel/malakor-side",
+      "spoiler": "None",
+      "use": "Side walk strip (6 @64px)",
+      "grid": {
+        "cols": 6,
+        "rows": 1,
+        "frameW": 64,
+        "frameH": 64
+      }
+    },
+    {
+      "id": "lyra-px",
+      "src": "5 - Final Application/Enuk - Tales/entities/characters/lyra/lyra_pixel.png",
+      "kind": "pixel",
+      "out": "pixel/lyra",
+      "spoiler": "None",
+      "use": "Lyra pixel still"
+    },
+    {
+      "id": "world-map",
+      "src": "5 - Final Application/Enuk - Tales/art/world/enuk_world_official.png",
+      "kind": "image",
+      "out": "world/world-map",
+      "spoiler": "None",
+      "use": "World Atlas"
+    },
+    {
+      "id": "frostfell-crest",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/crests/frostfell_crest.png",
+      "kind": "image",
+      "out": "world/crests/frostfell",
+      "spoiler": "None",
+      "use": "Ring cards, town list",
+      "maxWidth": 512
+    },
+    {
+      "id": "frostfell-banner",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/banners/frostfell_banner.png",
+      "kind": "image",
+      "out": "world/banners/frostfell",
+      "spoiler": "None",
+      "use": "Town list",
+      "maxWidth": 768
+    },
+    {
+      "id": "ironwood-crest",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/crests/ironwood_crest.png",
+      "kind": "image",
+      "out": "world/crests/ironwood",
+      "spoiler": "None",
+      "use": "Ring cards, town list",
+      "maxWidth": 512
+    },
+    {
+      "id": "ironwood-banner",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/banners/ironwood_banner.png",
+      "kind": "image",
+      "out": "world/banners/ironwood",
+      "spoiler": "None",
+      "use": "Town list",
+      "maxWidth": 768
+    },
+    {
+      "id": "kaeltora-crest",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/crests/kaeltora_crest.png",
+      "kind": "image",
+      "out": "world/crests/kaeltora",
+      "spoiler": "None",
+      "use": "Ring cards, town list",
+      "maxWidth": 512
+    },
+    {
+      "id": "kaeltora-banner",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/banners/kaeltora_banner.png",
+      "kind": "image",
+      "out": "world/banners/kaeltora",
+      "spoiler": "None",
+      "use": "Town list",
+      "maxWidth": 768
+    },
+    {
+      "id": "luxor-crest",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/crests/luxor_crest.png",
+      "kind": "image",
+      "out": "world/crests/luxor",
+      "spoiler": "None",
+      "use": "Ring cards, town list",
+      "maxWidth": 512
+    },
+    {
+      "id": "luxor-banner",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/banners/luxor_banner.png",
+      "kind": "image",
+      "out": "world/banners/luxor",
+      "spoiler": "None",
+      "use": "Town list",
+      "maxWidth": 768
+    },
+    {
+      "id": "solitude-crest",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/crests/solitude_crest.png",
+      "kind": "image",
+      "out": "world/crests/solitude",
+      "spoiler": "None",
+      "use": "Ring cards, town list",
+      "maxWidth": 512
+    },
+    {
+      "id": "solitude-banner",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/banners/solitude_banner.png",
+      "kind": "image",
+      "out": "world/banners/solitude",
+      "spoiler": "None",
+      "use": "Town list",
+      "maxWidth": 768
+    },
+    {
+      "id": "stonehaven-crest",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/crests/stonehaven_crest.png",
+      "kind": "image",
+      "out": "world/crests/stonehaven",
+      "spoiler": "None",
+      "use": "Ring cards, town list",
+      "maxWidth": 512
+    },
+    {
+      "id": "stonehaven-banner",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/banners/stonehaven_banner.png",
+      "kind": "image",
+      "out": "world/banners/stonehaven",
+      "spoiler": "None",
+      "use": "Town list",
+      "maxWidth": 768
+    },
+    {
+      "id": "vagris-crest",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/crests/vagris_crest.png",
+      "kind": "image",
+      "out": "world/crests/vagris",
+      "spoiler": "None",
+      "use": "Ring cards, town list",
+      "maxWidth": 512
+    },
+    {
+      "id": "vagris-banner",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/banners/vagris_banner.png",
+      "kind": "image",
+      "out": "world/banners/vagris",
+      "spoiler": "None",
+      "use": "Town list",
+      "maxWidth": 768
+    },
+    {
+      "id": "frostfell-bg",
+      "src": "5 - Final Application/Enuk - Tales/art/backgrounds/frostfell_bg.png",
+      "kind": "image",
+      "out": "world/parallax/frostfell-bg",
+      "spoiler": "None",
+      "use": "Frostfell parallax far"
+    },
+    {
+      "id": "frostfell-mid",
+      "src": "5 - Final Application/Enuk - Tales/art/backgrounds/frostfell_mid.png",
+      "kind": "image",
+      "out": "world/parallax/frostfell-mid",
+      "spoiler": "None",
+      "use": "Frostfell parallax mid"
+    },
+    {
+      "id": "frostfell-fg",
+      "src": "5 - Final Application/Enuk - Tales/art/backgrounds/frostfell_fg.png",
+      "kind": "image",
+      "out": "world/parallax/frostfell-fg",
+      "spoiler": "None",
+      "use": "Frostfell parallax near"
+    },
+    {
+      "id": "ironwood-far",
+      "src": "5 - Final Application/Enuk - Tales/art/backgrounds/ironwood_far_wrap.png",
+      "kind": "image",
+      "out": "world/parallax/ironwood-far",
+      "spoiler": "None",
+      "use": "ironwood parallax far"
+    },
+    {
+      "id": "ironwood-mid",
+      "src": "5 - Final Application/Enuk - Tales/art/backgrounds/ironwood_mid_wrap.png",
+      "kind": "image",
+      "out": "world/parallax/ironwood-mid",
+      "spoiler": "None",
+      "use": "ironwood parallax mid"
+    },
+    {
+      "id": "ironwood-fg",
+      "src": "5 - Final Application/Enuk - Tales/art/backgrounds/ironwood_fg.png",
+      "kind": "image",
+      "out": "world/parallax/ironwood-fg",
+      "spoiler": "None",
+      "use": "ironwood parallax fg"
+    },
+    {
+      "id": "kaeltora-far",
+      "src": "5 - Final Application/Enuk - Tales/art/backgrounds/kaeltora_far_wrap.png",
+      "kind": "image",
+      "out": "world/parallax/kaeltora-far",
+      "spoiler": "None",
+      "use": "kaeltora parallax far"
+    },
+    {
+      "id": "kaeltora-mid",
+      "src": "5 - Final Application/Enuk - Tales/art/backgrounds/kaeltora_mid_wrap.png",
+      "kind": "image",
+      "out": "world/parallax/kaeltora-mid",
+      "spoiler": "None",
+      "use": "kaeltora parallax mid"
+    },
+    {
+      "id": "kaeltora-fg",
+      "src": "5 - Final Application/Enuk - Tales/art/backgrounds/kaeltora_fg.png",
+      "kind": "image",
+      "out": "world/parallax/kaeltora-fg",
+      "spoiler": "None",
+      "use": "kaeltora parallax fg"
+    },
+    {
+      "id": "luxor-far",
+      "src": "5 - Final Application/Enuk - Tales/art/backgrounds/luxor_far_wrap.png",
+      "kind": "image",
+      "out": "world/parallax/luxor-far",
+      "spoiler": "None",
+      "use": "luxor parallax far"
+    },
+    {
+      "id": "luxor-mid",
+      "src": "5 - Final Application/Enuk - Tales/art/backgrounds/luxor_mid_wrap.png",
+      "kind": "image",
+      "out": "world/parallax/luxor-mid",
+      "spoiler": "None",
+      "use": "luxor parallax mid"
+    },
+    {
+      "id": "luxor-fg",
+      "src": "5 - Final Application/Enuk - Tales/art/backgrounds/luxor_fg.png",
+      "kind": "image",
+      "out": "world/parallax/luxor-fg",
+      "spoiler": "None",
+      "use": "luxor parallax fg"
+    },
+    {
+      "id": "stonehaven-far",
+      "src": "5 - Final Application/Enuk - Tales/art/backgrounds/stonehaven_far_wrap.png",
+      "kind": "image",
+      "out": "world/parallax/stonehaven-far",
+      "spoiler": "None",
+      "use": "stonehaven parallax far"
+    },
+    {
+      "id": "stonehaven-mid",
+      "src": "5 - Final Application/Enuk - Tales/art/backgrounds/stonehaven_mid_wrap.png",
+      "kind": "image",
+      "out": "world/parallax/stonehaven-mid",
+      "spoiler": "None",
+      "use": "stonehaven parallax mid"
+    },
+    {
+      "id": "stonehaven-fg",
+      "src": "5 - Final Application/Enuk - Tales/art/backgrounds/stonehaven_fg.png",
+      "kind": "image",
+      "out": "world/parallax/stonehaven-fg",
+      "spoiler": "None",
+      "use": "stonehaven parallax fg"
+    },
+    {
+      "id": "vagris-far",
+      "src": "5 - Final Application/Enuk - Tales/art/backgrounds/vagris_far_wrap.png",
+      "kind": "image",
+      "out": "world/parallax/vagris-far",
+      "spoiler": "None",
+      "use": "vagris parallax far"
+    },
+    {
+      "id": "vagris-mid",
+      "src": "5 - Final Application/Enuk - Tales/art/backgrounds/vagris_mid_wrap.png",
+      "kind": "image",
+      "out": "world/parallax/vagris-mid",
+      "spoiler": "None",
+      "use": "vagris parallax mid"
+    },
+    {
+      "id": "vagris-fg",
+      "src": "5 - Final Application/Enuk - Tales/art/backgrounds/vagris_fg.png",
+      "kind": "image",
+      "out": "world/parallax/vagris-fg",
+      "spoiler": "None",
+      "use": "vagris parallax fg"
+    },
+    {
+      "id": "buggy-standard-vanguard",
+      "src": "5 - Final Application/Enuk - Tales/art/vehicles/veh_buggy_standard_vanguard_field_side.png",
+      "kind": "image",
+      "out": "vehicles/buggy-standard-vanguard",
+      "spoiler": "None",
+      "use": "Meridian panel, footer buggy",
+      "maxWidth": 800
+    },
+    {
+      "id": "buggy-light-interceptor",
+      "src": "5 - Final Application/Enuk - Tales/art/vehicles/veh_buggy_light_interceptor_field_side.png",
+      "kind": "image",
+      "out": "vehicles/buggy-light-interceptor",
+      "spoiler": "None",
+      "use": "Meridian panel, footer buggy",
+      "maxWidth": 800
+    },
+    {
+      "id": "buggy-heavy-crawler",
+      "src": "5 - Final Application/Enuk - Tales/art/vehicles/veh_buggy_heavy_crawler_field_side.png",
+      "kind": "image",
+      "out": "vehicles/buggy-heavy-crawler",
+      "spoiler": "None",
+      "use": "Meridian panel, footer buggy",
+      "maxWidth": 800
+    },
+    {
+      "id": "enemy-aurora-galeling",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_aurora_galeling.png",
+      "kind": "image",
+      "out": "bestiary/aurora-galeling",
+      "spoiler": "None",
+      "use": "Bestiary (Frostfell, Ch.2)",
+      "maxWidth": 768
+    },
+    {
+      "id": "enemy-aurora-wisp",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_aurora_wisp.png",
+      "kind": "image",
+      "out": "bestiary/aurora-wisp",
+      "spoiler": "None",
+      "use": "Bestiary (Frostfell, Ch.2)",
+      "maxWidth": 768
+    },
+    {
+      "id": "enemy-blizzard-gorehound",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_blizzard_gorehound.png",
+      "kind": "image",
+      "out": "bestiary/blizzard-gorehound",
+      "spoiler": "None",
+      "use": "Bestiary (Frostfell, Ch.2)",
+      "maxWidth": 768
+    },
+    {
+      "id": "enemy-blizzard-sprite",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_blizzard_sprite.png",
+      "kind": "image",
+      "out": "bestiary/blizzard-sprite",
+      "spoiler": "None",
+      "use": "Bestiary (Frostfell, Ch.2)",
+      "maxWidth": 768
+    },
+    {
+      "id": "enemy-corrupted-ice-bat",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_corrupted_ice_bat.png",
+      "kind": "image",
+      "out": "bestiary/corrupted-ice-bat",
+      "spoiler": "None",
+      "use": "Bestiary (Frostfell, Ch.2)",
+      "maxWidth": 768
+    },
+    {
+      "id": "enemy-frost-bite-crawler",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_frost_bite_crawler.png",
+      "kind": "image",
+      "out": "bestiary/frost-bite-crawler",
+      "spoiler": "None",
+      "use": "Bestiary (Frostfell, Ch.2)",
+      "maxWidth": 768
+    },
+    {
+      "id": "enemy-frozen-nipper",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_frozen_nipper.png",
+      "kind": "image",
+      "out": "bestiary/frozen-nipper",
+      "spoiler": "None",
+      "use": "Bestiary (Frostfell, Ch.2)",
+      "maxWidth": 768
+    },
+    {
+      "id": "enemy-hoar-broodling",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_hoar_broodling.png",
+      "kind": "image",
+      "out": "bestiary/hoar-broodling",
+      "spoiler": "None",
+      "use": "Bestiary (Frostfell, Ch.2)",
+      "maxWidth": 768
+    },
+    {
+      "id": "enemy-hoar-wisp",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_hoar_wisp.png",
+      "kind": "image",
+      "out": "bestiary/hoar-wisp",
+      "spoiler": "None",
+      "use": "Bestiary (Frostfell, Ch.2)",
+      "maxWidth": 768
+    },
+    {
+      "id": "enemy-rime-gnasher",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_rime_gnasher.png",
+      "kind": "image",
+      "out": "bestiary/rime-gnasher",
+      "spoiler": "None",
+      "use": "Bestiary (Frostfell, Ch.2)",
+      "maxWidth": 768
+    },
+    {
+      "id": "enemy-sleet-wraith",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_sleet_wraith.png",
+      "kind": "image",
+      "out": "bestiary/sleet-wraith",
+      "spoiler": "None",
+      "use": "Bestiary (Frostfell, Ch.2)",
+      "maxWidth": 768
+    },
+    {
+      "id": "enemy-snow-revenant",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_snow_revenant.png",
+      "kind": "image",
+      "out": "bestiary/snow-revenant",
+      "spoiler": "None",
+      "use": "Bestiary (Frostfell, Ch.2)",
+      "maxWidth": 768
+    },
+    {
+      "id": "enemy-frost-bitten-wendigo",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_frost_bitten_wendigo.png",
+      "kind": "image",
+      "out": "bestiary/frost-bitten-wendigo",
+      "spoiler": "None",
+      "use": "Bestiary (Frostfell, Ch.2)",
+      "maxWidth": 768
+    },
+    {
+      "id": "og-default",
+      "src": "7 - Documentation/Enuk/Marketing/Facebook_2026-12-04/Enuk_FB_Cover_1640x624.png",
+      "kind": "og",
+      "out": "og/default",
+      "spoiler": "None",
+      "use": "Default Open Graph image"
+    },
+    {
+      "id": "og-world",
+      "src": "7 - Documentation/Enuk/Marketing/Facebook_2026-12-04/Enuk_FB_World_Map_1200x630@2x.png",
+      "kind": "og",
+      "out": "og/world",
+      "spoiler": "None",
+      "use": "World OG image"
+    },
+    {
+      "id": "og-malakor",
+      "src": "7 - Documentation/Enuk/Marketing/Facebook_2026-12-04/Enuk_FB_Hero_01_Malakor_1200x630@2x.png",
+      "kind": "og",
+      "out": "og/malakor",
+      "spoiler": "None",
+      "use": "Malakor hero page OG image"
+    },
+    {
+      "id": "og-lyra",
+      "src": "7 - Documentation/Enuk/Marketing/Facebook_2026-12-04/Enuk_FB_Hero_02_Lyra_1200x630@2x.png",
+      "kind": "og",
+      "out": "og/lyra",
+      "spoiler": "None",
+      "use": "Lyra hero page OG image"
+    },
+    {
+      "id": "og-vesper",
+      "src": "7 - Documentation/Enuk/Marketing/Facebook_2026-12-04/Enuk_FB_Hero_03_Vesper_1200x630@2x.png",
+      "kind": "og",
+      "out": "og/vesper",
+      "spoiler": "None",
+      "use": "Vesper hero page OG image"
+    },
+    {
+      "id": "og-kaelen",
+      "src": "7 - Documentation/Enuk/Marketing/Facebook_2026-12-04/Enuk_FB_Hero_04_Kaelen_1200x630@2x.png",
+      "kind": "og",
+      "out": "og/kaelen",
+      "spoiler": "None",
+      "use": "Kaelen hero page OG image"
+    },
+    {
+      "id": "og-bardock",
+      "src": "7 - Documentation/Enuk/Marketing/Facebook_2026-12-04/Enuk_FB_Hero_05_Bardock_1200x630@2x.png",
+      "kind": "og",
+      "out": "og/bardock",
+      "spoiler": "None",
+      "use": "Bardock hero page OG image"
+    },
+    {
+      "id": "og-cera",
+      "src": "7 - Documentation/Enuk/Marketing/Facebook_2026-12-04/Enuk_FB_Hero_06_Cera_1200x630@2x.png",
+      "kind": "og",
+      "out": "og/cera",
+      "spoiler": "None",
+      "use": "Cera hero page OG image"
+    },
+    {
+      "id": "og-syd",
+      "src": "7 - Documentation/Enuk/Marketing/Facebook_2026-12-04/Enuk_FB_Hero_07_Syd_1200x630@2x.png",
+      "kind": "og",
+      "out": "og/syd",
+      "spoiler": "None",
+      "use": "Syd hero page OG image"
+    }
+  ]
+}

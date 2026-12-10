@@ -1,0 +1,25 @@
+.sprite {
+  display: inline-block;
+  width: var(--fw);
+  height: var(--fh);
+  background-image: var(--sprite-url);
+  background-repeat: no-repeat;
+  background-size: var(--sheet-w) var(--sheet-h);
+  background-position: 0 var(--row-y);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  animation: play var(--dur) steps(var(--cols)) infinite;
+}
+
+@keyframes play {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: calc(-1 * var(--sheet-w));
+  }
+}
+
+:global(:root[data-motion="reduced"]) .sprite {
+  animation: none;
+}

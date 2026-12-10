@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/textures.css";
+
+/* Tailwind theme mapped onto the brand tokens (utilities like bg-night, text-gold, font-pixel). */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-night: var(--night);
+  --color-brass: var(--brass);
+  --color-gold: var(--gold);
+  --color-glow: var(--glow);
+  --color-ember: var(--ember);
+  --color-violet: var(--violet);
+  --color-parchment: var(--parchment);
+  --color-slate: var(--slate);
+  --color-el-fire: var(--el-fire);
+  --color-el-ice: var(--el-ice);
+  --color-el-earth: var(--el-earth);
+  --color-el-light: var(--el-light);
+  --color-el-shadow: var(--el-shadow);
+  --color-el-aether: var(--el-aether);
+  --color-el-physical: var(--el-physical);
+
+  --font-display: var(--font-bungee), "Arial Black", sans-serif; /* 90s magazine voice */
+  --font-brand: var(--font-cinzel), "Trajan Pro", Georgia, serif; /* names, rare */
+  --font-lore: var(--font-cormorant), "Book Antiqua", Georgia, serif; /* story and lore */
+  --font-sans: var(--font-nunito), "Segoe UI", system-ui, sans-serif; /* UI and body */
+  --font-pixel: var(--font-press-start), "Courier New", monospace; /* HUD, tabs, folios */
+
+  --shadow-hard-sm: var(--shadow-hard-sm);
+  --shadow-hard: var(--shadow-hard);
+  --shadow-hard-lg: var(--shadow-hard-lg);
+}
+
+@layer base {
+  html {
+    background: var(--ink);
+    color: var(--text-on-night);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--nav-h) + 16px);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.55;
+    min-height: 100dvh;
+  }
+  /* Visible keyboard focus everywhere: the Methrill ring */
+  :focus-visible {
+    outline: 3px solid var(--glow);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--gold);
+    color: var(--ink);
+  }
+}
+
+/* Skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: var(--z-modal);
+  padding: 10px 14px;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  box-shadow: var(--shadow-hard-sm);
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Reduced motion: stop every non-essential animation, keep state changes instant. */
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Fallback if the inline settings script could not run */
+  :root:not([data-motion]) * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Shared keyframes used through tokens (CSS Modules hash their own keyframe names). */
+@keyframes enuk-blink {
+  50% {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,5 @@
+.next
+node_modules
+public/assets
+src/content/assets.generated.json
+docs/private

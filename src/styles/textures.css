@@ -1,0 +1,117 @@
+/*
+ * Print and screen textures (A-11). All CSS or tiny inline SVG: no bitmaps.
+ * Overlays never take pointer events and never carry information.
+ */
+
+/* Four-colour print halftone dots */
+.tex-halftone {
+  background-image: radial-gradient(rgb(0 0 0 / 0.35) 1.2px, transparent 1.4px);
+  background-size: 6px 6px;
+}
+.tex-halftone-light {
+  background-image: radial-gradient(rgb(255 255 255 / 0.12) 1.2px, transparent 1.4px);
+  background-size: 6px 6px;
+}
+
+/* Paper grain: fractal noise from an inline SVG (about 400 bytes) */
+.tex-grain {
+  position: relative;
+}
+.tex-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Parchment page: warm stock with darker, slightly yellowed edges */
+.tex-parchment {
+  background-color: var(--parchment);
+  background-image: radial-gradient(ellipse at 50% 45%, transparent 55%, rgb(120 90 40 / 0.22));
+  color: var(--text-on-parchment);
+}
+
+/* CRT scanlines (site-wide overlay lives in <CrtOverlay>; this is the local version) */
+.tex-scanlines {
+  position: relative;
+}
+.tex-scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.18) 0 1px, transparent 1px 3px);
+}
+
+/* Translucent tape strip for pasted-in photos */
+.tape {
+  position: absolute;
+  width: 120px;
+  height: 30px;
+  background: rgb(244 236 214 / 0.55);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+
+/* 22-point starburst shape for badges */
+.clip-starburst {
+  clip-path: polygon(
+    50% 0,
+    61% 14%,
+    79% 6%,
+    80% 24%,
+    98% 25%,
+    89% 41%,
+    100% 55%,
+    84% 63%,
+    90% 82%,
+    71% 80%,
+    63% 97%,
+    50% 86%,
+    37% 97%,
+    29% 80%,
+    10% 82%,
+    16% 63%,
+    0 55%,
+    11% 41%,
+    2% 25%,
+    20% 24%,
+    21% 6%,
+    39% 14%
+  );
+}
+
+/* Printer's marks: crop marks at the corners of a "page" */
+.print-marks {
+  position: relative;
+}
+.print-marks::before,
+.print-marks::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  border-color: rgb(0 0 0 / 0.45);
+  border-style: solid;
+}
+.print-marks::before {
+  top: -14px;
+  left: -14px;
+  border-width: 0 1px 1px 0;
+}
+.print-marks::after {
+  bottom: -14px;
+  right: -14px;
+  border-width: 1px 0 0 1px;
+}
+
+/* Pixel art must never be smoothed */
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}

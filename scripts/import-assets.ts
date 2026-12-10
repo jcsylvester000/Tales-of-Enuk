@@ -1,0 +1,210 @@
+/**
+ * Copies spoiler-cleared art from the Godot studio folder into public/assets and
+ * writes src/content/assets.generated.json (sizes for next/image).
+ *
+ *   npm run assets
+ *
+ * Source root: ENUK_GAME_ROOT, or ../../../Godot Games - Engine Creator by default
+ * (the website folder sits in Desktop/Ultimate Agency/5 - Final Application/).
+ * Re-runnable: every output is regenerated. Never edit public/assets by hand.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import sharp, { type OverlayOptions } from "sharp";
+
+type Kind = "image" | "crop" | "pixel" | "pixelate" | "og";
+interface Entry {
+  id: string;
+  src: string;
+  kind: Kind;
+  out: string;
+  spoiler: string;
+  use: string;
+  maxWidth?: number;
+  crop?: { left: number; top: number; width: number; height: number };
+  fadeBottom?: number;
+  sizes?: number[];
+  frameW?: number;
+  frameH?: number;
+  scale?: number;
+  colours?: number;
+  grid?: { cols: number; rows: number; frameW: number; frameH: number };
+  title?: string;
+  download?: boolean;
+}
+interface Output {
+  id: string;
+  src: string;
+  width: number;
+  height: number;
+  title?: string;
+  download?: string;
+  frames?: number;
+  frameW?: number;
+  frameH?: number;
+  cols?: number;
+  rows?: number;
+}
+
+const ROOT = process.cwd();
+const GAME_ROOT = path.resolve(
+  process.env.ENUK_GAME_ROOT ?? path.join(ROOT, "..", "..", "..", "Godot Games - Engine Creator"),
+);
+const PUBLIC = path.join(ROOT, "public", "assets");
+const manifest: { entries: Entry[] } = JSON.parse(
+  fs.readFileSync(path.join(ROOT, "scripts", "asset-manifest.json"), "utf8"),
+);
+
+/** Spoiler guard: only "None" (optionally annotated, e.g. "None (prologue)") may ship. */
+const cleared = (s: string) => /^None\b/.test(s);
+
+async function run() {
+  if (!fs.existsSync(GAME_ROOT)) {
+    throw new Error(
+      `Game folder not found: ${GAME_ROOT}\nSet ENUK_GAME_ROOT to the "Godot Games - Engine Creator" folder.`,
+    );
+  }
+  const results: Output[] = [];
+  const failures: string[] = [];
+
+  for (const e of manifest.entries) {
+    if (!cleared(e.spoiler)) {
+      failures.push(`${e.id}: spoiler label "${e.spoiler}" is not cleared; skipped`);
+      continue;
+    }
+    const src = path.join(GAME_ROOT, e.src);
+    if (!fs.existsSync(src)) {
+      failures.push(`${e.id}: missing source ${e.src}`);
+      continue;
+    }
+    const base = path.join(PUBLIC, e.out);
+    fs.mkdirSync(path.dirname(base), { recursive: true });
+    const url = (p: string) => "/assets/" + path.relative(PUBLIC, p).split(path.sep).join("/");
+
+    if (e.kind === "image") {
+      const img = sharp(src);
+      const meta = await img.metadata();
+      const w = Math.min(meta.width ?? 1920, e.maxWidth ?? 1920);
+      const file = `${base}.webp`;
+      const info = await img
+        .resize({ width: w, withoutEnlargement: true })
+        .webp({ quality: 82, effort: 5 })
+        .toFile(file);
+      const out: Output = { id: e.id, src: url(file), width: info.width, height: info.height, title: e.title };
+      if (e.download) {
+        // Full-size download at native resolution (sources are 1672x941; no upscaling here).
+        const dl = `${base}-download.jpg`;
+        await sharp(src).jpeg({ quality: 92, mozjpeg: true }).toFile(dl);
+        out.download = url(dl);
+      }
+      results.push(out);
+    } else if (e.kind === "crop" && e.crop) {
+      let cropped = await sharp(src).extract(e.crop).ensureAlpha().png().toBuffer();
+      if (e.fadeBottom) {
+        // The gear's lower teeth overlap the wordmark: fade the last rows out instead of cutting hard.
+        const { width, height } = e.crop;
+        const fade = Buffer.from(
+          `<svg width="${width}" height="${height}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">` +
+            `<stop offset="${(1 - e.fadeBottom / height).toFixed(3)}" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>` +
+            `</linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`,
+        );
+        cropped = await sharp(cropped)
+          .composite([{ input: fade, blend: "dest-in" }])
+          .png()
+          .toBuffer();
+      }
+      cropped = await sharp(cropped).trim().png().toBuffer();
+      const meta = await sharp(cropped).metadata();
+      const file = `${base}.png`;
+      await sharp(cropped).png({ compressionLevel: 9 }).toFile(file);
+      results.push({ id: e.id, src: url(file), width: meta.width ?? 0, height: meta.height ?? 0 });
+      for (const s of e.sizes ?? []) {
+        await sharp(cropped)
+          .resize(s, s, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+          .png()
+          .toFile(`${base}-${s}.png`);
+      }
+    } else if (e.kind === "pixel") {
+      // True pixel art: copied losslessly; CSS scales it with image-rendering: pixelated.
+      const file = `${base}.png`;
+      const info = await sharp(src).png({ compressionLevel: 9 }).toFile(file);
+      results.push({
+        id: e.id,
+        src: url(file),
+        width: info.width,
+        height: info.height,
+        ...(e.grid
+          ? {
+              cols: e.grid.cols,
+              rows: e.grid.rows,
+              frameW: e.grid.frameW,
+              frameH: e.grid.frameH,
+              frames: e.grid.cols * e.grid.rows,
+            }
+          : {}),
+      });
+    } else if (e.kind === "pixelate" && e.frameW && e.frameH && e.scale) {
+      // Painterly 8-frame battle idle -> pixel idle: downscale each frame, then cut to a small palette.
+      const meta = await sharp(src).metadata();
+      const frames = Math.max(1, Math.round((meta.width ?? e.frameW) / e.frameW));
+      const fw = Math.round(e.frameW * e.scale);
+      const fh = Math.round(e.frameH * e.scale);
+      const tiles: OverlayOptions[] = [];
+      for (let i = 0; i < frames; i++) {
+        const tile = await sharp(src)
+          .extract({ left: i * e.frameW, top: 0, width: e.frameW, height: e.frameH })
+          .resize(fw, fh, { kernel: "lanczos3" })
+          .png()
+          .toBuffer();
+        tiles.push({ input: tile, left: i * fw, top: 0 });
+      }
+      const sheet = await sharp({
+        create: { width: fw * frames, height: fh, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
+      })
+        .composite(tiles)
+        .png()
+        .toBuffer();
+      // Hard alpha edge (pixel art has no soft edges) + limited palette.
+      const { data, info } = await sharp(sheet).raw().toBuffer({ resolveWithObject: true });
+      for (let p = 3; p < data.length; p += 4) data[p] = data[p] > 110 ? 255 : 0;
+      const file = `${base}.png`;
+      await sharp(data, { raw: info })
+        .png({ palette: true, colours: e.colours ?? 40, dither: 0 })
+        .toFile(file);
+      results.push({
+        id: e.id,
+        src: url(file),
+        width: fw * frames,
+        height: fh,
+        frames,
+        frameW: fw,
+        frameH: fh,
+        cols: frames,
+        rows: 1,
+      });
+    } else if (e.kind === "og") {
+      const file = `${base}.jpg`;
+      await sharp(src)
+        .resize(1200, 630, { fit: "cover", position: "centre" })
+        .jpeg({ quality: 86, mozjpeg: true })
+        .toFile(file);
+      results.push({ id: e.id, src: url(file), width: 1200, height: 630 });
+    } else {
+      failures.push(`${e.id}: unsupported kind ${e.kind}`);
+    }
+    process.stdout.write(".");
+  }
+
+  const map = Object.fromEntries(results.map((r) => [r.id, r]));
+  fs.writeFileSync(path.join(ROOT, "src", "content", "assets.generated.json"), JSON.stringify(map, null, 2) + "\n");
+  console.log(`\n${results.length} assets written to public/assets.`);
+  if (failures.length) {
+    console.error(`${failures.length} problem(s):\n - ` + failures.join("\n - "));
+    process.exitCode = 1;
+  }
+}
+
+run().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
