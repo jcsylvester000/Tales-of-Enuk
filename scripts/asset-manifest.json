@@ -886,6 +886,97 @@
       "out": "og/syd",
       "spoiler": "None",
       "use": "Syd hero page OG image"
+    },
+    {
+      "id": "malakor-reel",
+      "src": "5 - Final Application/Enuk - Tales/data/battle/move_packages.json",
+      "kind": "move-reel",
+      "hero": "malakor",
+      "move": "sonic_blade",
+      "label": "Sonic Blade",
+      "out": "reels/malakor",
+      "spoiler": "None",
+      "use": "malakor hero page Arts reel (Sonic Blade)",
+      "height": 220,
+      "step": 2
+    },
+    {
+      "id": "lyra-reel",
+      "src": "5 - Final Application/Enuk - Tales/data/battle/move_packages.json",
+      "kind": "move-reel",
+      "hero": "lyra",
+      "move": "temporal_prayer",
+      "label": "Temporal Prayer",
+      "out": "reels/lyra",
+      "spoiler": "None",
+      "use": "lyra hero page Arts reel (Temporal Prayer)",
+      "height": 220,
+      "step": 2
+    },
+    {
+      "id": "vesper-reel",
+      "src": "5 - Final Application/Enuk - Tales/data/battle/move_packages.json",
+      "kind": "move-reel",
+      "hero": "vesper",
+      "move": "eclipse_unleashed",
+      "label": "Eclipse Unleashed",
+      "out": "reels/vesper",
+      "spoiler": "None",
+      "use": "vesper hero page Arts reel (Eclipse Unleashed)",
+      "height": 220,
+      "step": 2
+    },
+    {
+      "id": "kaelen-reel",
+      "src": "5 - Final Application/Enuk - Tales/data/battle/move_packages.json",
+      "kind": "move-reel",
+      "hero": "kaelen",
+      "move": "obelisk_wallop",
+      "label": "Obelisk Wallop",
+      "out": "reels/kaelen",
+      "spoiler": "None",
+      "use": "kaelen hero page Arts reel (Obelisk Wallop)",
+      "height": 220,
+      "step": 2
+    },
+    {
+      "id": "bardock-reel",
+      "src": "5 - Final Application/Enuk - Tales/data/battle/move_packages.json",
+      "kind": "move-reel",
+      "hero": "bardock",
+      "move": "trebuchet",
+      "label": "Trebuchet",
+      "out": "reels/bardock",
+      "spoiler": "None",
+      "use": "bardock hero page Arts reel (Trebuchet)",
+      "height": 220,
+      "step": 2
+    },
+    {
+      "id": "cera-reel",
+      "src": "5 - Final Application/Enuk - Tales/data/battle/move_packages.json",
+      "kind": "move-reel",
+      "hero": "cera",
+      "move": "buster_shell",
+      "label": "Buster Shell",
+      "out": "reels/cera",
+      "spoiler": "None",
+      "use": "cera hero page Arts reel (Buster Shell)",
+      "height": 220,
+      "step": 2
+    },
+    {
+      "id": "syd-reel",
+      "src": "5 - Final Application/Enuk - Tales/data/battle/move_packages.json",
+      "kind": "move-reel",
+      "hero": "syd",
+      "move": "stand_by_me",
+      "label": "Stand By Me",
+      "out": "reels/syd",
+      "spoiler": "None",
+      "use": "syd hero page Arts reel (Stand By Me)",
+      "height": 220,
+      "step": 2
     }
   ]
 }

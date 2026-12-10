@@ -639,5 +639,89 @@
     "src": "/assets/og/syd.jpg",
     "width": 1200,
     "height": 630
+  },
+  "malakor-reel": {
+    "id": "malakor-reel",
+    "src": "/assets/reels/malakor.webp",
+    "width": 3360,
+    "height": 825,
+    "frames": 40,
+    "frameW": 420,
+    "frameH": 165,
+    "cols": 8,
+    "rows": 5,
+    "title": "Sonic Blade"
+  },
+  "lyra-reel": {
+    "id": "lyra-reel",
+    "src": "/assets/reels/lyra.webp",
+    "width": 2424,
+    "height": 880,
+    "frames": 29,
+    "frameW": 303,
+    "frameH": 220,
+    "cols": 8,
+    "rows": 4,
+    "title": "Temporal Prayer"
+  },
+  "vesper-reel": {
+    "id": "vesper-reel",
+    "src": "/assets/reels/vesper.webp",
+    "width": 3360,
+    "height": 825,
+    "frames": 38,
+    "frameW": 420,
+    "frameH": 165,
+    "cols": 8,
+    "rows": 5,
+    "title": "Eclipse Unleashed"
+  },
+  "kaelen-reel": {
+    "id": "kaelen-reel",
+    "src": "/assets/reels/kaelen.webp",
+    "width": 2432,
+    "height": 880,
+    "frames": 29,
+    "frameW": 304,
+    "frameH": 220,
+    "cols": 8,
+    "rows": 4,
+    "title": "Obelisk Wallop"
+  },
+  "bardock-reel": {
+    "id": "bardock-reel",
+    "src": "/assets/reels/bardock.webp",
+    "width": 2168,
+    "height": 1100,
+    "frames": 33,
+    "frameW": 271,
+    "frameH": 220,
+    "cols": 8,
+    "rows": 5,
+    "title": "Trebuchet"
+  },
+  "cera-reel": {
+    "id": "cera-reel",
+    "src": "/assets/reels/cera.webp",
+    "width": 3360,
+    "height": 795,
+    "frames": 33,
+    "frameW": 420,
+    "frameH": 159,
+    "cols": 8,
+    "rows": 5,
+    "title": "Buster Shell"
+  },
+  "syd-reel": {
+    "id": "syd-reel",
+    "src": "/assets/reels/syd.webp",
+    "width": 1696,
+    "height": 660,
+    "frames": 23,
+    "frameW": 212,
+    "frameH": 220,
+    "cols": 8,
+    "rows": 3,
+    "title": "Stand By Me"
   }
 }

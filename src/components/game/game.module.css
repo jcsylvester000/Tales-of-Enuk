@@ -89,3 +89,69 @@
   border-color: #39456a;
   color: var(--text-on-night-muted);
 }
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- AN-14 Typewriter ---------- */
+.type {
+  cursor: pointer;
+}
+.typeCursor {
+  color: var(--glow);
+  animation: var(--blink);
+}
+.typeCursorDone {
+  color: var(--glow);
+  animation: var(--blink);
+  opacity: 0.6;
+}
+
+/* ---------- AN-16 Arts reel ---------- */
+.reel {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 10px 12px;
+  background: radial-gradient(ellipse at 50% 70%, #26325a, #0f1628 70%);
+  border: 2px solid var(--brass);
+  box-shadow: var(--shadow-hard-sm);
+  cursor: pointer;
+  color: var(--white);
+}
+.reel:hover {
+  border-color: var(--gold);
+}
+.reelStage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 180px;
+}
+.reelFrames {
+  display: block;
+  width: var(--fw);
+  height: var(--fh);
+  background-image: var(--reel);
+  background-repeat: no-repeat;
+  background-size: var(--sheet-w) var(--sheet-h);
+}
+.reelLabel {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--gold);
+}
+@media (max-width: 480px) {
+  .reelFrames {
+    transform: scale(0.74);
+    margin: -6% -13%;
+  }
+}

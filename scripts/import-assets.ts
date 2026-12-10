@@ -12,7 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import sharp, { type OverlayOptions } from "sharp";
 
-type Kind = "image" | "crop" | "pixel" | "pixelate" | "og";
+type Kind = "image" | "crop" | "pixel" | "pixelate" | "og" | "move-reel";
 interface Entry {
   id: string;
   src: string;
@@ -31,6 +31,11 @@ interface Entry {
   grid?: { cols: number; rows: number; frameW: number; frameH: number };
   title?: string;
   download?: boolean;
+  hero?: string;
+  move?: string;
+  height?: number;
+  step?: number;
+  label?: string;
 }
 interface Output {
   id: string;
@@ -44,6 +49,71 @@ interface Output {
   frameH?: number;
   cols?: number;
   rows?: number;
+}
+
+interface MoveLayer {
+  sheet: string;
+  off: [number, number];
+  fw: number;
+  fh: number;
+  cols: number;
+}
+
+/**
+ * A hero's Art as one reel: the game's character layer and effects layer (from the Hero Moves
+ * packages, data/battle/move_packages.json) composited per frame, every `step`-th frame kept
+ * (24 fps -> 12 fps for the stepped 90s feel), scaled to `height`, laid out in an 8-column grid.
+ */
+async function moveReel(e: Entry, pkgPath: string, base: string, url: (p: string) => string): Promise<Output> {
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+  const move = pkg.solo?.[e.hero!]?.[e.move!];
+  if (!move) throw new Error(`${e.id}: move ${e.hero}/${e.move} not in move_packages.json`);
+  const gameDir = path.join(GAME_ROOT, "5 - Final Application", "Enuk - Tales");
+  const layers: MoveLayer[] = ["char_right", "vfx_right"].map((k) => move.layers[k]).filter(Boolean);
+  const decoded = await Promise.all(
+    layers.map(async (L) => {
+      const file = path.join(gameDir, L.sheet.replace("res://", ""));
+      const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+      return { L, data, info };
+    }),
+  );
+  const minX = Math.min(...layers.map((L) => L.off[0]));
+  const minY = Math.min(...layers.map((L) => L.off[1]));
+  const maxX = Math.max(...layers.map((L) => L.off[0] + L.fw));
+  const maxY = Math.max(...layers.map((L) => L.off[1] + L.fh));
+  const W = maxX - minX;
+  const H = maxY - minY;
+  const scale = Math.min((e.height ?? 200) / H, 420 / W);
+  const fw = Math.round(W * scale);
+  const fh = Math.round(H * scale);
+  const step = e.step ?? 2;
+  const picks: number[] = [];
+  for (let i = 0; i < move.frames; i += step) picks.push(i);
+  const cols = 8;
+  const rows = Math.ceil(picks.length / cols);
+  const tiles: OverlayOptions[] = [];
+  for (const [n, i] of picks.entries()) {
+    const parts: OverlayOptions[] = [];
+    for (const { L, data, info } of decoded) {
+      const sx = (i % L.cols) * L.fw;
+      const sy = Math.floor(i / L.cols) * L.fh;
+      if (sy + L.fh > info.height) continue; // this layer has no frame here
+      const piece = await sharp(data, { raw: info }).extract({ left: sx, top: sy, width: L.fw, height: L.fh }).png().toBuffer();
+      parts.push({ input: piece, left: L.off[0] - minX, top: L.off[1] - minY });
+    }
+    const frame = await sharp({ create: { width: W, height: H, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+      .composite(parts)
+      .png()
+      .toBuffer();
+    const small = await sharp(frame).resize(fw, fh, { kernel: "lanczos3" }).png().toBuffer();
+    tiles.push({ input: small, left: (n % cols) * fw, top: Math.floor(n / cols) * fh });
+  }
+  const file = `${base}.webp`;
+  await sharp({ create: { width: fw * cols, height: fh * rows, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+    .composite(tiles)
+    .webp({ quality: 80, alphaQuality: 90, effort: 5 })
+    .toFile(file);
+  return { id: e.id, src: url(file), width: fw * cols, height: fh * rows, frames: picks.length, frameW: fw, frameH: fh, cols, rows, title: e.label };
 }
 
 const ROOT = process.cwd();
@@ -182,6 +252,8 @@ async function run() {
         cols: frames,
         rows: 1,
       });
+    } else if (e.kind === "move-reel" && e.hero && e.move) {
+      results.push(await moveReel(e, src, base, url));
     } else if (e.kind === "og") {
       const file = `${base}.jpg`;
       await sharp(src)

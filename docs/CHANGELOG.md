@@ -1,5 +1,25 @@
 # Changelog
 
+## Batch 4 — Heroes (2026-12-11)
+
+Checklist tasks: H-01 to H-07, A-05 (H-08 is the owner's review). Also: the Next.js dev badge is hidden (`devIndicators: false`, owner request).
+
+- **Hero data** (`src/content/heroes.ts`): all seven heroes, spoiler-free (nothing past the moment each joins). Name, title, race and quote come from Codex II. Recruit chapter, Arts, Double Techs and Lv 90 stat anchors come from `Enuk_Mechanics_01_Levels_Abilities_Combos.xlsx`. Stats print as letter grades against the best hero (S >= 92 %, A >= 78 %, B >= 62 %, C >= 47 %, D >= 32 %). Late Arts and Ultimates are left out; Triple Techs show as "? ? ?".
+- **Move reels** (A-05): a new `move-reel` kind in the import script combines each Art's character layer and effects layer from the game's Hero Moves packages (`data/battle/move_packages.json`), keeps every second frame (24 to 12 fps), scales to 220 px and packs an 8-column grid. One per hero: Sonic Blade, Temporal Prayer, Eclipse Unleashed, Obelisk Wallop, Trebuchet, Buster Shell, Stand By Me (2.7 MB total). The game's own `anim/special.png` sheets were not used: they are placeholders.
+- **Character select** (`/heroes`, `HeroSelect`): seven portrait tiles (listbox, roving focus: arrows, Home/End, Enter opens the file, B flips, double-click opens), stacked and preloaded full-body art with a light-sweep wipe (AN-12) inside counter-rotating rings tinted with the hero's element, the pixel idle sprite, a hero file with chips, stepped stat bars (AN-13) and a typewriter bio (AN-14), a card flip to Signature Arts (AN-15), the selection mirrored to `#slug`, swipe to change hero on touch. Phones get a sideways-scrolling tile strip.
+- **Hero pages** (`/heroes/[slug]`, 7 static pages, unknown slugs 404): splash with element-coloured ring and particles, status grades, quote sticker; a spread with the bio (drop cap), the pixel sprite, a Power Tip that restates an Art's real effect, the move reel (AN-16: plays once in view, then on click) and the Arts list; "Teams up with" Double Tech cards linking to partners plus locked Triples; previous/next hero. Each page has its own Open Graph image.
+- `Typewriter` and `ArtsReel` components; `body { overflow-x: clip }` so decorations (crop marks) never cause sideways scrolling; spreads leave room in the trim for their crop marks.
+- Tests: 31 pass, 5 skipped by design (keyboard select, hash links, all seven hero pages, 404, OG image). The 404 test failed once under the full parallel run and passed on two reruns; watch it.
+
+### Measurements (headless Chrome, no GPU)
+
+| Page              | Setup          | FPS  | Worst frame |
+| ----------------- | -------------- | ---- | ----------- |
+| /heroes idle      | 1440×900       | 55.5 | 33 ms       |
+| /heroes hero swap | 1440×900       | 48.8 | 50 ms       |
+| /heroes           | 390 px, CPU ×4 | 60.2 | 17 ms       |
+| /heroes/vesper    | 390 px, CPU ×4 | 60.3 | 17 ms       |
+
 ## Batch 3 — Title gate and cover (2026-12-11)
 
 Checklist tasks: G-01 to G-07, N-08, N-09 (G-08 is the owner's review).

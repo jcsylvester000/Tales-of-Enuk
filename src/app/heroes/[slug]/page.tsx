@@ -1,0 +1,200 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { CSSProperties } from "react";
+import { PageTurn } from "@/components/chrome/PageTurn";
+import { Spread } from "@/components/magazine/Spread";
+import { PowerTip } from "@/components/magazine/PowerTip";
+import { Sticker } from "@/components/magazine/Sticker";
+import { DialogFrame } from "@/components/game/DialogFrame";
+import { ElementChip, TagChip } from "@/components/game/ElementChip";
+import { StatBar } from "@/components/game/StatBar";
+import { ArtsReel } from "@/components/game/ArtsReel";
+import { PixelSprite } from "@/components/fx/PixelSprite";
+import { Particles } from "@/components/fx/Particles";
+import { DOUBLE_TECHS, HEROES, STAT_KEYS, TRIPLE_COUNTS, gradeFor, heroBySlug } from "@/content/heroes";
+import { asset } from "@/lib/assets";
+import styles from "./hero.module.css";
+
+/** All seven pages are built at compile time; any other slug is a 404 (Cache Components forbids dynamicParams). */
+export function generateStaticParams() {
+  return HEROES.map((h) => ({ slug: h.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/heroes/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const hero = heroBySlug(slug);
+  if (!hero) return {};
+  return {
+    title: `${hero.name}, ${hero.title}`,
+    description: `${hero.name}: ${hero.role}. ${hero.bio}`,
+    openGraph: {
+      images: [{ url: `/assets/og/${hero.slug}.jpg`, width: 1200, height: 630, alt: `${hero.name}, ${hero.title}` }],
+    },
+  };
+}
+
+export default async function HeroPage({ params }: PageProps<"/heroes/[slug]">) {
+  const { slug } = await params;
+  const hero = heroBySlug(slug);
+  if (!hero) notFound();
+
+  const i = HEROES.findIndex((h) => h.slug === hero.slug);
+  const prev = HEROES[(i - 1 + HEROES.length) % HEROES.length];
+  const next = HEROES[(i + 1) % HEROES.length];
+  const full = asset(`${hero.slug}-full`);
+  const doubles = DOUBLE_TECHS.filter((t) => t.heroes.includes(hero.slug));
+  const reel = asset(`${hero.slug}-reel`);
+
+  return (
+    <PageTurn>
+      <main id="main" className={styles.page} style={{ "--hero": `var(${hero.colourVar})` } as CSSProperties}>
+        {/* ---------- Splash ---------- */}
+        <section className={`${styles.splash} tex-halftone`} aria-labelledby="hero-name">
+          <div className={styles.art}>
+            <span className={styles.glow} aria-hidden />
+            <Image
+              src={full.src}
+              alt={`${hero.name}, ${hero.title}`}
+              width={full.width}
+              height={full.height}
+              priority
+              sizes="(max-width: 900px) 80vw, 560px"
+              className={styles.full}
+            />
+            <div className={styles.particles} aria-hidden>
+              <Particles
+                kind={
+                  hero.elements[0] === "fire"
+                    ? "embers"
+                    : hero.elements[0] === "earth"
+                      ? "leaves"
+                      : hero.elements[0] === "ice"
+                        ? "snow"
+                        : "sparkles"
+                }
+                density={0.35}
+                seed={i + 3}
+              />
+            </div>
+          </div>
+          <div className={styles.file}>
+            <p className={styles.kicker}>
+              Hero file {String(i + 1).padStart(2, "0")} / 07 · Page {12 + i * 2}
+            </p>
+            <h1 id="hero-name" className={styles.name}>
+              {hero.name}
+            </h1>
+            <p className={styles.title}>{hero.title}</p>
+            <div className={styles.chips}>
+              {hero.elements.map((e) => (
+                <ElementChip key={e} element={e} />
+              ))}
+              <TagChip>{hero.race}</TagChip>
+            </div>
+            <DialogFrame label="STATUS" className={styles.status}>
+              <p className={styles.role}>{hero.role}</p>
+              {STAT_KEYS.map((s) => (
+                <StatBar key={s.key} label={s.label} grade={gradeFor(hero.slug, s.key)} colourVar={s.colourVar} />
+              ))}
+              <p className={styles.gradeNote}>Grades compare the seven heroes at the same level.</p>
+            </DialogFrame>
+            <p className={styles.joins}>Joins the party in {hero.joins}</p>
+            <div className={styles.quote}>
+              <Sticker tone="parchment" tilt={-3}>
+                &ldquo;{hero.quote}&rdquo;
+              </Sticker>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- Spread: who + arts ---------- */}
+        <Spread
+          label={`${hero.name}: profile and signature Arts`}
+          left={
+            <div className={styles.left}>
+              <h2 className={`${styles.h2} ink-bleed`}>Who is {hero.name}?</h2>
+              <p className={styles.bio}>{hero.bio}</p>
+              <div className={styles.spriteRow}>
+                <PixelSprite id={`${hero.slug}-px-idle`} scale={3} fps={8} label={`${hero.name}, pixel sprite`} />
+                <p className={styles.spriteNote}>In the field, {hero.name} looks like this.</p>
+              </div>
+              <PowerTip>{hero.tip}</PowerTip>
+            </div>
+          }
+          right={
+            <div className={styles.right}>
+              <h2 className={`${styles.h2} ink-bleed`}>Signature Arts</h2>
+              <ArtsReel id={`${hero.slug}-reel`} label={reel.title ?? "Signature Art"} />
+              <ul className={styles.arts}>
+                {hero.arts.map((a) => (
+                  <li key={a.name}>
+                    <b>{a.name}</b>
+                    <span>{a.effect}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          }
+        />
+
+        {/* ---------- Team-ups ---------- */}
+        <section className={styles.techs} aria-labelledby="techs-heading">
+          <h2 id="techs-heading" className={styles.h2Night}>
+            Teams up with
+          </h2>
+          <ul className={styles.techList}>
+            {doubles.map((t) => {
+              const partner = heroBySlug(t.heroes.find((h) => h !== hero.slug)!)!;
+              const p = asset(`${partner.slug}-portrait`);
+              return (
+                <li key={t.name}>
+                  <DialogFrame label="DOUBLE TECH" className={styles.tech}>
+                    <Link
+                      href={`/heroes/${partner.slug}`}
+                      className={styles.partner}
+                      transitionTypes={["page-forward"]}
+                    >
+                      <Image src={p.src} alt="" width={64} height={64} className={styles.partnerImg} />
+                      <span>with {partner.name}</span>
+                    </Link>
+                    <p className={styles.techName}>{t.name}</p>
+                    <p className={styles.techEffect}>{t.effect}</p>
+                  </DialogFrame>
+                </li>
+              );
+            })}
+            {Array.from({ length: TRIPLE_COUNTS[hero.slug] }, (_, k) => (
+              <li key={`triple-${k}`}>
+                <DialogFrame label="TRIPLE TECH" className={`${styles.tech} ${styles.locked}`}>
+                  <p className={styles.techName}>? ? ?</p>
+                  <p className={styles.techEffect}>Three heroes, one move. Find the right party to reveal it.</p>
+                </DialogFrame>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* ---------- Prev / next ---------- */}
+        <nav className={styles.pager} aria-label="Other heroes">
+          <Link href={`/heroes/${prev.slug}`} className={styles.pagerLink} transitionTypes={["page-back"]}>
+            <span className={styles.pagerDir}>◀ Previous</span>
+            <span className={styles.pagerName}>{prev.name}</span>
+          </Link>
+          <Link href={`/heroes#${hero.slug}`} className={styles.pagerAll} transitionTypes={["page-back"]}>
+            All seven heroes
+          </Link>
+          <Link
+            href={`/heroes/${next.slug}`}
+            className={`${styles.pagerLink} ${styles.pagerNext}`}
+            transitionTypes={["page-forward"]}
+          >
+            <span className={styles.pagerDir}>Next ▶</span>
+            <span className={styles.pagerName}>{next.name}</span>
+          </Link>
+        </nav>
+      </main>
+    </PageTurn>
+  );
+}

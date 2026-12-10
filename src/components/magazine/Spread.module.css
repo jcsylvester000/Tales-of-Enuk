@@ -2,7 +2,8 @@
   position: relative;
   display: grid;
   grid-template-columns: 1fr 34px 1fr;
-  max-width: var(--page-max);
+  /* leave room in the trim for the crop marks */
+  max-width: calc(var(--page-max) - 2 * var(--space-6));
   margin: var(--space-7) auto;
   box-shadow:
     var(--shadow-hard-lg),

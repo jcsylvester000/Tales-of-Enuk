@@ -45,6 +45,9 @@
     font-size: 17px;
     line-height: 1.55;
     min-height: 100dvh;
+    /* Decorations (crop marks, overscanned parallax) may poke past the edge; never scroll sideways.
+       clip (not hidden) keeps position: sticky working for the nav. */
+    overflow-x: clip;
   }
   /* Visible keyboard focus everywhere: the Methrill ring */
   :focus-visible {

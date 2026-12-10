@@ -1,0 +1,332 @@
+.page {
+  --hero: var(--el-aether);
+}
+
+/* ---------- splash ---------- */
+.splash {
+  position: relative;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) 0;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: var(--space-6);
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+}
+.splash::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(
+    ellipse at 30% 55%,
+    color-mix(in srgb, var(--hero), transparent 70%),
+    #141c31 45%,
+    var(--ink) 100%
+  );
+}
+.art {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  min-height: 620px;
+}
+.glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 78%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 2px dashed color-mix(in srgb, var(--hero), transparent 40%);
+  box-shadow: 0 0 100px color-mix(in srgb, var(--hero), transparent 55%) inset;
+  animation: spin 70s linear infinite;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.full {
+  position: relative;
+  width: auto;
+  height: min(700px, 80vh);
+  filter: drop-shadow(0 20px 26px rgb(0 0 0 / 0.6));
+  animation: rise 700ms var(--ease-out) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+.particles {
+  position: absolute;
+  inset: 0;
+}
+.file {
+  display: grid;
+  gap: 10px;
+  align-content: center;
+  padding-bottom: var(--space-6);
+}
+.kicker {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--ember);
+}
+.name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(56px, 8vw, 104px);
+  line-height: 0.85;
+  color: var(--gold);
+  -webkit-text-stroke: 2px var(--black);
+  paint-order: stroke fill;
+  text-shadow:
+    5px 5px 0 color-mix(in srgb, var(--hero), black 25%),
+    10px 10px 0 var(--black);
+}
+.title {
+  font-family: var(--font-lore);
+  font-style: italic;
+  font-size: 28px;
+  color: #e6dcc0;
+}
+.status {
+  max-width: 460px;
+  margin-top: 12px;
+}
+.role {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  line-height: 1.5;
+  color: var(--glow);
+  margin-top: 6px;
+}
+.gradeNote {
+  font-size: 12px;
+  color: var(--text-on-night-muted);
+}
+.joins {
+  font-size: 15px;
+  color: var(--text-on-night-muted);
+}
+.quote {
+  margin-top: 6px;
+}
+
+/* ---------- spread ---------- */
+.h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1;
+  color: var(--night);
+  text-shadow: 3px 3px 0 var(--brass);
+  margin-bottom: var(--space-4);
+}
+.left,
+.right {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+}
+.bio {
+  font-family: var(--font-lore);
+  font-size: 21px;
+  line-height: 1.5;
+  max-width: 42ch;
+}
+.bio::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 0.8;
+  margin: 6px 8px 0 0;
+  color: var(--ember);
+}
+.spriteRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
+  padding: var(--space-3);
+  background: var(--night);
+  border: 3px solid var(--black);
+  box-shadow: var(--shadow-hard);
+  width: fit-content;
+}
+.spriteNote {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  line-height: 1.6;
+  color: var(--gold);
+  max-width: 18ch;
+}
+.arts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.arts li {
+  display: grid;
+  gap: 2px;
+  padding-bottom: 10px;
+  border-bottom: 2px dashed var(--parchment-edge);
+}
+.arts b {
+  font-family: var(--font-brand);
+  font-weight: 900;
+  font-size: 17px;
+}
+.arts span {
+  font-size: 15px;
+  color: var(--text-on-parchment-muted);
+}
+
+/* ---------- team-ups ---------- */
+.techs {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+.h2Night {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 40px;
+  color: var(--gold);
+  text-shadow:
+    3px 3px 0 var(--ember),
+    6px 6px 0 var(--black);
+  margin-bottom: var(--space-5);
+}
+.techList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--space-5);
+}
+.tech {
+  height: 100%;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.partner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--text-on-night-muted);
+  text-decoration: none;
+}
+.partner:hover span {
+  color: var(--gold);
+}
+.partnerImg {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  object-position: 50% 10%;
+  border: 2px solid var(--brass);
+}
+.techName {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.05;
+  color: var(--white);
+}
+.techEffect {
+  font-size: 14px;
+  color: var(--text-on-night-muted);
+}
+.locked {
+  filter: saturate(0.3);
+  border-style: dashed;
+}
+.locked .techName {
+  color: var(--el-physical);
+  letter-spacing: 0.3em;
+}
+
+/* ---------- pager ---------- */
+.pager {
+  max-width: var(--page-max);
+  margin: var(--space-8) auto 0;
+  padding: 0 var(--space-5);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--space-4);
+  align-items: center;
+}
+.pagerLink {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  background: #141c31;
+  border: 2px solid var(--brass);
+  box-shadow: var(--shadow-hard-sm);
+  text-decoration: none;
+  color: var(--parchment);
+}
+.pagerLink:hover {
+  border-color: var(--gold);
+}
+.pagerNext {
+  text-align: right;
+}
+.pagerDir {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--glow);
+}
+.pagerName {
+  font-family: var(--font-brand);
+  font-weight: 900;
+  font-size: 22px;
+  color: var(--gold);
+}
+.pagerAll {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--ink);
+  background: var(--gold);
+  padding: 14px;
+  border: 2px solid var(--black);
+  box-shadow: var(--shadow-hard-sm);
+  text-decoration: none;
+}
+
+:global(:root[data-motion="reduced"]) .glow {
+  animation: none;
+}
+
+@media (max-width: 900px) {
+  .splash {
+    grid-template-columns: 1fr;
+    padding-top: var(--space-4);
+  }
+  .art {
+    min-height: 460px;
+  }
+  .full {
+    height: 460px;
+  }
+  .pager {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pagerAll {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    text-align: center;
+  }
+}

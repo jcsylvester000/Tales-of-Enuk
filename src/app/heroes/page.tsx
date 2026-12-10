@@ -1,11 +1,21 @@
 import type { Metadata } from "next";
-import { AtThePrinter } from "@/components/chrome/AtThePrinter";
+import { PageTurn } from "@/components/chrome/PageTurn";
+import { HeroSelect } from "@/components/heroes/HeroSelect";
 import { SECTIONS } from "@/content/site";
 
 const section = SECTIONS[2];
 
-export const metadata: Metadata = { title: section.title, description: section.blurb };
+export const metadata: Metadata = {
+  title: section.title,
+  description: "Seven strangers, one failing world. Meet Malakor, Lyra, Vesper, Kaelen, Bardock, Cera and Syd.",
+};
 
-export default function Page() {
-  return <AtThePrinter section={section} batch={4} />;
+export default function HeroesPage() {
+  return (
+    <PageTurn>
+      <main id="main">
+        <HeroSelect />
+      </main>
+    </PageTurn>
+  );
 }
