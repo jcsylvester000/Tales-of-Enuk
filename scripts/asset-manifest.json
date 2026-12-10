@@ -977,6 +977,15 @@
       "use": "syd hero page Arts reel (Stand By Me)",
       "height": 220,
       "step": 2
+    },
+    {
+      "id": "frostfell-section-map",
+      "src": "5 - Final Application/Enuk - Tales/art/world/frostfell/world_frostfell_master.png",
+      "kind": "image",
+      "out": "world/frostfell-section-map",
+      "spoiler": "None",
+      "use": "World: strategy-guide map spread (WM-01, 1254 px)",
+      "maxWidth": 1254
     }
   ]
 }

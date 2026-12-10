@@ -54,6 +54,6 @@ test("reduced motion removes particles and the nav walker", async ({ browser }) 
   await page.goto("/dev/kit");
   await expect(page.locator("html")).toHaveAttribute("data-motion", "reduced");
   await page.waitForTimeout(300);
-  expect(await page.locator('[class*="Particles-module"][class*="layer"]').count()).toBe(0);
+  expect(await page.locator('[data-fx="particles"]').count()).toBe(0);
   await ctx.close();
 });

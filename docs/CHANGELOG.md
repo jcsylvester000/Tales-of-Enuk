@@ -1,5 +1,32 @@
 # Changelog
 
+## Batch 5 — The World (2026-12-11)
+
+Checklist tasks: W-01 to W-07, N-10 (W-08 is the owner's review).
+
+- **Region data** (`src/content/regions.ts`, W-01): the three surface rings and eleven public places (ten towns plus the Glacial Fissure), each with a crest or a snapshot, a kind, a one-line hook (draft copy for C-01) and the ring's element. No underground, celestial or post-Chapter IV places.
+- **Pins at canon positions** (W-02): copied from `data/world/enuk_world.json` (pixels of the 1254 px official map), never eyeballed. Checked by eye at zoom: the Meridian pins land on the oasis ruins, the hot-spring lake, the fallen colossus and the golden city. Owner to confirm.
+- **Atlas** (`Atlas`, W-03 to W-05): the official map pasted on the page like a photo, with tape and gold corners. It tilts toward the mouse (AN-17); pins drop in on first view and the chosen one bobs (AN-18); ring cards zoom the map to that ring's pins with the pins counter-scaling (AN-19); each ring swaps the weather (AN-20): snow, leaves and fireflies, or blowing sand with a heat shimmer. A readout shows the chosen place and links to its entry below. Keyboard and touch work; reduced motion is flat and still.
+- **Region panels** (`RegionPanels`, W-06): one per ring, using the game's own three-plate parallax scenes (Frostfell, Kael-Tora, Luxor) with the ring's weather, a drop-cap intro, chips and an entry card per place. Images are lazy and the panels use `content-visibility: auto`.
+- **Strategy-guide spread** (`GuideSpread`, N-10): the Frostfell Rim section map (`world_frostfell_master.png`, added to the manifest as `frostfell-section-map`) with an A–H / 1–8 grid and callouts at the positions in `data/world/frostfell_map.json`: four places, four monster dens, the river crossing and the frozen lake. Map key with grid references, and a 15-item checklist (places, the Fissure's five chests from `data/dungeons/glacial_fissure_iso.json`, monsters, the two shops in `data/towns/frostfell.json`) saved in this browser (`enuk.guide.frostfell.v1`) with a progress bar, Clear and a "100% complete!" starburst.
+- **Phones** (W-07): ring cards become a row of tabs; readout under the map; panels and the spread stack; the jump links hide under 560 px. No sideways scroll (tested at 412 px).
+- **Heat shimmer, measured twice:** an SVG `<animate>` on the turbulence seed made Chrome redraw the filter every frame (60 → 29 fps), so the seed is now stepped from JS at 6 fps. Blowing sand animating over the filtered map still forced a redraw each frame (27 fps), so on desktop the shimmer replaces the sand on the atlas; phones (no shimmer) keep the sand, and so does the Meridian panel.
+- **Test fix:** the reduced-motion particle checks matched a CSS-module class name, which production builds rename, so they could never fail. Particles now carry `data-fx="particles"`, and the world test first proves particles are on in full motion.
+- Tests: 46 pass, 6 skipped by design. One run had a single failure in the cover's subscription-card test; the rerun passed.
+
+### Measurements (headless Chrome, no GPU)
+
+| Page / action                         | Setup          | FPS       | Worst frame |
+| ------------------------------------- | -------------- | --------- | ----------- |
+| /world atlas idle, Frostfell (snow)   | 1440×900       | 48–60     | 50 ms       |
+| /world atlas idle, Meridian (shimmer) | 1440×900       | 48–51     | 50 ms       |
+| /world ring zooms ×3                  | 1440×900       | 45.3      | 50 ms       |
+| /world scrolling the panels           | 1440×900       | 57–58     | 50 ms       |
+| /world ring zooms ×3                  | 412 px, CPU ×4 | 58.3–59.0 | 50 ms       |
+| /world scrolling the panels           | 412 px, CPU ×4 | 59–60     | 50 ms       |
+
+Desktop numbers carry the same software-painting caveat as Batch 3; re-measure in QA-04. If a real GPU still drops on Meridian, turn the shimmer off first (one CSS rule).
+
 ## Batch 4 — Heroes (2026-12-11)
 
 Checklist tasks: H-01 to H-07, A-05 (H-08 is the owner's review). Also: the Next.js dev badge is hidden (`devIndicators: false`, owner request).

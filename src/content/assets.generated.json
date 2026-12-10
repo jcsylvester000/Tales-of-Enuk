@@ -723,5 +723,11 @@
     "cols": 8,
     "rows": 3,
     "title": "Stand By Me"
+  },
+  "frostfell-section-map": {
+    "id": "frostfell-section-map",
+    "src": "/assets/world/frostfell-section-map.webp",
+    "width": 1254,
+    "height": 1254
   }
 }

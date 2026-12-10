@@ -1,0 +1,443 @@
+.atlas {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5);
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 780px);
+  justify-content: center;
+  gap: var(--space-7);
+  align-items: start;
+}
+:is(.ringCard, .pin)[data-ring="frostfell"] {
+  --rc: var(--el-ice);
+}
+:is(.ringCard, .pin)[data-ring="heartlands"] {
+  --rc: var(--el-earth);
+}
+:is(.ringCard, .pin)[data-ring="meridian"] {
+  --rc: var(--el-fire);
+}
+
+/* ---------- ring cards (W-04) ---------- */
+.side {
+  display: grid;
+  gap: var(--space-4);
+}
+.h2 {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: var(--night);
+}
+.rings {
+  display: grid;
+  gap: var(--space-3);
+}
+.ringCard {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 8px 14px 8px 8px;
+  text-align: left;
+  color: var(--parchment);
+  background: var(--night);
+  border: 3px solid var(--black);
+  box-shadow: 4px 4px 0 var(--rc);
+  cursor: pointer;
+  transition:
+    transform 120ms steps(3),
+    box-shadow 120ms steps(3);
+}
+.ringCard:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--rc);
+}
+.ringCard[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--rc), var(--night) 55%);
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--rc);
+}
+.numeral {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: 26px;
+  color: var(--ink);
+  background: var(--rc);
+  border: 3px solid var(--black);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.ringText {
+  display: grid;
+  gap: 4px;
+}
+.ringName {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1;
+}
+.ringTag {
+  font-size: 13px;
+  color: var(--text-on-night-muted);
+}
+.allBtn {
+  justify-self: start;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  padding: 8px 10px;
+  color: var(--night);
+  background: transparent;
+  border: 2px dashed var(--night);
+  cursor: pointer;
+}
+.allBtn[aria-pressed="true"] {
+  background: var(--night);
+  color: var(--gold);
+  border-style: solid;
+}
+
+/* ---------- readout ---------- */
+.readout {
+  margin-top: var(--space-2);
+}
+.readoutBody {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: 96px;
+}
+.crest img {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  filter: drop-shadow(2px 3px 0 var(--black));
+}
+.photo img {
+  width: 104px;
+  height: 72px;
+  object-fit: cover;
+  border: 3px solid var(--parchment);
+  box-shadow: var(--shadow-hard-sm);
+  transform: rotate(-3deg);
+}
+.placeName {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 20px;
+  color: var(--gold);
+  line-height: 1.05;
+}
+.placeHook {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.readoutChips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--space-3);
+}
+.more {
+  margin-left: auto;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--glow);
+}
+.more::after {
+  content: " ▼";
+}
+
+/* ---------- map stage (W-03) ---------- */
+.stage {
+  perspective: 1400px;
+}
+.tilt {
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  transform: rotate(-1.2deg) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 200ms var(--ease-out);
+  will-change: transform;
+}
+.frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border: 10px solid var(--night);
+  outline: 3px solid var(--brass);
+  outline-offset: -6px;
+  box-shadow: var(--shadow-hard-lg);
+  background: var(--ink);
+  isolation: isolate;
+}
+.plane {
+  --z: 1;
+  --tx: 0%;
+  --ty: 0%;
+  position: absolute;
+  inset: 0;
+  transform: translate(var(--tx), var(--ty)) scale(var(--z));
+  transition: transform 700ms cubic-bezier(0.6, 0, 0.2, 1);
+  /* own compositor layer: the weather above it must not force the heat filter to redraw (measured) */
+  will-change: transform;
+}
+.map {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (min-width: 1100px) and (pointer: fine) {
+  .plane[data-heat="y"] {
+    filter: url(#enuk-heat);
+  }
+}
+.weather {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.weather > * {
+  position: absolute;
+  inset: 0;
+}
+.cornerTL,
+.cornerBR {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 4px solid var(--gold);
+  z-index: 3;
+  pointer-events: none;
+}
+.cornerTL {
+  top: 6px;
+  left: 6px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.cornerBR {
+  right: 6px;
+  bottom: 6px;
+  border-left: 0;
+  border-top: 0;
+}
+.tape {
+  z-index: 4;
+}
+.tapeA {
+  top: -12px;
+  left: 18%;
+}
+.tapeB {
+  bottom: -10px;
+  right: 14%;
+  transform: rotate(8deg);
+}
+.caption {
+  margin-top: var(--space-4);
+  font-family: var(--font-lore);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--slate);
+}
+.defs {
+  position: absolute;
+}
+
+/* ---------- pins (W-02, AN-18) ---------- */
+.pin {
+  position: absolute;
+  z-index: 1;
+  width: 30px;
+  height: 40px;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transform: translate(-50%, -100%) scale(calc(1 / var(--z)));
+  transition:
+    transform 700ms cubic-bezier(0.6, 0, 0.2, 1),
+    opacity 300ms steps(3);
+}
+.pin[data-dim="y"] {
+  opacity: 0.3;
+}
+.pinHead {
+  position: absolute;
+  left: 3px;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  background: var(--rc);
+  border: 3px solid var(--black);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: inset -4px 4px 0 rgb(255 255 255 / 0.35);
+}
+.pinHead::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: var(--parchment);
+}
+.pin::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  bottom: 0;
+  width: 12px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.45);
+}
+.stage[data-in="n"] .pinHead {
+  opacity: 0;
+}
+.stage[data-in="y"] .pinHead {
+  animation: drop 520ms steps(8) var(--d) both;
+}
+.pin[aria-pressed="true"] {
+  z-index: 2;
+}
+.pin[aria-pressed="true"] .pinHead {
+  animation:
+    drop 520ms steps(8) var(--d) both,
+    bob 1s steps(4) 600ms infinite alternate;
+  background: var(--gold);
+}
+@keyframes drop {
+  0% {
+    opacity: 0;
+    translate: 0 -60px;
+  }
+  60% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  80% {
+    translate: 0 -8px;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes bob {
+  to {
+    translate: 0 -7px;
+  }
+}
+.pinLabel {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  translate: -50% 0;
+  white-space: nowrap;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  line-height: 1;
+  padding: 5px 6px;
+  color: var(--gold);
+  background: var(--ink);
+  border: 2px solid var(--brass);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms steps(2);
+}
+.pin:hover .pinLabel,
+.pin:focus-visible .pinLabel,
+.pin[aria-pressed="true"] .pinLabel {
+  opacity: 1;
+}
+
+/* ---------- reduced motion ---------- */
+:global(:root[data-motion="reduced"]) .tilt {
+  transform: rotate(-1.2deg);
+  transition: none;
+}
+:global(:root[data-motion="reduced"]) .plane,
+:global(:root[data-motion="reduced"]) .pin {
+  transition: none;
+}
+:global(:root[data-motion="reduced"]) .stage .pinHead {
+  animation: none;
+  opacity: 1;
+}
+
+/* ---------- W-07 phone / tablet ---------- */
+@media (max-width: 900px) {
+  .atlas {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-4);
+  }
+  .side {
+    position: static;
+    display: contents;
+  }
+  .h2 {
+    order: 1;
+  }
+  .rings {
+    order: 2;
+    grid-template-columns: repeat(3, 1fr) auto;
+    gap: 6px;
+  }
+  .stage {
+    order: 3;
+  }
+  .readout {
+    order: 4;
+  }
+  .ringCard {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    padding: 8px 4px;
+    gap: 6px;
+  }
+  .numeral {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+  .ringName {
+    font-size: 12px;
+  }
+  .ringTag {
+    display: none;
+  }
+  .allBtn {
+    align-self: stretch;
+    writing-mode: vertical-rl;
+    padding: 6px 4px;
+    font-size: 8px;
+  }
+  .frame {
+    border-width: 6px;
+  }
+  .tilt {
+    transform: none;
+  }
+  .pin {
+    width: 26px;
+    height: 34px;
+  }
+  .pinHead {
+    width: 20px;
+    height: 20px;
+  }
+}

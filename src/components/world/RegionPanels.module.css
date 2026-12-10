@@ -1,0 +1,204 @@
+.panels {
+  max-width: calc(var(--page-max) - 2 * var(--space-5));
+  margin: 0 auto;
+  padding: 0 var(--space-5) var(--space-8);
+  display: grid;
+  gap: var(--space-8);
+}
+.panel {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+  border: 4px solid var(--black);
+  box-shadow: var(--shadow-hard-lg);
+  scroll-margin-top: 80px;
+}
+.panel[data-ring="frostfell"] {
+  --rc: var(--el-ice);
+}
+.panel[data-ring="heartlands"] {
+  --rc: var(--el-earth);
+}
+.panel[data-ring="meridian"] {
+  --rc: var(--el-fire);
+}
+
+/* ---------- scene ---------- */
+.scene {
+  border-bottom: 4px solid var(--black);
+}
+.weather {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.weather > * {
+  position: absolute;
+  inset: 0;
+}
+.plate {
+  position: absolute;
+  left: var(--space-5);
+  bottom: var(--space-5);
+  display: grid;
+  gap: 6px;
+  padding: 14px 20px 16px;
+  background: rgb(18 26 46 / 0.82);
+  border: 3px solid var(--rc);
+  box-shadow: var(--shadow-hard);
+}
+.ringNo {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--rc);
+}
+.name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(30px, 5vw, 64px);
+  line-height: 0.9;
+  color: var(--gold);
+  -webkit-text-stroke: 1.5px var(--black);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--black);
+}
+.tagline {
+  font-family: var(--font-lore);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--parchment);
+}
+
+/* ---------- body ---------- */
+.body {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) 2.4fr;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  color: var(--night);
+}
+.intro {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+.lede {
+  font-family: var(--font-lore);
+  font-size: 21px;
+  line-height: 1.45;
+}
+.lede::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 58px;
+  line-height: 0.85;
+  padding: 4px 8px 0 0;
+  color: color-mix(in srgb, var(--rc), black 25%);
+  text-shadow: 3px 3px 0 var(--night);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.places {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-5);
+}
+.place {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 6px;
+  padding: var(--space-4);
+  background: var(--parchment);
+  border: 3px solid var(--night);
+  box-shadow: 4px 4px 0 var(--rc);
+  transform: rotate(var(--tilt));
+  scroll-margin-top: 100px;
+}
+.place:target {
+  outline: 4px dashed var(--ember);
+  outline-offset: 4px;
+  animation: flash 900ms steps(6) 2;
+}
+@keyframes flash {
+  50% {
+    outline-color: transparent;
+  }
+}
+.crest img {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  filter: drop-shadow(3px 3px 0 rgb(0 0 0 / 0.5));
+}
+.snap {
+  position: relative;
+  padding: 5px 5px 14px;
+  background: #fff;
+  box-shadow: var(--shadow-hard-sm);
+  transform: rotate(-2deg);
+}
+.snap img {
+  display: block;
+  width: 150px;
+  height: 84px;
+  object-fit: cover;
+}
+.kind {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--paper-ink, var(--slate));
+  padding: 3px 5px;
+  border: 2px solid currentColor;
+}
+.placeName {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1;
+}
+.hook {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+:global(:root[data-motion="reduced"]) .place:target {
+  animation: none;
+}
+
+@media (max-width: 900px) {
+  .panels {
+    padding: 0 var(--space-4) var(--space-7);
+    gap: var(--space-7);
+  }
+  .body {
+    grid-template-columns: 1fr;
+    padding: var(--space-5) var(--space-4);
+  }
+  .plate {
+    left: var(--space-3);
+    bottom: var(--space-3);
+    padding: 10px 12px;
+  }
+  .tagline {
+    font-size: 16px;
+  }
+  .places {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+  .place {
+    transform: none;
+  }
+}
+@media (max-width: 520px) {
+  .places {
+    grid-template-columns: 1fr;
+  }
+}

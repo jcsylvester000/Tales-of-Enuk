@@ -1,0 +1,78 @@
+.page {
+  color: var(--night);
+  padding-bottom: var(--space-6);
+}
+.head {
+  position: relative;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-2);
+  display: grid;
+  gap: var(--space-3);
+}
+.kicker {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--ember);
+}
+.h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(38px, 5.4vw, 76px);
+  line-height: 0.95;
+  color: var(--gold);
+  -webkit-text-stroke: 2px var(--night);
+  paint-order: stroke fill;
+  text-shadow:
+    5px 5px 0 var(--night),
+    9px 9px 0 var(--brass);
+}
+.deck {
+  max-width: 60ch;
+  font-family: var(--font-lore);
+  font-size: 21px;
+  line-height: 1.35;
+}
+.sticker {
+  position: absolute;
+  right: var(--space-6);
+  top: var(--space-5);
+}
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: var(--space-2);
+}
+.jump a {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  line-height: 1.3;
+  padding: 7px 9px;
+  color: var(--parchment);
+  background: var(--night);
+  border: 2px solid var(--black);
+  box-shadow: 3px 3px 0 var(--brass);
+  text-decoration: none;
+}
+.jump a:hover {
+  translate: -1px -1px;
+  box-shadow: 4px 4px 0 var(--ember);
+}
+@media (max-width: 900px) {
+  .head {
+    padding: var(--space-6) var(--space-4) 0;
+  }
+  .deck {
+    font-size: 19px;
+  }
+  .sticker {
+    position: static;
+    justify-self: start;
+  }
+}
+@media (max-width: 560px) {
+  .jump {
+    display: none;
+  }
+}

@@ -67,7 +67,12 @@ export function Particles({
 
   if (!ready || reducedMotion) return null;
   return (
-    <div ref={ref} className={`${styles.layer} ${styles[kind]} ${visible ? "" : styles.paused}`} aria-hidden>
+    <div
+      ref={ref}
+      className={`${styles.layer} ${styles[kind]} ${visible ? "" : styles.paused}`}
+      data-fx="particles"
+      aria-hidden
+    >
       {particles.map((p, i) => (
         <i
           key={i}
