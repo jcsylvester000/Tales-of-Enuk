@@ -1,0 +1,53 @@
+import { skipGate, test, expect } from "./helpers";
+
+/**
+ * C-02 Every image has an alt attribute. Empty alt is allowed only where the image is decorative because
+ * the same thing is named in text right beside it; this list is that audit (session 2026-12-11-12).
+ */
+const DECORATIVE = [
+  "mark.png", // nav logo mark beside the ENUK wordmark
+  "crests%2F", // crests next to the town or shop name
+  "parallax%2F", // depth layers; the base layer carries the alt
+  "-portrait.webp", // faces next to printed hero names (select tiles, partners, turn ribbon, reviews)
+  "bestiary%2F", // silhouettes ("? ? ?") and ad art; revealed cards carry the name
+  "vehicles%2F", // ad art beside the ad copy
+  "title-bg", // title gate backdrop behind the logo
+];
+
+const ROUTES = [
+  "/",
+  "/world",
+  "/heroes",
+  "/heroes/cera",
+  "/battle",
+  "/bestiary",
+  "/gallery",
+  "/codex",
+  "/media",
+  "/subscribe",
+  "/back-pages",
+];
+
+test("every image has alt text, and empty alt only on audited decorative images", async ({ page }) => {
+  test.slow();
+  await skipGate(page);
+  for (const r of ROUTES) {
+    await page.goto(r);
+    const imgs = await page.evaluate(() =>
+      [...document.querySelectorAll("img")].map((i) => ({
+        alt: i.getAttribute("alt"),
+        src: i.getAttribute("src") ?? "",
+        hidden: !!i.closest("[aria-hidden='true'],[inert]"),
+      })),
+    );
+    for (const i of imgs) {
+      expect(i.alt, `${r}: ${i.src} has no alt attribute`).not.toBeNull();
+      if (i.alt === "" && !i.hidden) {
+        expect(
+          DECORATIVE.some((d) => i.src.includes(d)),
+          `${r}: ${i.src} has empty alt`,
+        ).toBe(true);
+      }
+    }
+  }
+});

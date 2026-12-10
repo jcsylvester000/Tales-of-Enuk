@@ -7,6 +7,8 @@ import { Footer } from "@/components/chrome/Footer";
 import { CrtOverlay } from "@/components/fx/CrtOverlay";
 import { CursorTrail } from "@/components/fx/CursorTrail";
 import { Bit16Filter } from "@/components/fx/Bit16Filter";
+import { SoundDirector } from "@/components/sound/SoundDirector";
+import { Konami } from "@/components/eggs/Konami";
 import "./globals.css";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -52,6 +54,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <Folio />
           <CursorTrail />
+          <SoundDirector />
+          <Konami />
         </SettingsProvider>
         <CrtOverlay />
         <Bit16Filter />

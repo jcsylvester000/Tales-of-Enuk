@@ -47,13 +47,15 @@ Rules:
 | AN-34 | Game Over 404                                                 | countdown 1 s ticks; heart blinks `steps(2)`                               | `GameOver`                          | no blink (countdown still stoppable)   |
 | AN-35 | Sticker slap                                                  | pop easing (one-time)                                                      | `Sticker`                           | shown at once                          |
 | AN-36 | Footer buggy                                                  | stepped (280 steps across)                                                 | `FooterBuggy`                       | hidden                                 |
+| AN-37 | Konami egg                                                    | troop marches 12 s linear; one screen shake `steps(6)`                     | `Konami`                            | walkers stand still; no shake          |
 | AN-38 | Spread corner curl                                            | smooth (hover)                                                             | `Spread`                            | small static curl                      |
 | AN-39 | Marker circles                                                | stepped draw (`steps(12)`)                                                 | `MagShot`                           | drawn at once                          |
 | AN-41 | Fall-out subscription card                                    | smooth flutter (one-time)                                                  | `FalloutCard`                       | appears in place                       |
 | AN-42 | Demo disc                                                     | smooth spin, faster while loading; rainbow conic sheen                     | `DemoDisc`                          | still disc                             |
+| AN-43 | Attract mode                                                  | hero pages flip `steps(8)` every 3.2 s; PRESS START blinks                 | `AttractMode`                       | never runs (also off on phones)        |
 | AN-44 | Memory Card save bar                                          | stepped (`steps(10)`)                                                      | `MemoryCard`                        | instant save                           |
 | AN-45 | VHS overlay                                                   | tracking band `steps(24)`, OSD fades `steps(2)`; switchable                | `CrtPlayer`                         | no rolling band                        |
 | AN-46 | 16-bit mode                                                   | n/a (filter)                                                               | `Bit16Filter` + `globals.css`       | unaffected                             |
 | AN-47 | NEW! tags / marquee                                           | stepped blink, smooth scroll                                               | `NewTag`, `Marquee`                 | static                                 |
 
-Later batches add AN-37 and AN-43 to this table as they are built.
+All AN-xx rows from the plan are now in this table.

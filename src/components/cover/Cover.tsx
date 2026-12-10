@@ -20,7 +20,14 @@ export function Cover() {
   const logo = asset("logo");
   return (
     <section className={`${styles.cover} tex-scanlines`} aria-label="Cover: Slyderverse Monthly, Issue #01">
-      <Image src={art.src} alt="" fill priority sizes="100vw" className={styles.art} />
+      <Image
+        src={art.src}
+        alt="Cover art: the seven heroes stand together on a neon-lit plaza in Neo-Luxor at sunset."
+        fill
+        priority
+        sizes="100vw"
+        className={styles.art}
+      />
       <div className={styles.shade} aria-hidden />
       <div className={styles.sparkles} aria-hidden>
         <Particles kind="sparkles" density={0.35} seed={5} />

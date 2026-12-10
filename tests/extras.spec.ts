@@ -1,5 +1,4 @@
-import { test, expect } from "@playwright/test";
-import { skipGate } from "./helpers";
+import { skipGate, test, expect } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
   await skipGate(page);

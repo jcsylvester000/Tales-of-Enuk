@@ -12,6 +12,7 @@ export type MotionPref = "full" | "reduced";
 export interface Settings {
   motion: MotionPref;
   sound: boolean;
+  ambience: boolean; // section background sound; only ever plays while `sound` is on
   crt: boolean;
   bit16: boolean;
   seenGate: boolean;
@@ -22,6 +23,7 @@ export const SETTINGS_KEY = "enuk.settings.v1";
 export const DEFAULT_SETTINGS: Settings = {
   motion: "full",
   sound: false, // never play audio before the visitor opts in
+  ambience: true,
   crt: true,
   bit16: false,
   seenGate: false,
@@ -44,6 +46,7 @@ function readSettings(): Settings {
     return {
       motion: saved.motion === "reduced" || saved.motion === "full" ? saved.motion : base.motion,
       sound: typeof saved.sound === "boolean" ? saved.sound : base.sound,
+      ambience: typeof saved.ambience === "boolean" ? saved.ambience : base.ambience,
       crt: typeof saved.crt === "boolean" ? saved.crt : base.crt,
       bit16: typeof saved.bit16 === "boolean" ? saved.bit16 : base.bit16,
       seenGate: typeof saved.seenGate === "boolean" ? saved.seenGate : base.seenGate,

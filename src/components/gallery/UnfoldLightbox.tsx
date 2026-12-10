@@ -3,6 +3,7 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import type { GalleryItem } from "@/content/gallery";
 import { asset } from "@/lib/assets";
+import { playCancel } from "@/lib/sound";
 import styles from "./UnfoldLightbox.module.css";
 
 const PANELS = 4;
@@ -69,7 +70,15 @@ export function UnfoldLightbox({ item, onClose }: { item: GalleryItem | null; on
                   Download full size <small>1672 × 941 JPG</small>
                 </a>
               )}
-              <button type="button" className={styles.close} onClick={onClose} autoFocus>
+              <button
+                type="button"
+                className={styles.close}
+                onClick={() => {
+                  playCancel();
+                  onClose();
+                }}
+                autoFocus
+              >
                 Close <small>Esc</small>
               </button>
             </div>

@@ -1,0 +1,56 @@
+.credits {
+  width: min(520px, 92vw);
+  margin: auto;
+  padding: 0;
+  border: 4px solid var(--gold);
+  background: #000;
+  color: #fff;
+}
+.credits::backdrop {
+  background: rgb(0 0 0 / 0.85);
+}
+.roll {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+}
+.roll h2 {
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--gold);
+}
+.roll dl {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+.roll dt {
+  margin-top: 10px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--glow);
+}
+.roll dd {
+  margin: 0;
+  font-size: 16px;
+}
+.secret {
+  font-size: 14px;
+  color: var(--text-on-night-muted);
+}
+.secret a {
+  color: var(--gold);
+}
+.roll button {
+  min-height: 44px;
+  padding: 8px 18px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: #000;
+  background: var(--gold);
+  border: 2px solid #fff;
+  cursor: pointer;
+}

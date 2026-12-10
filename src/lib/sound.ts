@@ -4,7 +4,8 @@
  * Tiny Web Audio synth for UI sounds. Everything is generated in the browser, so there are no
  * audio files to license or download. Nothing plays unless the visitor has turned sound on
  * (callers check `settings.sound`), and the AudioContext is only created after a user gesture.
- * Batch 8 adds music and richer cues (A-08); these synth cues stay as the fallback.
+ * Batch 8 (P-01) added cancel and page-turn cues and the section ambience (src/lib/ambient.ts). The game's
+ * own SFX are not used: they have no licence entry (A-08).
  */
 let ctx: AudioContext | null = null;
 
@@ -69,4 +70,36 @@ export function playConfirm() {
   if (!cuesOn) return;
   tone(660, 0, 0.08, "square", 0.06);
   tone(990, 0.07, 0.12, "square", 0.06);
+}
+
+/** Cancel / back: a short falling pair. */
+export function playCancel() {
+  if (!cuesOn) return;
+  tone(660, 0, 0.07, "square", 0.05);
+  tone(440, 0.06, 0.1, "square", 0.05);
+}
+
+/** Page turn: a quick filtered noise swish. */
+export function playPageTurn() {
+  if (!cuesOn) return;
+  const a = audio();
+  if (!a) return;
+  const len = 0.22;
+  const buf = a.createBuffer(1, Math.floor(a.sampleRate * len), a.sampleRate);
+  const ch = buf.getChannelData(0);
+  for (let i = 0; i < ch.length; i++) {
+    const t = i / ch.length;
+    ch[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * t) * 0.9;
+  }
+  const src = a.createBufferSource();
+  src.buffer = buf;
+  const bp = a.createBiquadFilter();
+  bp.type = "bandpass";
+  bp.Q.value = 0.8;
+  bp.frequency.setValueAtTime(900, a.currentTime);
+  bp.frequency.exponentialRampToValueAtTime(3200, a.currentTime + len);
+  const g = a.createGain();
+  g.gain.value = 0.12;
+  src.connect(bp).connect(g).connect(a.destination);
+  src.start();
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useImperativeHandle, useRef, useState, type Ref } from "react";
+import { playCancel } from "@/lib/sound";
 import { useSettings, type Settings } from "@/lib/settings";
 import styles from "./MemoryCard.module.css";
 
@@ -10,9 +11,14 @@ export interface MemoryCardHandle {
 
 type Phase = "edit" | "saving" | "saved";
 
-const ROWS: { key: keyof Pick<Settings, "motion" | "sound" | "crt" | "bit16">; label: string; help: string }[] = [
+const ROWS: {
+  key: keyof Pick<Settings, "motion" | "sound" | "ambience" | "crt" | "bit16">;
+  label: string;
+  help: string;
+}[] = [
   { key: "motion", label: "Animation", help: "Full motion, or reduced for a calmer page." },
   { key: "sound", label: "Sound", help: "Menu blips and music. Off until you turn it on." },
+  { key: "ambience", label: "Ambience", help: "Quiet background sound for each section (needs Sound on)." },
   { key: "crt", label: "CRT screen", help: "Scanlines and a curved-glass glow over the page." },
   { key: "bit16", label: "16-bit mode", help: "Re-draws the art with a limited, dithered palette." },
 ];
@@ -45,7 +51,14 @@ export function MemoryCard({ ref }: { ref?: Ref<MemoryCardHandle> }) {
     );
 
   const save = () => {
-    const commit = () => update({ motion: draft.motion, sound: draft.sound, crt: draft.crt, bit16: draft.bit16 });
+    const commit = () =>
+      update({
+        motion: draft.motion,
+        sound: draft.sound,
+        ambience: draft.ambience,
+        crt: draft.crt,
+        bit16: draft.bit16,
+      });
     if (reducedMotion || draft.motion === "reduced") {
       commit();
       dialog.current?.close();
@@ -123,7 +136,10 @@ export function MemoryCard({ ref }: { ref?: Ref<MemoryCardHandle> }) {
           <button
             type="button"
             className={styles.cancel}
-            onClick={() => dialog.current?.close()}
+            onClick={() => {
+              playCancel();
+              dialog.current?.close();
+            }}
             disabled={phase === "saving"}
           >
             Cancel

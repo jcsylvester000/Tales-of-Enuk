@@ -11,7 +11,8 @@ import type { ParticleKind } from "@/components/fx/Particles";
  *
  * Spoiler policy: only places a player reaches on the surface by Chapter IV are listed. No underground,
  * celestial or late-game sites, and the hooks say what a place looks like, never what happens there.
- * Hooks are draft copy for the C-01 copy pass.
+ * Hooks were checked in the copy pass (C-01): each one paraphrases a canon note (enuk_world.json `_canon`,
+ * DEC-046, the town data) or is flavour that claims no mechanic.
  */
 
 export const MAP_SIZE = 1254;

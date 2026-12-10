@@ -1,6 +1,6 @@
 /**
  * Cover copy for Slyderverse Monthly #01. Spoiler-free by design: every line teases a section,
- * none explains the story. Final wording is reviewed in the copy pass (C-01).
+ * none explains the story. Checked in the copy pass (C-01): every claim points at a page that backs it.
  */
 export const COVER_LINES_LEFT = [
   { href: "/heroes", title: "7 Heroes Revealed!", sub: "Full character files inside", big: true },

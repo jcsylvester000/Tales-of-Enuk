@@ -1,0 +1,70 @@
+.troop {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  z-index: var(--z-overlay);
+  pointer-events: none;
+  container-type: inline-size;
+  overflow: hidden;
+}
+.walker {
+  position: absolute;
+  bottom: 0;
+  left: -64px;
+  animation: march 12s linear infinite;
+}
+@keyframes march {
+  to {
+    translate: calc(100cqw + 64px) 0;
+  }
+}
+.shake {
+  animation: shake 480ms steps(6);
+}
+@keyframes shake {
+  20% {
+    translate: -6px 3px;
+  }
+  40% {
+    translate: 5px -4px;
+  }
+  60% {
+    translate: -4px -2px;
+  }
+  80% {
+    translate: 3px 4px;
+  }
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  top: 90px;
+  translate: -50% 0;
+  z-index: var(--z-modal);
+  padding: 12px 16px;
+  max-width: 92vw;
+  font-size: 15px;
+  color: var(--parchment);
+  background: var(--ink);
+  border: 3px solid var(--gold);
+  box-shadow: var(--shadow-hard);
+}
+.toast b {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--gold);
+  margin-right: 6px;
+}
+.toast a {
+  color: var(--glow);
+  font-weight: 800;
+}
+:global(:root[data-motion="reduced"]) .walker {
+  animation: none;
+  left: 16px;
+}
+:global(:root[data-motion="reduced"]) .shake {
+  animation: none;
+}

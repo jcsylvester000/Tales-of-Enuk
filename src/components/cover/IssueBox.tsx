@@ -1,5 +1,6 @@
 import { ISSUE } from "@/content/site";
 import { ISSUE_BOX } from "@/content/cover";
+import { BarcodeEgg } from "@/components/eggs/BarcodeEgg";
 import styles from "./Cover.module.css";
 
 /** Deterministic barcode bars (decorative; not a real product code). */
@@ -19,7 +20,7 @@ export function IssueBox() {
         <span className={styles.price}>{ISSUE.coverPrice}</span>
         <span className={styles.until}>{ISSUE_BOX.displayUntil}</span>
       </div>
-      <div className={styles.barcode} aria-hidden>
+      <BarcodeEgg className={styles.barcode}>
         <svg viewBox={`0 0 ${BARS.length * 2} 40`} preserveAspectRatio="none">
           {BARS.map((b, i) =>
             b ? (
@@ -28,7 +29,7 @@ export function IssueBox() {
           )}
         </svg>
         <span>0 12026 00001 4</span>
-      </div>
+      </BarcodeEgg>
     </div>
   );
 }

@@ -1,0 +1,158 @@
+.page {
+  min-height: 90vh;
+  padding: var(--space-6) var(--space-4) var(--space-8);
+  text-align: center;
+  color: #ffff66;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 18px;
+  background-color: #000033;
+  background-image: radial-gradient(#fff 1px, transparent 1.5px), radial-gradient(#9cf 1px, transparent 1.5px);
+  background-size:
+    60px 60px,
+    90px 90px;
+  background-position:
+    0 0,
+    30px 40px;
+}
+.page > * {
+  max-width: 760px;
+  margin-inline: auto;
+}
+.fiction {
+  padding: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: #000;
+  background: #c0c0c0;
+  border: 2px outset #fff;
+}
+.h1 {
+  margin-top: var(--space-5);
+  font-family: "Comic Sans MS", "Chalkboard SE", var(--font-sans);
+  font-size: clamp(26px, 5vw, 44px);
+  color: #ff66ff;
+  text-shadow: 3px 3px 0 #0000ff;
+}
+.construction {
+  margin-top: var(--space-4);
+  width: fit-content;
+  padding: 10px 18px;
+  background: repeating-linear-gradient(45deg, #ffcc00 0 16px, #000 16px 32px);
+  border: 3px solid #ffcc00;
+}
+.construction span {
+  display: block;
+  padding: 6px 10px;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  color: #000;
+  background: #ffcc00;
+  animation: blinkSlow 1.4s steps(2) infinite;
+}
+@keyframes blinkSlow {
+  50% {
+    opacity: 0.4;
+  }
+}
+.welcome {
+  margin-top: var(--space-4);
+  color: #fff;
+}
+.marquee {
+  margin-top: var(--space-4);
+  overflow: hidden;
+  white-space: nowrap;
+  border-top: 2px ridge #888;
+  border-bottom: 2px ridge #888;
+  color: #66ff66;
+}
+.marquee span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: scroll 18s linear infinite;
+}
+@keyframes scroll {
+  to {
+    translate: -100% 0;
+  }
+}
+.counter {
+  margin-top: var(--space-4);
+}
+.counter span {
+  display: inline-block;
+  padding: 2px 6px;
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  letter-spacing: 4px;
+  color: #ff3333;
+  background: #000;
+  border: 2px inset #888;
+}
+.book {
+  margin-top: var(--space-6);
+  padding: var(--space-4);
+  text-align: left;
+  color: #000;
+  background: #fffbe6;
+  border: 4px double #996633;
+}
+.book h2 {
+  text-align: center;
+  font-size: 24px;
+  color: #993300;
+}
+.book ul {
+  margin: var(--space-3) 0 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 8px;
+}
+.closed {
+  margin-top: var(--space-3);
+  font-size: 14px;
+  font-style: italic;
+}
+.badges {
+  list-style: none;
+  margin-top: var(--space-6);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.badges li {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 31px;
+  padding: 2px;
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: #fff;
+  background: linear-gradient(#3366cc, #001a66);
+  border: 1px solid #99ccff;
+}
+.badges li:nth-child(2) {
+  background: linear-gradient(#cc3333, #660000);
+}
+.badges li:nth-child(3) {
+  background: linear-gradient(#339933, #003300);
+}
+.back {
+  margin-top: var(--space-6);
+}
+.back a {
+  color: #66ffff;
+}
+:global(:root[data-motion="reduced"]) .construction span,
+:global(:root[data-motion="reduced"]) .marquee span {
+  animation: none;
+}
+:global(:root[data-motion="reduced"]) .marquee span {
+  padding-left: 0;
+  white-space: normal;
+}

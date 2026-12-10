@@ -1,5 +1,40 @@
 # Changelog
 
+## Batch 8 — Sound, copy and polish (2026-12-11)
+
+Checklist tasks: A-08, C-01, C-02, P-01, P-02, P-03, N-19, N-20 (P-04 is the walkthrough with the owner).
+
+- **Sound** (A-08, P-01): the game's music and sound effects have no licence entries, so none ship (owner question Q-143). Every sound on the site is made in the browser:
+  - cursor, confirm, cancel and a page-turn swish on every route change;
+  - quiet section ambience (`src/lib/ambient.ts`, `SoundDirector`): wind for the World and Bestiary, a slow drum pulse for the Battle Guide, a soft "hearth" chord elsewhere, and none on Media.
+
+  Ambience is a new Memory Card setting (`ambience`, default on). It only ever plays while Sound is on, fades in and out, stops when the tab is hidden, and waits for the visitor's first click or key before the browser lets audio start.
+
+- **Copy pass** (C-01): `docs/COPY.md` records where every claim on the site comes from, and the voice rules. The unused "Still at the printer!" component is gone, and the "draft" notes in the content files are resolved.
+- **Alt text** (C-02): every image has an alt attribute. The cover key art was the one meaningful image with empty alt; it now has a description. Empty alt remains only on images named in text right beside them, and `tests/alt.spec.ts` checks every page against that audited list.
+- **Konami code** (P-02, AN-37): ↑ ↑ ↓ ↓ ← → ← → B A, ignored while typing. It sends a troop of pixel Malakors marching along every page for the visit, shakes the screen once (not under reduced motion), and shows a toast linking to the secret fan page. Entering it again turns it off.
+- **Barcode egg** (P-02): seven clicks on the cover's barcode roll the staff credits, which hold the only link to the Editor's Desk.
+- **The Editor's Desk** (P-03, `/editors-desk`): letters that "didn't make the issue", with sticky notes. In-world fiction, labelled; not indexed.
+- **Attract mode** (N-19, AN-43): after 30 s with no input on the cover, hero pages flip past under a blinking PRESS START. Any input stops it at once. Desktop only, never under reduced motion or while the title gate is up, and hidden from screen readers.
+- **Pell's Frostfell Fan Shrine** (N-20, `/fan/frostfell-shrine`): a late-90s home page with a fixed visitor counter, a guestbook written by Enuk characters, an Under Construction sign, a marquee and 88×31 badges. It is in-world per D10: no backend, nothing stored, and it says so. Not indexed.
+- **Tests:** 86 pass, 8 skipped by design. New `tests/eggs.spec.ts` covers:
+  - Konami, including that it is ignored in a text field;
+  - the barcode credits and the Editor's Desk link;
+  - noindex on the hidden pages, which are linked only from the eggs;
+  - attract mode on idle and stopped by input, never under reduced motion;
+  - no AudioContext while Sound is off, and the Ambience switch.
+
+  New `tests/alt.spec.ts` covers alt text. Test reliability: React reveals streamed content a frame after "load" under View Transitions, so for a moment a hidden copy of a section exists; `tests/helpers.ts` now gives every test a `page.goto` that waits for those copies to go (the cause of the rare double-match failures since Batch 6).
+
+### Measurements (headless Chrome, no GPU)
+
+| Page / action                 | Setup          | FPS  |
+| ----------------------------- | -------------- | ---- |
+| Cover, attract mode running   | 1440×900       | ~60  |
+| /world with the Konami troop  | 1440×900       | ~60  |
+| Fan shrine (marquee, blinker) | 1440×900       | ~60  |
+| Fan shrine                    | 412 px, CPU ×4 | 60.7 |
+
 ## Batch 7 — Gallery, Codex, Media, Subscribe, 404 and the back pages (2026-12-11)
 
 Checklist tasks: M-01 to M-07, M-09, A-07, N-11 to N-18; A-06 and A-09 are done on our side and wait for the owner's sign-off. M-10 is the owner's review.

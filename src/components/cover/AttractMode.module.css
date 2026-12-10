@@ -1,0 +1,71 @@
+.attract {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 40%, #1b2541, #05070d 75%);
+  perspective: 1600px;
+  pointer-events: none;
+}
+.demo {
+  position: absolute;
+  top: 28px;
+  right: 36px;
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  color: var(--ember);
+  animation: var(--blink);
+}
+.page {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-7);
+  width: min(1100px, 86vw);
+  transform-origin: 0 50%;
+  animation: flipIn 700ms steps(8) both;
+}
+@keyframes flipIn {
+  from {
+    transform: rotateY(-80deg);
+    opacity: 0;
+  }
+}
+.art {
+  width: auto;
+  height: min(72vh, 680px);
+  filter: drop-shadow(0 0 40px color-mix(in srgb, var(--c), transparent 40%));
+}
+.text {
+  display: grid;
+  gap: 10px;
+}
+.name {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 7vw, 110px);
+  line-height: 0.85;
+  color: var(--gold);
+  -webkit-text-stroke: 2px #000;
+  text-shadow: 6px 6px 0 color-mix(in srgb, var(--c), black 30%);
+}
+.title {
+  font-family: var(--font-lore);
+  font-style: italic;
+  font-size: 30px;
+  color: var(--parchment);
+}
+.quote {
+  max-width: 34ch;
+  font-family: var(--font-lore);
+  font-size: 22px;
+  color: var(--text-on-night-muted);
+}
+.press {
+  position: absolute;
+  bottom: 40px;
+  font-family: var(--font-pixel);
+  font-size: 18px;
+  color: #fff;
+  animation: var(--blink);
+}

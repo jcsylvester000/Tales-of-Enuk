@@ -1,5 +1,4 @@
-import { test, expect } from "@playwright/test";
-import { skipGate } from "./helpers";
+import { skipGate, test, expect } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
   await skipGate(page);
@@ -36,7 +35,7 @@ test("affinity wheel: choosing an element updates the readout", async ({ page })
 
 test("turn ribbon: next turn steps the clock and move weight reshuffles the queue", async ({ page }) => {
   await page.goto("/battle");
-  const box = page.locator("section[aria-labelledby=ctb-h]");
+  const box = page.getByRole("region", { name: "Read the turn clock" });
   await box.evaluate((e) => e.scrollIntoView());
   const pause = box.getByRole("button", { name: "Pause" });
   if (await pause.isVisible()) await pause.click();
@@ -53,7 +52,7 @@ test("reduced motion: the ribbon never plays by itself", async ({ browser }) => 
   const page = await ctx.newPage();
   await skipGate(page);
   await page.goto("/battle");
-  const box = page.locator("section[aria-labelledby=ctb-h]");
+  const box = page.getByRole("region", { name: "Read the turn clock" });
   await box.evaluate((e) => e.scrollIntoView());
   await page.waitForTimeout(3200);
   await expect(box.getByText("Ready…")).toBeVisible();
@@ -63,7 +62,7 @@ test("reduced motion: the ribbon never plays by itself", async ({ browser }) => 
 
 test("tech cards: Chrono Flash and Siege Barrage with the right pairs, Triple hidden", async ({ page }) => {
   await page.goto("/battle");
-  const techs = page.locator("section[aria-labelledby=tech-h]");
+  const techs = page.getByRole("region", { name: "Techs: two heroes, one move" });
   const chrono = techs.locator("article", { hasText: "Chrono Flash" });
   await expect(chrono.getByRole("link")).toHaveText(["Malakor", "Lyra"]);
   const siege = techs.locator("article", { hasText: "Siege Barrage" });

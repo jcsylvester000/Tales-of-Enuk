@@ -114,3 +114,53 @@ export const CONTEST = {
     "This is a joke contest inside the world of Enuk, from an in-world magazine. There is no real prize, no entry and nothing to send. Entries close when the snow melts on Frostfell Rim, which is to say: never.",
   answer: "A warm surprise: fire.",
 };
+
+/* ------------------------------------------------------------------ */
+/* P-03 The editor's desk (hidden; linked only from the barcode egg)    */
+/* ------------------------------------------------------------------ */
+
+export const DESK = {
+  note: "Letters that didn't make the issue. Do NOT print. — Ed.",
+  letters: [
+    {
+      from: "A Frostfell gate guard",
+      text: "Please stop drawing the crawler on page 32 so big. Children now refuse to walk past the north gate, and I am the north gate.",
+      sticky: "Too real. Hold for issue #02.",
+    },
+    {
+      from: "Haldor, Frost-Forge",
+      text: "Your ad says I grunt warmly. I do not grunt. Also the ad was free and I want it back.",
+      sticky: "He grunted while handing this over.",
+    },
+    {
+      from: "Anonymous, Neo-Luxor",
+      text: "I have a system for the Arena. Send 20 G and I will mail you the system. The system is: don't go to the Arena.",
+      sticky: "Honestly? Good advice.",
+    },
+  ],
+};
+
+/* ------------------------------------------------------------------ */
+/* N-20 The hidden fan page (in-world, decision D10)                   */
+/* ------------------------------------------------------------------ */
+
+export const FAN_PAGE = {
+  owner: "Pell, forge apprentice, Frostfell Post",
+  counter: "000451",
+  guestbook: [
+    {
+      name: "Marta",
+      place: "the Trading Post",
+      text: "Lovely page, dear. Now come and help me carry the salve crates.",
+    },
+    { name: "Haldor", place: "the Frost-Forge", text: "Get back to work." },
+    {
+      name: "A gate guard",
+      place: "the north gate",
+      text: "Is the crawler picture on here too? Asking for the children.",
+    },
+    { name: "Tam", place: "Solitude Outpost", text: "Nice pipes. Don't touch them." },
+    { name: "Lucky Doss", place: "Neo-Luxor", text: "Want to buy a buggy? Slightly lost." },
+  ],
+  badges: ["Made by lamplight", "Frostfell Webring", "Best viewed by the stove", "Talen spoken here (badly)"],
+};
