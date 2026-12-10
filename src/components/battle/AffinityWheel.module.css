@@ -1,0 +1,284 @@
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(280px, 440px) minmax(260px, 1fr);
+  grid-template-areas:
+    "wheel side"
+    "chart chart";
+  gap: var(--space-6);
+  align-items: center;
+}
+
+/* ---------- wheel ---------- */
+.wheelBox {
+  grid-area: wheel;
+  position: relative;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(6px 6px 0 var(--black));
+}
+.rim {
+  fill: var(--ink);
+  stroke: var(--brass);
+  stroke-width: 6;
+}
+.spin {
+  --rot: 0deg;
+  transform-origin: 200px 200px;
+  transform: rotate(var(--rot));
+  transition: transform 650ms cubic-bezier(0.5, -0.3, 0.3, 1.4);
+}
+.slice {
+  cursor: pointer;
+  transform: translate(0, 0);
+  transition: transform 160ms steps(3);
+}
+.slice path {
+  fill: color-mix(in srgb, var(--c), var(--ink) 35%);
+  stroke: var(--black);
+  stroke-width: 3;
+  transition: fill 120ms steps(2);
+}
+.slice:hover path {
+  fill: color-mix(in srgb, var(--c), var(--ink) 15%);
+}
+.slice[data-on="y"] {
+  transform: translate(var(--ox), var(--oy));
+}
+.slice[data-on="y"] path {
+  fill: var(--c);
+  stroke: var(--gold);
+  stroke-width: 4;
+}
+.label {
+  transform: rotate(calc(var(--rot) * -1));
+  transition: transform 650ms cubic-bezier(0.5, -0.3, 0.3, 1.4);
+}
+.label text {
+  font-family: var(--font-display);
+  font-size: 22px;
+  fill: var(--parchment);
+  paint-order: stroke;
+  stroke: var(--black);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.arrow {
+  fill: none;
+  stroke: rgb(244 236 214 / 0.35);
+  stroke-width: 3;
+  color: rgb(244 236 214 / 0.35);
+  pointer-events: none;
+}
+.arrow[data-on="out"],
+.arrow[data-on="in"] {
+  stroke-width: 5;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: draw 500ms steps(10) 250ms forwards;
+}
+.arrow[data-on="out"] {
+  stroke: var(--gold);
+  color: var(--gold);
+}
+.arrow[data-on="in"] {
+  stroke: var(--ember);
+  color: var(--ember);
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.hub {
+  cursor: pointer;
+}
+.hub circle {
+  fill: color-mix(in srgb, var(--c), var(--ink) 45%);
+  stroke: var(--brass);
+  stroke-width: 4;
+}
+.hub[data-on="y"] circle {
+  fill: var(--c);
+  stroke: var(--gold);
+}
+.hub text {
+  font-family: var(--font-display);
+  font-size: 15px;
+  fill: var(--parchment);
+  paint-order: stroke;
+  stroke: var(--black);
+  stroke-width: 5px;
+  pointer-events: none;
+}
+.pointer {
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  width: 26px;
+  height: 22px;
+  translate: -50% 0;
+  background: var(--gold);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(2px 2px 0 var(--black));
+}
+
+/* ---------- picker + readout ---------- */
+.side {
+  grid-area: side;
+  display: grid;
+  gap: var(--space-4);
+}
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.picker button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 10px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--parchment);
+  background: var(--ink);
+  border: 2px solid var(--black);
+  box-shadow: 3px 3px 0 var(--c);
+  cursor: pointer;
+}
+.picker button span {
+  width: 10px;
+  height: 10px;
+  background: var(--c);
+  border: 1px solid var(--black);
+}
+.picker button[aria-pressed="true"] {
+  translate: 2px 2px;
+  box-shadow: 1px 1px 0 var(--c);
+  outline: 2px solid var(--gold);
+}
+.readout {
+  padding: var(--space-4) var(--space-5);
+  background: linear-gradient(#1b2541, #141c31);
+  border: 3px solid var(--brass);
+  box-shadow:
+    inset 0 0 0 2px var(--black),
+    var(--shadow-hard);
+  color: var(--text-on-night);
+}
+.readout h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--c);
+  text-shadow: 3px 3px 0 var(--black);
+}
+.note {
+  font-family: var(--font-lore);
+  font-style: italic;
+  font-size: 19px;
+  margin: 6px 0 10px;
+}
+.readout ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+}
+.readout b {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  font-weight: 400;
+  color: var(--gold);
+  margin-right: 6px;
+}
+
+/* ---------- damage chart ---------- */
+.chartBox {
+  grid-area: chart;
+  overflow-x: auto;
+}
+.chart {
+  border-collapse: collapse;
+  margin: 0 auto;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--night);
+  background: var(--parchment);
+  border: 3px solid var(--night);
+  box-shadow: var(--shadow-hard);
+}
+.chart caption {
+  caption-side: bottom;
+  padding-top: 10px;
+  font-family: var(--font-lore);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--slate);
+}
+.chart th,
+.chart td {
+  padding: 8px 10px;
+  border: 1px solid rgb(31 42 68 / 0.25);
+  text-align: center;
+}
+.chart thead th {
+  border-bottom: 3px solid var(--c, var(--night));
+}
+.chart tbody th {
+  text-align: left;
+  border-left: 6px solid var(--c);
+}
+.chart tr[data-on="y"] {
+  background: rgb(232 200 106 / 0.45);
+}
+.chart td[data-m="2"] {
+  color: #fff;
+  background: var(--ember);
+}
+.chart td[data-m="0.5"] {
+  color: #fff;
+  background: var(--slate);
+}
+
+:global(:root[data-motion="reduced"]) .spin,
+:global(:root[data-motion="reduced"]) .label {
+  transform: none;
+  transition: none;
+}
+:global(:root[data-motion="reduced"]) .slice {
+  transition: none;
+}
+:global(:root[data-motion="reduced"]) .arrow {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "wheel"
+      "side"
+      "chart";
+  }
+  .wheelBox {
+    max-width: 340px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .chart th,
+  .chart td {
+    padding: 6px 5px;
+    font-size: 8px;
+  }
+}

@@ -511,26 +511,26 @@
   "enemy-aurora-galeling": {
     "id": "enemy-aurora-galeling",
     "src": "/assets/bestiary/aurora-galeling.webp",
-    "width": 768,
-    "height": 702
+    "width": 640,
+    "height": 585
   },
   "enemy-aurora-wisp": {
     "id": "enemy-aurora-wisp",
     "src": "/assets/bestiary/aurora-wisp.webp",
-    "width": 768,
-    "height": 662
+    "width": 640,
+    "height": 552
   },
   "enemy-blizzard-gorehound": {
     "id": "enemy-blizzard-gorehound",
     "src": "/assets/bestiary/blizzard-gorehound.webp",
-    "width": 768,
-    "height": 512
+    "width": 640,
+    "height": 427
   },
   "enemy-blizzard-sprite": {
     "id": "enemy-blizzard-sprite",
     "src": "/assets/bestiary/blizzard-sprite.webp",
-    "width": 768,
-    "height": 804
+    "width": 640,
+    "height": 670
   },
   "enemy-corrupted-ice-bat": {
     "id": "enemy-corrupted-ice-bat",
@@ -553,20 +553,20 @@
   "enemy-hoar-broodling": {
     "id": "enemy-hoar-broodling",
     "src": "/assets/bestiary/hoar-broodling.webp",
-    "width": 768,
-    "height": 512
+    "width": 640,
+    "height": 427
   },
   "enemy-hoar-wisp": {
     "id": "enemy-hoar-wisp",
     "src": "/assets/bestiary/hoar-wisp.webp",
-    "width": 768,
-    "height": 834
+    "width": 640,
+    "height": 695
   },
   "enemy-rime-gnasher": {
     "id": "enemy-rime-gnasher",
     "src": "/assets/bestiary/rime-gnasher.webp",
-    "width": 768,
-    "height": 512
+    "width": 640,
+    "height": 427
   },
   "enemy-sleet-wraith": {
     "id": "enemy-sleet-wraith",
@@ -729,5 +729,59 @@
     "src": "/assets/world/frostfell-section-map.webp",
     "width": 1254,
     "height": 1254
+  },
+  "tech-chrono-flash": {
+    "id": "tech-chrono-flash",
+    "src": "/assets/reels/tech-chrono-flash.webp",
+    "width": 2400,
+    "height": 459,
+    "frames": 24,
+    "frameW": 300,
+    "frameH": 153,
+    "cols": 8,
+    "rows": 3,
+    "title": "Chrono Flash"
+  },
+  "tech-siege-barrage": {
+    "id": "tech-siege-barrage",
+    "src": "/assets/reels/tech-siege-barrage.webp",
+    "width": 2400,
+    "height": 852,
+    "frames": 41,
+    "frameW": 300,
+    "frameH": 142,
+    "cols": 8,
+    "rows": 6,
+    "title": "Siege Barrage"
+  },
+  "enemy-clockwork-scrapper": {
+    "id": "enemy-clockwork-scrapper",
+    "src": "/assets/bestiary/clockwork-scrapper.webp",
+    "width": 640,
+    "height": 585
+  },
+  "enemy-ice-behemoth": {
+    "id": "enemy-ice-behemoth",
+    "src": "/assets/bestiary/ice-behemoth.webp",
+    "width": 640,
+    "height": 427
+  },
+  "enemy-permafrost-galeling": {
+    "id": "enemy-permafrost-galeling",
+    "src": "/assets/bestiary/permafrost-galeling.webp",
+    "width": 640,
+    "height": 585
+  },
+  "enemy-permafrost-squall": {
+    "id": "enemy-permafrost-squall",
+    "src": "/assets/bestiary/permafrost-squall.webp",
+    "width": 640,
+    "height": 585
+  },
+  "enemy-tundra-vanguard-construct": {
+    "id": "enemy-tundra-vanguard-construct",
+    "src": "/assets/bestiary/tundra-vanguard-construct.webp",
+    "width": 640,
+    "height": 960
   }
 }

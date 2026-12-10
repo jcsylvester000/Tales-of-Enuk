@@ -1,0 +1,61 @@
+.page {
+  color: var(--night);
+  padding-bottom: var(--space-8);
+}
+.head,
+.body {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+.head {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
+}
+.kicker {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--ember);
+}
+.h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(38px, 5.4vw, 76px);
+  line-height: 0.95;
+  color: var(--gold);
+  -webkit-text-stroke: 2px var(--night);
+  paint-order: stroke fill;
+  text-shadow:
+    5px 5px 0 var(--night),
+    9px 9px 0 var(--el-ice);
+}
+.deck {
+  max-width: 62ch;
+  font-family: var(--font-lore);
+  font-size: 21px;
+  line-height: 1.35;
+}
+.body {
+  display: grid;
+  gap: var(--space-7);
+}
+.tip {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 720px;
+}
+.tip a {
+  font-weight: 800;
+  color: var(--night);
+}
+@media (max-width: 700px) {
+  .head,
+  .body {
+    padding-inline: var(--space-3);
+  }
+  .deck {
+    font-size: 19px;
+  }
+}

@@ -1,0 +1,122 @@
+.page {
+  color: var(--night);
+}
+.head {
+  position: relative;
+  padding: var(--space-7) var(--space-5) var(--space-6);
+  color: var(--parchment);
+  background: radial-gradient(ellipse at 20% 30%, #2b3a66, var(--ink) 70%);
+  border-bottom: 4px solid var(--brass);
+}
+.headInner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  gap: var(--space-3);
+}
+.kicker {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--ember);
+}
+.h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(38px, 5.4vw, 76px);
+  line-height: 0.95;
+  color: var(--gold);
+  -webkit-text-stroke: 2px var(--black);
+  paint-order: stroke fill;
+  text-shadow:
+    5px 5px 0 var(--black),
+    9px 9px 0 var(--ember);
+}
+.deck {
+  max-width: 62ch;
+  font-family: var(--font-lore);
+  font-size: 21px;
+  line-height: 1.35;
+}
+.block {
+  padding: var(--space-8) var(--space-5);
+  border-bottom: 4px solid var(--black);
+}
+.night {
+  color: var(--text-on-night);
+  background: var(--night);
+}
+.inner {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  gap: var(--space-4);
+}
+.num {
+  position: absolute;
+  left: -110px;
+  top: -24px;
+  font-family: var(--font-display);
+  font-size: 120px;
+  line-height: 1;
+  color: rgb(31 42 68 / 0.08);
+  pointer-events: none;
+}
+@media (max-width: 1420px) {
+  .num {
+    display: none;
+  }
+}
+.night .num {
+  color: rgb(244 236 214 / 0.06);
+}
+.h2 {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1;
+  text-shadow: 3px 3px 0 var(--brass);
+}
+.night .h2 {
+  color: var(--gold);
+  text-shadow: 3px 3px 0 var(--black);
+}
+.lede {
+  max-width: 64ch;
+  font-family: var(--font-lore);
+  font-size: 20px;
+  line-height: 1.4;
+  margin-bottom: var(--space-3);
+}
+.tips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-5);
+  color: var(--night);
+}
+.next {
+  margin-top: var(--space-4);
+  font-size: 17px;
+}
+.next a {
+  color: var(--gold);
+  font-weight: 800;
+}
+@media (max-width: 900px) {
+  .head {
+    padding: var(--space-6) var(--space-4) var(--space-5);
+  }
+  .deck {
+    font-size: 19px;
+  }
+  .block {
+    padding: var(--space-7) var(--space-4);
+  }
+  .num {
+    display: none;
+  }
+}

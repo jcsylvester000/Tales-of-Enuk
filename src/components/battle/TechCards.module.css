@@ -1,0 +1,147 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-5);
+  align-items: stretch;
+}
+.card {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  color: var(--text-on-night);
+  background: linear-gradient(160deg, #26325a, #121a2e 60%);
+  border: 4px solid var(--gold);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 3px var(--black),
+    var(--shadow-hard-lg);
+  isolation: isolate;
+  overflow: hidden;
+}
+/* AN-24 holo foil: a rainbow band and a hot spot that follow the pointer */
+.foil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: color-dodge;
+  background:
+    radial-gradient(circle at var(--mx) var(--my), rgb(255 255 255 / 0.55), transparent 35%),
+    linear-gradient(
+      115deg,
+      transparent calc(var(--mx) - 40%),
+      rgb(255 80 80 / 0.45) calc(var(--mx) - 22%),
+      rgb(255 230 90 / 0.45) calc(var(--mx) - 10%),
+      rgb(90 255 160 / 0.45) var(--mx),
+      rgb(80 180 255 / 0.45) calc(var(--mx) + 10%),
+      rgb(200 110 255 / 0.45) calc(var(--mx) + 22%),
+      transparent calc(var(--mx) + 40%)
+    );
+  transition: opacity 160ms steps(3);
+}
+.foil:hover::after {
+  opacity: 0.6;
+}
+.head {
+  display: grid;
+  gap: 2px;
+}
+.kind {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--glow);
+}
+.name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--gold);
+  text-shadow: 3px 3px 0 var(--black);
+}
+.effect {
+  font-size: 16px;
+  line-height: 1.4;
+}
+.pair {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.partner {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px 3px 3px;
+  color: var(--parchment);
+  text-decoration: none;
+  background: var(--ink);
+  border: 2px solid var(--c);
+  box-shadow: 3px 3px 0 var(--black);
+  font-weight: 800;
+  font-size: 14px;
+}
+.partner img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  object-position: 50% 15%;
+  border: 1px solid var(--black);
+}
+.partner:hover {
+  translate: -1px -1px;
+  box-shadow: 4px 4px 0 var(--c);
+}
+.locked {
+  border-color: var(--slate);
+  background: repeating-linear-gradient(45deg, #161e35 0 12px, #121a2e 12px 24px);
+}
+.locked .name {
+  color: var(--slate);
+  letter-spacing: 0.2em;
+}
+.lockArt {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  min-height: 200px;
+  align-items: center;
+}
+.lockArt span {
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 120px;
+  font-family: var(--font-display);
+  font-size: 48px;
+  color: var(--slate);
+  background: #0b1120;
+  border: 3px solid var(--slate);
+  clip-path: polygon(30% 0, 70% 0, 80% 20%, 100% 100%, 0 100%, 20% 20%);
+  animation: blinkQ 1.6s steps(2) infinite;
+}
+.lockArt span:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.lockArt span:nth-child(3) {
+  animation-delay: 0.8s;
+}
+@keyframes blinkQ {
+  50% {
+    color: var(--gold);
+  }
+}
+:global(:root[data-motion="reduced"]) .lockArt span {
+  animation: none;
+}
+:global(:root[data-motion="reduced"]) .foil::after {
+  display: none;
+}

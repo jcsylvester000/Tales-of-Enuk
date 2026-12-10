@@ -228,7 +228,7 @@ export const GUIDE_CALLOUTS: GuideCallout[] = [
     kind: "monster",
     name: "Blizzard Gorehounds",
     p: [880, 540],
-    note: "Hunt in pairs in the eastern foothills.",
+    note: "Rare. Seen in the eastern foothills.",
   },
   { n: "D", kind: "monster", name: "Blizzard Sprite", p: [490, 820], note: "Guards the frozen lake." },
   { n: "•", kind: "feature", name: "River crossing", p: [583, 712], note: "The bridge south of the Post." },

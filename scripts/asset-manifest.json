@@ -986,6 +986,140 @@
       "spoiler": "None",
       "use": "World: strategy-guide map spread (WM-01, 1254 px)",
       "maxWidth": 1254
+    },
+    {
+      "id": "tech-chrono-flash",
+      "src": "5 - Final Application/Enuk - Tales/data/battle/move_packages.json",
+      "kind": "move-reel",
+      "tech": "d01_chrono_flash",
+      "label": "Chrono Flash",
+      "out": "reels/tech-chrono-flash",
+      "spoiler": "None",
+      "use": "Battle Guide Tech card (Malakor + Lyra)",
+      "height": 200,
+      "maxWidth": 300,
+      "step": 2
+    },
+    {
+      "id": "tech-siege-barrage",
+      "src": "5 - Final Application/Enuk - Tales/data/battle/move_packages.json",
+      "kind": "move-reel",
+      "tech": "d06_siege_barrage",
+      "label": "Siege Barrage",
+      "out": "reels/tech-siege-barrage",
+      "spoiler": "None",
+      "use": "Battle Guide Tech card (Bardock + Cera)",
+      "height": 200,
+      "maxWidth": 300,
+      "step": 2
+    },
+    {
+      "id": "enemy-aurora-galeling",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_aurora_galeling.png",
+      "kind": "image",
+      "out": "bestiary/aurora-galeling",
+      "spoiler": "None (early common; journal unlock start/ch2)",
+      "use": "Bestiary card",
+      "maxWidth": 640
+    },
+    {
+      "id": "enemy-aurora-wisp",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_aurora_wisp.png",
+      "kind": "image",
+      "out": "bestiary/aurora-wisp",
+      "spoiler": "None (early common; journal unlock start/ch2)",
+      "use": "Bestiary card",
+      "maxWidth": 640
+    },
+    {
+      "id": "enemy-blizzard-gorehound",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_blizzard_gorehound.png",
+      "kind": "image",
+      "out": "bestiary/blizzard-gorehound",
+      "spoiler": "None (early common; journal unlock start/ch2)",
+      "use": "Bestiary card",
+      "maxWidth": 640
+    },
+    {
+      "id": "enemy-blizzard-sprite",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_blizzard_sprite.png",
+      "kind": "image",
+      "out": "bestiary/blizzard-sprite",
+      "spoiler": "None (early common; journal unlock start/ch2)",
+      "use": "Bestiary card",
+      "maxWidth": 640
+    },
+    {
+      "id": "enemy-clockwork-scrapper",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_clockwork_scrapper.png",
+      "kind": "image",
+      "out": "bestiary/clockwork-scrapper",
+      "spoiler": "None (early common; journal unlock start/ch2)",
+      "use": "Bestiary card",
+      "maxWidth": 640
+    },
+    {
+      "id": "enemy-hoar-broodling",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_hoar_broodling.png",
+      "kind": "image",
+      "out": "bestiary/hoar-broodling",
+      "spoiler": "None (early common; journal unlock start/ch2)",
+      "use": "Bestiary card",
+      "maxWidth": 640
+    },
+    {
+      "id": "enemy-hoar-wisp",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_hoar_wisp.png",
+      "kind": "image",
+      "out": "bestiary/hoar-wisp",
+      "spoiler": "None (early common; journal unlock start/ch2)",
+      "use": "Bestiary card",
+      "maxWidth": 640
+    },
+    {
+      "id": "enemy-ice-behemoth",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_ice_behemoth.png",
+      "kind": "image",
+      "out": "bestiary/ice-behemoth",
+      "spoiler": "None (early common; journal unlock start/ch2)",
+      "use": "Bestiary card",
+      "maxWidth": 640
+    },
+    {
+      "id": "enemy-permafrost-galeling",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_permafrost_galeling.png",
+      "kind": "image",
+      "out": "bestiary/permafrost-galeling",
+      "spoiler": "None (early common; journal unlock start/ch2)",
+      "use": "Bestiary card",
+      "maxWidth": 640
+    },
+    {
+      "id": "enemy-permafrost-squall",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_permafrost_squall.png",
+      "kind": "image",
+      "out": "bestiary/permafrost-squall",
+      "spoiler": "None (early common; journal unlock start/ch2)",
+      "use": "Bestiary card",
+      "maxWidth": 640
+    },
+    {
+      "id": "enemy-rime-gnasher",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_rime_gnasher.png",
+      "kind": "image",
+      "out": "bestiary/rime-gnasher",
+      "spoiler": "None (early common; journal unlock start/ch2)",
+      "use": "Bestiary card",
+      "maxWidth": 640
+    },
+    {
+      "id": "enemy-tundra-vanguard-construct",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_tundra_vanguard_construct.png",
+      "kind": "image",
+      "out": "bestiary/tundra-vanguard-construct",
+      "spoiler": "None (early common; journal unlock start/ch2)",
+      "use": "Bestiary card",
+      "maxWidth": 640
     }
   ]
 }

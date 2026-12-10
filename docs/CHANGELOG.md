@@ -1,5 +1,31 @@
 # Changelog
 
+## Batch 6 — Battle Guide and Bestiary (2026-12-11)
+
+Checklist tasks: B-01 to B-07 (B-08 is the owner's review).
+
+- **Rules as data** (`src/content/battle.ts`): `multiplier()` is a line-for-line port of the game's `Elements.multiplier()` (`core/systems/elements.gd`, DEC-007): Fire ▶ Ice ▶ Earth ▶ Fire at 2× (½× the other way), Light ⇄ Shadow 2×, Aether and Physical 1×. The turn rules (`TURN_COST` 1000; recoil 0 / 200 / 500 / 900; `nextActor`, `predictOrder`) are ported from `core/systems/battle_rules.gd`.
+- **Affinity Wheel** (`AffinityWheel`, B-01, AN-22): five slices around an Aether hub. Choosing an element pops its slice, spins it to the top, and draws its arrows (gold = it deals 2×, red = it takes 2×). A readout states the four relationships, and a 7 × 7 damage chart is generated from the same function. The test checks all 49 cells against a table written separately from `elements.gd`.
+- **Turn ribbon** (`TurnRibbon`, B-02, AN-23): a live CTB demo with Malakor, Lyra, Vesper and Bardock (their Lv 90 SPD) against an Ice Behemoth. The foe's SPD is set for the demo, and the page says so. It shows the acting unit, the next 8 turns and a clock bar per unit. Visitors pick the heroes' move weight (Quick / Standard / Heavy / Ultimate) and watch the queue reshuffle. It runs only while on screen and never plays by itself under reduced motion (Next turn button). **Change from the plan:** the plan's "Stun" button was replaced by the move weights, because the battle rules have no stun or delay; recoil is the real mechanic.
+- **Tech cards** (`TechCards`, B-03, AN-24): Chrono Flash (Malakor + Lyra) and Siege Barrage (Bardock + Cera) play their real Tech animations. The import script's `move-reel` kind now also composites a Tech from `data/battle/move_packages.json` `techs` (both heroes, offset by their stage position, plus the effects layer). A holo foil follows the pointer. A locked Triple card shows "? ? ?".
+- **Power Tips** (B-04): five tips, each with a source note in `battle.ts` naming the code or data it restates.
+- **Monster Manual** (`/bestiary`, `src/content/enemies.ts`, B-05, B-06, AN-25): 13 Frostfell foes plus the Glacial Fissure boss (Chapter II), taken from the game's journal (`data/lore/journal.json`, Bestiary entries unlocked at the start or in Chapter II): name, family, habitat, element, weakness, level, rarity, abilities and the opening lines of each entry. Cards start as silhouettes ("? ? ?") and flip with a flash to the art and entry. They work by keyboard and tap, reveals are remembered in this browser (`enuk.bestiary.v1`), and there are Reveal all and Hide all buttons. Left out: foes tied to later story beats, the Iron Vault, later regions and later bosses. Glacial Cinder and Rime Crawler are left out because their art files in the game are almost empty (1.9 % and 0.7 % opaque pixels).
+- **Phones** (B-07): the wheel and the ribbon re-stack, the ribbon scrolls sideways inside its box, and bestiary cards are 2-up with entry text clamped to five lines. No page-level sideways scroll at 412 px.
+- **Unknown hero pages now return a real 404** (`src/proxy.ts`). With Cache Components the prerendered shell starts a 200 before the page's `notFound()` runs, so under load `/heroes/<wrong>` came back as a soft 404; that was the flaky test from Batch 4. 40 concurrent requests: 40 × 404.
+- Content fix: the Frostfell guide said Blizzard Gorehounds "hunt in pairs"; the journal says no one has seen two together. It now reads "Rare. Seen in the eastern foothills."
+- Tests: 60 pass, 6 skipped by design (new `tests/battle.spec.ts`: damage chart, wheel readout, ribbon step and reshuffle, reduced-motion ribbon, tech pairings, bestiary keyboard reveal and persistence, no sideways scroll). The guide-checklist test now picks the visible checkbox: once, a hidden copy of the page (kept by the router) also matched.
+
+### Measurements (headless Chrome, no GPU)
+
+| Page / action          | Setup          | FPS  | Worst frame |
+| ---------------------- | -------------- | ---- | ----------- |
+| /battle ribbon playing | 1440×900       | 60.3 | 17 ms       |
+| /battle wheel, 5 spins | 1440×900       | 60.3 | 17 ms       |
+| /bestiary, 6 flips     | 1440×900       | 60.3 | 17 ms       |
+| /battle ribbon playing | 412 px, CPU ×4 | 60.5 | 17 ms       |
+| /battle wheel, 5 spins | 412 px, CPU ×4 | 60.3 | 17 ms       |
+| /bestiary, 6 flips     | 412 px, CPU ×4 | 60.0 | 33 ms       |
+
 ## Batch 5 — The World (2026-12-11)
 
 Checklist tasks: W-01 to W-07, N-10 (W-08 is the owner's review).

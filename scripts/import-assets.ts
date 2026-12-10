@@ -33,6 +33,7 @@ interface Entry {
   download?: boolean;
   hero?: string;
   move?: string;
+  tech?: string; // key in move_packages.json "techs" (Double/Triple Techs)
   height?: number;
   step?: number;
   label?: string;
@@ -66,10 +67,27 @@ interface MoveLayer {
  */
 async function moveReel(e: Entry, pkgPath: string, base: string, url: (p: string) => string): Promise<Output> {
   const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
-  const move = pkg.solo?.[e.hero!]?.[e.move!];
-  if (!move) throw new Error(`${e.id}: move ${e.hero}/${e.move} not in move_packages.json`);
+  let layers: MoveLayer[];
+  let move: { frames: number };
+  if (e.tech) {
+    // A Double/Triple Tech: every hero's right-facing layer, shifted by the hero's stage x, then the effects.
+    const tech = pkg.techs?.[e.tech];
+    if (!tech) throw new Error(`${e.id}: tech ${e.tech} not in move_packages.json`);
+    move = tech;
+    layers = [
+      ...tech.heroes.map((h: { x: number; layers: { right: MoveLayer } }) => ({
+        ...h.layers.right,
+        off: [h.layers.right.off[0] + h.x, h.layers.right.off[1]] as [number, number],
+      })),
+      tech.vfx.right,
+    ];
+  } else {
+    const solo = pkg.solo?.[e.hero!]?.[e.move!];
+    if (!solo) throw new Error(`${e.id}: move ${e.hero}/${e.move} not in move_packages.json`);
+    move = solo;
+    layers = ["char_right", "vfx_right"].map((k) => solo.layers[k]).filter(Boolean);
+  }
   const gameDir = path.join(GAME_ROOT, "5 - Final Application", "Enuk - Tales");
-  const layers: MoveLayer[] = ["char_right", "vfx_right"].map((k) => move.layers[k]).filter(Boolean);
   const decoded = await Promise.all(
     layers.map(async (L) => {
       const file = path.join(gameDir, L.sheet.replace("res://", ""));
@@ -83,7 +101,7 @@ async function moveReel(e: Entry, pkgPath: string, base: string, url: (p: string
   const maxY = Math.max(...layers.map((L) => L.off[1] + L.fh));
   const W = maxX - minX;
   const H = maxY - minY;
-  const scale = Math.min((e.height ?? 200) / H, 420 / W);
+  const scale = Math.min((e.height ?? 200) / H, (e.maxWidth ?? 420) / W);
   const fw = Math.round(W * scale);
   const fh = Math.round(H * scale);
   const step = e.step ?? 2;
@@ -252,7 +270,7 @@ async function run() {
         cols: frames,
         rows: 1,
       });
-    } else if (e.kind === "move-reel" && e.hero && e.move) {
+    } else if (e.kind === "move-reel" && ((e.hero && e.move) || e.tech)) {
       results.push(await moveReel(e, src, base, url));
     } else if (e.kind === "og") {
       const file = `${base}.jpg`;

@@ -87,16 +87,16 @@ test("three region panels, ten towns and the dungeon, nothing past Chapter IV", 
 
 test("strategy-guide checklist ticks persist across a reload", async ({ page }) => {
   await page.goto("/world#guide");
-  const box = page.getByTestId("guide-gf-ledge");
+  const box = page.getByTestId("guide-gf-ledge").filter({ visible: true });
   await expect(box).toBeEnabled();
   await box.check({ force: true });
   await expect(page.getByText(/^1\/15$/)).toBeVisible();
   await page.reload();
-  await expect(page.getByTestId("guide-gf-ledge")).toBeChecked();
+  await expect(page.getByTestId("guide-gf-ledge").filter({ visible: true })).toBeChecked();
   await page.getByRole("button", { name: "Clear" }).click();
-  await expect(page.getByTestId("guide-gf-ledge")).not.toBeChecked();
+  await expect(page.getByTestId("guide-gf-ledge").filter({ visible: true })).not.toBeChecked();
   await page.reload();
-  await expect(page.getByTestId("guide-gf-ledge")).not.toBeChecked();
+  await expect(page.getByTestId("guide-gf-ledge").filter({ visible: true })).not.toBeChecked();
 });
 
 test("guide callouts carry grid references that match the map", async ({ page }) => {
