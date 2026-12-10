@@ -1,5 +1,29 @@
 # Changelog
 
+## Batch 3 — Title gate and cover (2026-12-11)
+
+Checklist tasks: G-01 to G-07, N-08, N-09 (G-08 is the owner's review).
+
+- **Magazine renamed "Slyderverse Monthly"** (owner request, 05:27). Masthead, folio, page titles, Memory Card label and README updated; the masthead size was reduced slightly so the 11-letter name fits beside the issue box.
+- **Title gate** (`TitleGate`, AN-04): first visit only, decided before first paint (`<html data-gate>`), so returning visitors never see it flash. Logo-free title art (`title_bg.png`, added to the manifest), breathing Methrill glow on the logo, three layers of snow, blinking "Press Start". Any key, click or tap continues; the screen powers off like an old TV. The page behind is inert while it is up.
+- **Sound opt-in:** the gate's "Sound: OFF/ON" switch; nothing plays until the visitor turns it on. The start chime is synthesised in the browser (`src/lib/sound.ts`), because the game's SFX have no licence entry in ASSETS_AND_CREDITS.md yet.
+- **Cover** (`Cover`): Neo-Luxor key art, masthead, issue box with cover price, "display until" date and barcode (N-08), scrimmed logo, tagline, Wishlist and trailer buttons, six cover lines that link to their sections, two starbursts, Methrill sparkles, and a hot-news marquee. One load sequence (art, masthead letters, logo flare, cover lines, buttons, starbursts) that waits while the gate is up.
+- **Contents strip** (`ContentsStrip`): "In this issue" on parchment, with page numbers.
+- **Fall-out subscription card** (`FalloutCard`, N-09, AN-41): drops from above on the first scroll of a visit and lands tilted bottom-right; closable; desktop only.
+- Phones: the cover re-stacks (masthead, logo, buttons, cover lines, issue box); the folio badge is hidden under 560 px because it covered body text.
+- Tests: 22 pass, 4 skipped by design (gate on first visit, key to continue, return visit skips it; sound asked first; cover and contents links; subscription card). Tests that are not about the gate mark it as seen (`tests/helpers.ts`).
+
+### Measurements (headless Chrome, no GPU)
+
+| Page                | Setup                 | FPS   | Worst frame |
+| ------------------- | --------------------- | ----- | ----------- |
+| Title gate          | 390 px, CPU ×4 slower | 60.1  | 33.3 ms     |
+| Cover load sequence | 390 px, CPU ×4 slower | 60.3  | 16.8 ms     |
+| Title gate          | 1440×900, normal CPU  | 43–47 | 50 ms       |
+| Cover load sequence | 1440×900, normal CPU  | 42.5  | 50 ms       |
+
+The desktop figures are well below target. In this environment every frame is painted in software, and turning off single effects (CRT, snow, background drift, logo glow) changed the result only within run-to-run noise, so the cost looks like full-screen fill rather than one effect. **Re-measure on real hardware in QA-04**; if desktop GPUs also miss 60, cut the snow to two layers and stop the background drift first.
+
 ## Batch 2 — Chrome and components (2026-12-11)
 
 Checklist tasks: K-01 to K-19, N-01 to N-07.

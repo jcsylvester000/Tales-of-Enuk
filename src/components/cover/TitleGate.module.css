@@ -1,0 +1,139 @@
+/* Hidden unless the boot script decided this visitor has not seen the gate yet. */
+.gate {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  overflow: hidden;
+  background: var(--ink);
+  cursor: pointer;
+  isolation: isolate;
+}
+:global(:root[data-gate="show"]) .gate {
+  display: block;
+}
+/* Leaving: the screen powers down like an old TV (squash to a line, then a dot) */
+.leaving {
+  animation: powerOff 620ms steps(8) forwards;
+}
+@keyframes powerOff {
+  0% {
+    transform: scale(1, 1);
+    filter: brightness(1);
+  }
+  55% {
+    transform: scale(1, 0.006);
+    filter: brightness(3);
+  }
+  100% {
+    transform: scale(0, 0.006);
+    filter: brightness(4);
+    opacity: 0;
+  }
+}
+
+.bg {
+  object-fit: cover;
+  z-index: -3;
+  will-change: transform; /* own compositor layer: the slow drift never repaints the art */
+  animation: drift 40s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  to {
+    transform: scale(1.06) translateY(-1%);
+  }
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgb(18 26 46 / 0.2), rgb(18 26 46 / 0.75) 70%, rgb(8 11 22 / 0.96)),
+    linear-gradient(transparent 70%, rgb(8 11 22 / 0.8));
+}
+.snow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  text-align: center;
+}
+.logo {
+  width: min(640px, 86vw);
+  height: auto;
+  animation: breathe 4s ease-in-out infinite;
+}
+/* The gear-and-crescent glows with Methrill light, slowly, like breathing */
+@keyframes breathe {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 14px rgb(47 166 184 / 0.45));
+  }
+  50% {
+    filter: drop-shadow(0 0 34px rgb(47 166 184 / 0.85)) drop-shadow(0 0 4px rgb(191 246 255 / 0.8));
+  }
+}
+.press {
+  font-family: var(--font-pixel);
+  font-size: clamp(16px, 2.2vw, 22px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-shadow:
+    3px 3px 0 var(--black),
+    0 0 12px rgb(47 166 184 / 0.8);
+  background: none;
+  border: 0;
+  padding: 12px 18px;
+  min-height: 44px;
+  cursor: pointer;
+  animation: var(--blink);
+}
+.hint {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--text-on-night-muted);
+}
+.corner {
+  position: absolute;
+  left: var(--space-5);
+  right: var(--space-5);
+  bottom: var(--space-4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+}
+.sound {
+  min-height: 44px;
+  padding: 0 14px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--gold);
+  background: rgb(10 14 28 / 0.75);
+  border: 2px solid var(--brass);
+  box-shadow: var(--shadow-hard-sm);
+  cursor: pointer;
+}
+.sound[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--gold);
+}
+.copy {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--text-on-night-muted);
+}
+:global(:root[data-motion="reduced"]) .bg,
+:global(:root[data-motion="reduced"]) .logo,
+:global(:root[data-motion="reduced"]) .press {
+  animation: none;
+}

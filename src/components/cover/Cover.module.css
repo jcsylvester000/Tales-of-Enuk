@@ -1,0 +1,252 @@
+/* ---------- The cover ---------- */
+.cover {
+  position: relative;
+  min-height: calc(100dvh - var(--nav-h));
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+}
+/* G-04: the whole load sequence waits while the title gate is up */
+:global(:root[data-gate="show"]) .cover,
+:global(:root[data-gate="show"]) .cover :global(*),
+:global(:root[data-gate="show"]) .cover :global(*::before),
+:global(:root[data-gate="show"]) .cover :global(*::after) {
+  animation-play-state: paused !important;
+}
+
+.art {
+  object-fit: cover;
+  object-position: 50% 35%;
+  z-index: -3;
+  animation: artIn 900ms var(--ease-out) both;
+}
+@keyframes artIn {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(
+    180deg,
+    rgb(18 26 46 / 0.88) 0,
+    rgb(18 26 46 / 0.1) 30%,
+    rgb(18 26 46 / 0.05) 58%,
+    rgb(18 26 46 / 0.92) 100%
+  );
+}
+.sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.grid {
+  flex: 1;
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-6) var(--space-6);
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(320px, 1.3fr) minmax(260px, 1fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "mast mast issue"
+    "left logo right"
+    "burstB . burstA";
+  column-gap: var(--space-5);
+  position: relative;
+}
+.mast {
+  grid-area: mast;
+}
+.issue {
+  grid-area: issue;
+  justify-self: end;
+  align-self: start;
+}
+.left {
+  grid-area: left;
+  align-self: center;
+}
+.right {
+  grid-area: right;
+  align-self: center;
+}
+.logoWrap {
+  grid-area: logo;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+.scrim {
+  position: absolute;
+  inset: -12% -18%;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    rgb(10 14 28 / 0.93),
+    rgb(10 14 28 / 0.72) 55%,
+    rgb(10 14 28 / 0.3) 80%,
+    transparent
+  );
+}
+.logo {
+  width: min(520px, 100%);
+  height: auto;
+  animation: logoFlare 1100ms var(--ease-out) 950ms both;
+}
+@keyframes logoFlare {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: drop-shadow(0 0 0 rgb(47 166 184 / 0)) brightness(2.2);
+  }
+  45% {
+    opacity: 1;
+    filter: drop-shadow(0 0 40px rgb(191 246 255 / 0.95)) brightness(1.6);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: drop-shadow(0 0 22px rgb(47 166 184 / 0.6)) brightness(1);
+  }
+}
+.tagline {
+  font-family: var(--font-lore);
+  font-style: italic;
+  font-size: clamp(18px, 1.6vw, 22px);
+  color: var(--parchment);
+  text-shadow: 0 2px 6px var(--black);
+  animation: fadeUp 700ms var(--ease-out) 1700ms both;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+  animation: fadeUp 700ms var(--ease-out) 1900ms both;
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.burstA {
+  grid-area: burstA;
+  justify-self: end;
+  margin-top: -60px;
+  animation: burstPop 520ms var(--ease-pop) 2300ms both;
+}
+.burstB {
+  grid-area: burstB;
+  justify-self: end;
+  margin-top: -40px;
+  animation: burstPop 520ms var(--ease-pop) 2450ms both;
+}
+@keyframes burstPop {
+  from {
+    transform: scale(0);
+  }
+}
+.news {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- N-08 issue box ---------- */
+.issueBox {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-3);
+  animation: fadeUp 600ms var(--ease-out) 1200ms both;
+}
+.issueText {
+  display: grid;
+  gap: 4px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--white);
+  background: var(--black);
+  border: 2px solid var(--gold);
+  padding: 10px 12px;
+  text-transform: uppercase;
+}
+.price {
+  color: var(--gold);
+}
+.until {
+  font-size: 8px;
+  color: var(--text-on-night-muted);
+}
+.barcode {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  width: 118px;
+  background: var(--white);
+  border: 5px solid var(--white);
+  outline: 2px solid var(--black);
+}
+.barcode svg {
+  width: 100%;
+  height: 52px;
+}
+.barcode span {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--black);
+  text-align: center;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "mast issue"
+      "logo logo"
+      "left right"
+      "burstB burstA";
+    row-gap: var(--space-5);
+  }
+}
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "mast"
+      "logo"
+      "left"
+      "right"
+      "issue";
+    padding: var(--space-4) var(--space-4) var(--space-6);
+  }
+  .issue {
+    justify-self: start;
+  }
+  .right :global(a) {
+    margin-left: 0;
+    text-align: left;
+  }
+  .burstA {
+    position: absolute;
+    right: 8px;
+    top: 120px;
+    margin: 0;
+    transform: scale(0.62);
+    transform-origin: top right;
+  }
+  .burstB {
+    display: none;
+  }
+}

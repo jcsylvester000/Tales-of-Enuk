@@ -1,0 +1,28 @@
+/**
+ * Cover copy for Slyderverse Monthly #01. Spoiler-free by design: every line teases a section,
+ * none explains the story. Final wording is reviewed in the copy pass (C-01).
+ */
+export const COVER_LINES_LEFT = [
+  { href: "/heroes", title: "7 Heroes Revealed!", sub: "Full character files inside", big: true },
+  { href: "/world", title: "Map of the Rings", sub: "Frostfell, the Heartlands and the Sunken Meridian, charted" },
+  { href: "/battle", title: "Power Tips", sub: "Master the Affinity Wheel before your first boss" },
+];
+
+export const COVER_LINES_RIGHT = [
+  { href: "/gallery", title: "Free Fold-out Poster", sub: "Neo-Luxor at Dusk, desktop size" },
+  { href: "/codex", title: "Decode the Talen", sub: "Can you read the old glyphs?" },
+  { href: "/bestiary", title: "Monster Manual", sub: "What waits in the snow" },
+];
+
+export const COVER_NEWS = [
+  "Issue #01 on sale now",
+  "Seven heroes revealed inside",
+  "Free fold-out poster: Neo-Luxor at Dusk",
+  "Can you read the Talen glyphs?",
+  "Platforms and release date to be announced",
+];
+
+export const ISSUE_BOX = {
+  lines: ["Issue #01", "World Premiere", "Collector's Edition"],
+  displayUntil: "Display until Jan 31",
+};

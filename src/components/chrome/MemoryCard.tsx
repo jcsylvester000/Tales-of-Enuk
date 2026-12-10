@@ -70,7 +70,7 @@ export function MemoryCard({ ref }: { ref?: Ref<MemoryCardHandle> }) {
         </header>
 
         <div className={styles.slots}>
-          <section className={`${styles.slot} ${styles.active}`} aria-label="Slot 1, Methrill Monthly settings">
+          <section className={`${styles.slot} ${styles.active}`} aria-label="Slot 1, Slyderverse Monthly settings">
             <div className={styles.slotHead}>
               <span className={styles.chip} aria-hidden />
               <b>SLOT 1</b>

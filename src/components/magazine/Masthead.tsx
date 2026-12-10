@@ -7,7 +7,7 @@ import styles from "./magazine.module.css";
  * on the real letters stays intact. Screen readers get the plain title once.
  */
 export function Masthead({
-  lines = ["METHRILL", "MONTHLY"],
+  lines = ["SLYDERVERSE", "MONTHLY"],
   as: Tag = "h1",
 }: {
   lines?: string[];

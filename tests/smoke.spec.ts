@@ -1,17 +1,23 @@
 import { test, expect } from "@playwright/test";
+import { skipGate } from "./helpers";
+
+test.beforeEach(async ({ page }) => {
+  await skipGate(page);
+});
 
 test("home renders the logo with no console errors", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   await page.goto("/");
-  await expect(page.getByRole("img", { name: "ENUK – Tales of Luna" })).toBeVisible();
+  await expect(page.getByRole("main").getByRole("img", { name: "ENUK – Tales of Luna" })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
 test("settings boot script honours reduced motion before hydration", async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: "reduce" });
   const page = await ctx.newPage();
+  await skipGate(page);
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-motion", "reduced");
   await ctx.close();

@@ -1,0 +1,58 @@
+"use client";
+
+/**
+ * Tiny Web Audio synth for UI sounds. Everything is generated in the browser, so there are no
+ * audio files to license or download. Nothing plays unless the visitor has turned sound on
+ * (callers check `settings.sound`), and the AudioContext is only created after a user gesture.
+ * Batch 8 adds music and richer cues (A-08); these synth cues stay as the fallback.
+ */
+let ctx: AudioContext | null = null;
+
+function audio(): AudioContext | null {
+  if (typeof window === "undefined") return null;
+  try {
+    ctx ??= new (
+      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    )();
+    if (ctx.state === "suspended") void ctx.resume();
+    return ctx;
+  } catch {
+    return null;
+  }
+}
+
+function tone(freq: number, start: number, dur: number, type: OscillatorType, gain: number) {
+  const a = audio();
+  if (!a) return;
+  const t = a.currentTime + start;
+  const osc = a.createOscillator();
+  const g = a.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(gain, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  osc.connect(g).connect(a.destination);
+  osc.start(t);
+  osc.stop(t + dur + 0.02);
+}
+
+/** The "Press Start" chime: a rising arpeggio with a bell-like shimmer. */
+export function playStartChime() {
+  const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+  notes.forEach((f, i) => {
+    tone(f, i * 0.09, 0.9 - i * 0.1, "triangle", 0.16);
+    tone(f * 2, i * 0.09 + 0.01, 0.35, "sine", 0.04);
+  });
+}
+
+/** Menu cursor blip. */
+export function playBlip() {
+  tone(880, 0, 0.06, "square", 0.05);
+}
+
+/** Confirm: two quick rising notes. */
+export function playConfirm() {
+  tone(660, 0, 0.08, "square", 0.06);
+  tone(990, 0.07, 0.12, "square", 0.06);
+}

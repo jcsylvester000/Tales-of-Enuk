@@ -1,6 +1,6 @@
 # ENUK – Tales of Luna · Official Website
 
-The official site for **ENUK – Tales of Luna**, a single-player HD-2D fantasy RPG, presented as a 1990s game magazine: _Methrill Monthly, Issue #01_.
+The official site for **ENUK – Tales of Luna**, a single-player HD-2D fantasy RPG, presented as a 1990s game magazine: _Slyderverse Monthly, Issue #01_.
 
 Built with Next.js (App Router), React and TypeScript.
 

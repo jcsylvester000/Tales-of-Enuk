@@ -37,7 +37,8 @@
   color: var(--text-on-night-muted);
 }
 @media (max-width: 560px) {
-  .mag {
+  /* On phones the badge would sit over body text; the contents strip prints page numbers instead. */
+  .folio {
     display: none;
   }
 }

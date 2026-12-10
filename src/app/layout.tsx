@@ -15,7 +15,7 @@ const TAGLINE = "A world of golden light, and the shadow that pays for it.";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "ENUK – Tales of Luna · Methrill Monthly, Issue #01",
+    default: "ENUK – Tales of Luna · Slyderverse Monthly, Issue #01",
     template: "%s · ENUK – Tales of Luna",
   },
   description: `${TAGLINE} A single-player HD-2D fantasy RPG: seven heroes, three rings of a living world, and a secret turning beneath it all.`,

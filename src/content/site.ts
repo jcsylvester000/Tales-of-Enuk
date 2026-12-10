@@ -1,5 +1,5 @@
 /**
- * The magazine's table of contents. Every route is a page of Methrill Monthly, Issue #01,
+ * The magazine's table of contents. Every route is a page of Slyderverse Monthly, Issue #01,
  * so the nav, the folio and the contents page all read from this one list.
  */
 export interface Section {
@@ -66,7 +66,7 @@ export const SUBSCRIBE: Section = {
 };
 
 export const ISSUE = {
-  magazine: "Methrill Monthly",
+  magazine: "Slyderverse Monthly",
   number: "#01",
   edition: "World Premiere",
   coverPrice: "$4.99 US / $6.50 CAN",

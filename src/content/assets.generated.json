@@ -17,6 +17,12 @@
     "width": 1672,
     "height": 941
   },
+  "title-bg": {
+    "id": "title-bg",
+    "src": "/assets/backgrounds/title-bg.webp",
+    "width": 1672,
+    "height": 941
+  },
   "wp01-sealing-of-the-clock": {
     "id": "wp01-sealing-of-the-clock",
     "src": "/assets/gallery/wp01-sealing-of-the-clock.webp",

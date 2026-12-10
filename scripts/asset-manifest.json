@@ -23,7 +23,12 @@
         "width": 486,
         "height": 482
       },
-      "sizes": [32, 64, 180, 512],
+      "sizes": [
+        32,
+        64,
+        180,
+        512
+      ],
       "fadeBottom": 70
     },
     {
@@ -33,6 +38,14 @@
       "out": "backgrounds/title-screen",
       "spoiler": "None",
       "use": "Title gate"
+    },
+    {
+      "id": "title-bg",
+      "src": "5 - Final Application/Enuk - Tales/art/backgrounds/title_bg.png",
+      "kind": "image",
+      "out": "backgrounds/title-bg",
+      "spoiler": "None",
+      "use": "Title gate (logo-free)"
     },
     {
       "id": "wp01-sealing-of-the-clock",

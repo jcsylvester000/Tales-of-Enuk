@@ -1,4 +1,9 @@
 import { test, expect } from "@playwright/test";
+import { skipGate } from "./helpers";
+
+test.beforeEach(async ({ page }) => {
+  await skipGate(page);
+});
 
 test("nav marks the current page and navigates", async ({ page, isMobile }) => {
   test.skip(isMobile, "desktop nav");
@@ -45,6 +50,7 @@ test("Cancel discards Memory Card changes", async ({ page }) => {
 test("reduced motion removes particles and the nav walker", async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
+  await skipGate(page);
   await page.goto("/dev/kit");
   await expect(page.locator("html")).toHaveAttribute("data-motion", "reduced");
   await page.waitForTimeout(300);

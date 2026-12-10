@@ -93,7 +93,7 @@ export default function KitPage() {
           <h2 id="type" className={styles.h2}>
             Type
           </h2>
-          <p className={styles.specDisplay}>Methrill Monthly</p>
+          <p className={styles.specDisplay}>Slyderverse Monthly</p>
           <p className={styles.note}>Bungee · magazine voice: masthead, cover lines, Power Tips</p>
           <p className={styles.specBrand}>Malakor · Frostfell Rim</p>
           <p className={styles.note}>Cinzel · names and places, rare</p>

@@ -27,6 +27,7 @@ Rules:
 | AN-32 | Gear loader                   | stepped (24 steps per turn)                  | `GearLoader`                   | still                    |
 | AN-35 | Sticker slap                  | pop easing (one-time)                        | `Sticker`                      | shown at once            |
 | AN-36 | Footer buggy                  | stepped (280 steps across)                   | `FooterBuggy`                  | hidden                   |
+| AN-41 | Fall-out subscription card    | smooth flutter (one-time)                    | `FalloutCard`                  | appears in place         |
 | AN-38 | Spread corner curl            | smooth (hover)                               | `Spread`                       | small static curl        |
 | AN-39 | Marker circles                | stepped draw (`steps(12)`)                   | `MagShot`                      | drawn at once            |
 | AN-44 | Memory Card save bar          | stepped (`steps(10)`)                        | `MemoryCard`                   | instant save             |

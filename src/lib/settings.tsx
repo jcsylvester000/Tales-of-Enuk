@@ -66,13 +66,14 @@ function applyToDocument(s: Settings) {
   el.dataset.motion = s.motion;
   el.dataset.crt = s.crt ? "on" : "off";
   el.dataset.bit16 = s.bit16 ? "on" : "off";
+  el.dataset.gate = s.seenGate ? "seen" : "show";
 }
 
 /**
  * Runs before first paint (inlined in <head>) so reduced-motion and CRT choices never flash.
  * Keep it dependency-free and tiny.
  */
-export const SETTINGS_BOOT_SCRIPT = `(function(){try{var d=document.documentElement,r=false;try{r=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}var s={};try{s=JSON.parse(localStorage.getItem('${SETTINGS_KEY}')||'{}')||{}}catch(e){}d.dataset.motion=(s.motion==='full'||s.motion==='reduced')?s.motion:(r?'reduced':'full');d.dataset.crt=s.crt===false?'off':'on';d.dataset.bit16=s.bit16===true?'on':'off'}catch(e){}})();`;
+export const SETTINGS_BOOT_SCRIPT = `(function(){try{var d=document.documentElement,r=false;try{r=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}var s={};try{s=JSON.parse(localStorage.getItem('${SETTINGS_KEY}')||'{}')||{}}catch(e){}d.dataset.motion=(s.motion==='full'||s.motion==='reduced')?s.motion:(r?'reduced':'full');d.dataset.crt=s.crt===false?'off':'on';d.dataset.bit16=s.bit16===true?'on':'off';d.dataset.gate=s.seenGate===true?'seen':'show'}catch(e){}})();`;
 
 interface SettingsContextValue {
   settings: Settings;
