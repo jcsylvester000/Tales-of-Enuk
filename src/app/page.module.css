@@ -1,6 +1,6 @@
 .stage {
   position: relative;
-  min-height: 100dvh;
+  min-height: calc(100dvh - var(--nav-h));
   display: grid;
   place-items: center;
   overflow: hidden;

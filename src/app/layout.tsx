@@ -1,6 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { fontVariables } from "./fonts";
 import { SettingsProvider, SETTINGS_BOOT_SCRIPT } from "@/lib/settings";
+import { NavRail } from "@/components/chrome/NavRail";
+import { Folio } from "@/components/chrome/Folio";
+import { Footer } from "@/components/chrome/Footer";
+import { CrtOverlay } from "@/components/fx/CrtOverlay";
+import { CursorTrail } from "@/components/fx/CursorTrail";
+import { Bit16Filter } from "@/components/fx/Bit16Filter";
 import "./globals.css";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -40,7 +46,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <SettingsProvider>{children}</SettingsProvider>
+        <SettingsProvider>
+          <NavRail />
+          {children}
+          <Footer />
+          <Folio />
+          <CursorTrail />
+        </SettingsProvider>
+        <CrtOverlay />
+        <Bit16Filter />
       </body>
     </html>
   );

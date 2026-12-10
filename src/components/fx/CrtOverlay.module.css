@@ -1,0 +1,40 @@
+.crt {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-texture);
+  pointer-events: none;
+  /* Scanlines are light enough that body text on the darkest panels keeps AA contrast */
+  background:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.13) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 50% 50%, transparent 62%, rgb(0 0 0 / 0.38) 100%);
+  mix-blend-mode: multiply;
+}
+.crt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(191 246 255 / 0.025);
+  animation: flicker 4.2s steps(2) infinite;
+}
+@keyframes flicker {
+  0%,
+  92% {
+    opacity: 0;
+  }
+  93%,
+  100% {
+    opacity: 1;
+  }
+}
+:global(:root[data-crt="on"]) .crt {
+  display: block;
+}
+:global(:root[data-motion="reduced"]) .crt::after {
+  display: none;
+}
+@media print {
+  .crt {
+    display: none !important;
+  }
+}

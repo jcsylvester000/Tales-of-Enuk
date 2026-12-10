@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
 @import "../styles/textures.css";
+@import "../styles/transitions.css";
 
 /* Tailwind theme mapped onto the brand tokens (utilities like bg-night, text-gold, font-pixel). */
 @theme inline {
@@ -96,4 +97,33 @@
   50% {
     opacity: 0;
   }
+}
+
+/* K-16 Pixel gauntlet cursor (mouse users only). Text fields keep the text cursor. */
+@media (pointer: fine) {
+  html {
+    cursor:
+      url("/cursor/gauntlet.png") 11 1,
+      auto;
+  }
+  a,
+  button,
+  summary,
+  [role="button"],
+  label[for] {
+    cursor:
+      url("/cursor/gauntlet.png") 11 1,
+      pointer;
+  }
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  textarea,
+  [contenteditable="true"] {
+    cursor: text;
+  }
+}
+
+/* N-07 16-bit mode: dithered, limited-palette art */
+:root[data-bit16="on"] img:not([data-no16]) {
+  filter: url("#enuk-16bit");
+  image-rendering: pixelated;
 }

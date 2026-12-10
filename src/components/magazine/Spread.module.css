@@ -1,0 +1,107 @@
+.spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 34px 1fr;
+  max-width: var(--page-max);
+  margin: var(--space-7) auto;
+  box-shadow:
+    var(--shadow-hard-lg),
+    0 30px 60px rgb(0 0 0 / 0.45);
+}
+.single {
+  grid-template-columns: 1fr;
+}
+.night {
+  background: linear-gradient(#1b2541, #141c31);
+  color: var(--text-on-night);
+}
+.page {
+  position: relative;
+  padding: var(--space-7) var(--space-6);
+  min-width: 0;
+}
+/* The spine: pages bend into the binding, so they darken toward the middle */
+.spine {
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    rgb(0 0 0 / 0.04),
+    rgb(60 40 10 / 0.35) 46%,
+    rgb(0 0 0 / 0.5) 50%,
+    rgb(60 40 10 / 0.35) 54%,
+    rgb(0 0 0 / 0.04)
+  );
+}
+.left {
+  background: linear-gradient(90deg, transparent 85%, rgb(80 55 20 / 0.12));
+}
+.right {
+  background: linear-gradient(270deg, transparent 85%, rgb(80 55 20 / 0.12));
+}
+.staple {
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 46px;
+  margin-left: -3px;
+  background: linear-gradient(90deg, #8a8f99, #e6e9ef 45%, #7c818b);
+  border-radius: 2px;
+  box-shadow: 1px 1px 1px rgb(0 0 0 / 0.5);
+}
+/* Printer's marks sit in the trim, just outside the page (out of the grid flow) */
+.trim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.marks {
+  position: absolute !important;
+  inset: 0;
+}
+.bar {
+  position: absolute !important;
+  right: 40px;
+  bottom: -18px;
+}
+
+/* AN-38 Corner curl: a folded triangle at the bottom-right that lifts on hover */
+.curl {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  background: linear-gradient(315deg, var(--ink) 50%, #d8ccab 50%, #fbf5e4 75%, #cdbf9b);
+  box-shadow: -3px -3px 6px rgb(0 0 0 / 0.25);
+  transition:
+    width var(--dur-base) var(--ease-out),
+    height var(--dur-base) var(--ease-out);
+  pointer-events: none;
+}
+.spread:hover .curl {
+  width: 56px;
+  height: 56px;
+}
+.night .curl {
+  background: linear-gradient(315deg, var(--ink) 50%, #2a3556 50%, #3a4772 75%, #26304f);
+}
+:global(:root[data-motion="reduced"]) .spread:hover .curl {
+  width: 24px;
+  height: 24px;
+}
+
+@media (max-width: 900px) {
+  .spread {
+    grid-template-columns: 1fr;
+    margin: var(--space-5) var(--space-3);
+  }
+  .spine {
+    display: none;
+  }
+  .page {
+    padding: var(--space-6) var(--space-4);
+  }
+  .bar {
+    display: none;
+  }
+}

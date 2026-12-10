@@ -1,0 +1,83 @@
+/**
+ * The magazine's table of contents. Every route is a page of Methrill Monthly, Issue #01,
+ * so the nav, the folio and the contents page all read from this one list.
+ */
+export interface Section {
+  href: string;
+  label: string; // nav tab text
+  title: string; // page title in the contents
+  page: string; // folio page number as printed
+  blurb: string; // one line for the contents page
+}
+
+export const SECTIONS: Section[] = [
+  { href: "/", label: "Cover", title: "Cover", page: "01", blurb: "Issue #01: World Premiere." },
+  {
+    href: "/world",
+    label: "The World",
+    title: "The Three Rings of Enuk",
+    page: "04",
+    blurb: "Frostfell, the Heartlands and the Sunken Meridian, charted.",
+  },
+  {
+    href: "/heroes",
+    label: "Heroes",
+    title: "Meet the Seven",
+    page: "12",
+    blurb: "Seven strangers, one failing world.",
+  },
+  {
+    href: "/battle",
+    label: "Battle Guide",
+    title: "Battle Strategy Guide",
+    page: "26",
+    blurb: "Turn order, Techs and the seven affinities.",
+  },
+  { href: "/bestiary", label: "Bestiary", title: "Monster Manual", page: "32", blurb: "What waits in the snow." },
+  {
+    href: "/gallery",
+    label: "Gallery",
+    title: "Fold-out Posters",
+    page: "34",
+    blurb: "Full-size art, yours to download.",
+  },
+  {
+    href: "/codex",
+    label: "Talen Codex",
+    title: "Decode the Talen",
+    page: "36",
+    blurb: "Can you read the old glyphs?",
+  },
+  {
+    href: "/media",
+    label: "Media",
+    title: "Trailer & Sound",
+    page: "38",
+    blurb: "Watch, listen, and keep the demo disc.",
+  },
+];
+
+export const SUBSCRIBE: Section = {
+  href: "/subscribe",
+  label: "Wishlist",
+  title: "Subscribe & Wishlist",
+  page: "44",
+  blurb: "Get word the moment Enuk launches.",
+};
+
+export const ISSUE = {
+  magazine: "Methrill Monthly",
+  number: "#01",
+  edition: "World Premiere",
+  coverPrice: "$4.99 US / $6.50 CAN",
+} as const;
+
+/** The section a path belongs to, or null for pages outside the issue (e.g. /dev/kit). */
+export function sectionFor(pathname: string): Section | null {
+  if (pathname.startsWith(SUBSCRIBE.href)) return SUBSCRIBE;
+  // Longest matching prefix wins, so /heroes/lyra maps to Heroes.
+  const match = [...SECTIONS]
+    .filter((s) => (s.href === "/" ? pathname === "/" : pathname === s.href || pathname.startsWith(s.href + "/")))
+    .sort((a, b) => b.href.length - a.href.length)[0];
+  return match ?? null;
+}

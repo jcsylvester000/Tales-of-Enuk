@@ -1,0 +1,85 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 2px solid var(--black);
+  box-shadow: var(--shadow-hard);
+  cursor: pointer;
+  user-select: none;
+  /* 90s menus snap: no easing on press */
+  transition:
+    transform var(--dur-instant) steps(1),
+    box-shadow var(--dur-instant) steps(1);
+}
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 var(--black);
+}
+.btn:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--black);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+  transform: none;
+}
+.label {
+  position: relative;
+  z-index: 1;
+}
+.primary {
+  background: var(--ember);
+  color: var(--white);
+  border-color: #ffd2c0;
+}
+.pixel {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: #fff3c0;
+}
+.ghost {
+  background: #141c31;
+  color: var(--parchment);
+  border-color: var(--brass);
+}
+
+/* AN-09 sparks: 8 square pixels thrown out on release */
+.sparksIdle {
+  display: none;
+}
+.sparks {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+}
+.sparks i {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  margin: -2px;
+  background: var(--glow-hot);
+  box-shadow: 0 0 6px var(--glow);
+  animation: spark 420ms steps(6) forwards;
+}
+@keyframes spark {
+  from {
+    transform: rotate(var(--a)) translateX(6px);
+    opacity: 1;
+  }
+  to {
+    transform: rotate(var(--a)) translateX(46px);
+    opacity: 0;
+  }
+}
+:global(:root[data-motion="reduced"]) .sparks {
+  display: none;
+}

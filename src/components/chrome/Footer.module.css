@@ -1,0 +1,155 @@
+.footer {
+  position: relative;
+  margin-top: var(--space-9);
+  background: linear-gradient(#141c31, #0b1020);
+  border-top: 4px solid var(--brass);
+  color: var(--text-on-night-muted);
+  padding-bottom: 72px; /* room for the fixed folio */
+}
+.inner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-5) var(--space-5);
+  display: grid;
+  grid-template-columns: 1.2fr 1.6fr 1fr;
+  gap: var(--space-6);
+}
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+}
+.mag {
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 1;
+  color: var(--gold);
+  text-shadow:
+    3px 3px 0 var(--ember),
+    6px 6px 0 var(--black);
+}
+.mag span {
+  color: var(--white);
+}
+.tag {
+  font-family: var(--font-lore);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--parchment);
+  margin-top: var(--space-3);
+}
+.tba {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  line-height: 1.7;
+  color: var(--glow);
+  margin-top: var(--space-4);
+}
+.links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 2;
+  column-gap: var(--space-5);
+}
+.links li {
+  break-inside: avoid;
+  margin-bottom: 8px;
+}
+.links a {
+  color: var(--parchment);
+  text-decoration: none;
+  font-size: 15px;
+}
+.links a:hover {
+  color: var(--gold);
+  text-decoration: underline 2px var(--brass);
+  text-underline-offset: 3px;
+}
+.pg {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--ember);
+  margin-right: 6px;
+}
+.settingsLabel {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--gold);
+  margin-bottom: var(--space-3);
+}
+.settings :global(div[role="group"]) {
+  flex-wrap: wrap;
+}
+.small {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-5) 0;
+  border-top: 1px dashed #39456a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* AN-36 the buggy on the road along the top of the back cover */
+.road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -66px;
+  height: 66px;
+  overflow: hidden;
+  container-type: inline-size;
+  pointer-events: none;
+}
+.buggy {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-200px);
+}
+.driving .buggy {
+  animation: drive 14s steps(280) infinite;
+}
+@keyframes drive {
+  from {
+    transform: translateX(-200px);
+  }
+  to {
+    transform: translateX(calc(100cqw + 20px));
+  }
+}
+.dust {
+  position: absolute;
+  left: -6px;
+  bottom: 4px;
+}
+.dust i {
+  position: absolute;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  background: #d9c08a;
+  opacity: 0;
+  animation: puff 0.6s steps(4) infinite;
+}
+.dust i:nth-child(2) {
+  animation-delay: 0.2s;
+  left: -10px;
+}
+.dust i:nth-child(3) {
+  animation-delay: 0.4s;
+  left: -20px;
+}
+@keyframes puff {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-18px, -14px) scale(1.6);
+    opacity: 0;
+  }
+}
+:global(:root[data-motion="reduced"]) .road {
+  display: none;
+}

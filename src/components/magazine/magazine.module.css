@@ -1,0 +1,432 @@
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Masthead (AN-06) ---------- */
+.masthead {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(50px, 9.2vw, 132px);
+  line-height: 0.84;
+  letter-spacing: -0.01em;
+}
+.mastLine {
+  display: block;
+  white-space: nowrap;
+}
+.mastFace {
+  display: block;
+  color: var(--gold);
+  -webkit-text-stroke: 2px var(--black);
+  paint-order: stroke fill;
+  text-shadow:
+    5px 5px 0 var(--ember),
+    10px 10px 0 var(--black);
+}
+.mastLetter {
+  display: inline-block;
+  animation: letterDrop 520ms var(--ease-pop) both;
+  animation-delay: calc(var(--i) * 55ms + 150ms);
+}
+@keyframes letterDrop {
+  0% {
+    transform: translateY(-120%) rotate(-8deg);
+    opacity: 0;
+  }
+  70% {
+    transform: translateY(6%) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+/* The chrome sheen: a transparent copy whose text is filled with a moving white band */
+.mastSheen {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: transparent;
+  background: linear-gradient(
+    105deg,
+    transparent 0 42%,
+    rgb(255 255 255 / 0.85) 48%,
+    rgb(255 255 255 / 0.2) 52%,
+    transparent 58% 100%
+  );
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  pointer-events: none;
+  animation: sheen 6s linear infinite;
+  animation-delay: calc(var(--n) * 55ms + 900ms);
+}
+@keyframes sheen {
+  0% {
+    background-position: 100% 0;
+  }
+  25%,
+  100% {
+    background-position: -50% 0;
+  }
+}
+:global(:root[data-motion="reduced"]) .mastSheen {
+  display: none;
+}
+
+/* ---------- Cover lines (AN-07) ---------- */
+.coverLine {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  color: inherit;
+  text-decoration: none;
+  margin-bottom: var(--space-5);
+  animation: flipIn 640ms var(--ease-out) both;
+  animation-delay: var(--delay);
+  transform-origin: left center;
+}
+.fromRight {
+  margin-left: auto;
+  text-align: right;
+  transform-origin: right center;
+  animation-name: flipInRight;
+}
+@keyframes flipIn {
+  from {
+    transform: perspective(600px) rotateY(80deg);
+    opacity: 0;
+  }
+}
+@keyframes flipInRight {
+  from {
+    transform: perspective(600px) rotateY(-80deg);
+    opacity: 0;
+  }
+}
+.coverTitle,
+.coverSub {
+  background: rgb(10 14 28 / 0.74);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 2px 8px;
+}
+.coverTitle {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1;
+  color: var(--white);
+  -webkit-text-stroke: 1px var(--black);
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 var(--black);
+  margin-bottom: 4px;
+}
+.coverLineBig .coverTitle {
+  font-size: clamp(30px, 3.4vw, 46px);
+  color: var(--glow);
+}
+.coverSub {
+  display: inline;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--gold);
+}
+/* Hover: CMYK misprint jitter */
+.coverLine:hover .coverTitle,
+.coverLine:focus-visible .coverTitle {
+  animation: misprint 300ms steps(3) infinite;
+}
+@keyframes misprint {
+  0% {
+    text-shadow:
+      3px 3px 0 var(--black),
+      -2px 0 0 rgb(0 255 255 / 0.7),
+      2px 0 0 rgb(255 0 255 / 0.7);
+  }
+  50% {
+    text-shadow:
+      3px 3px 0 var(--black),
+      2px 1px 0 rgb(0 255 255 / 0.7),
+      -2px -1px 0 rgb(255 0 255 / 0.7);
+  }
+  100% {
+    text-shadow:
+      3px 3px 0 var(--black),
+      -1px -1px 0 rgb(0 255 255 / 0.7),
+      1px 1px 0 rgb(255 255 0 / 0.7);
+  }
+}
+.coverLine:hover .coverSub {
+  text-decoration: underline 2px var(--brass);
+  text-underline-offset: 3px;
+}
+
+/* ---------- Starburst (AN-08) ---------- */
+.burst {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  text-decoration: none;
+  transform: rotate(var(--tilt));
+  transition: transform var(--dur-fast) var(--ease-pop);
+}
+.burstShape {
+  position: absolute;
+  inset: 0;
+  background: var(--burst-bg);
+  filter: drop-shadow(4px 4px 0 var(--black));
+  animation:
+    burstSpin 40s linear infinite,
+    burstPulse 2.4s ease-in-out infinite;
+}
+@keyframes burstSpin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes burstPulse {
+  50% {
+    scale: 1.05;
+  }
+}
+.burstText {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: calc(var(--size) * 0.13);
+  line-height: 1.02;
+  text-align: center;
+  color: var(--burst-fg);
+  padding: 0 14%;
+}
+.burst_gold {
+  --burst-bg: var(--gold);
+  --burst-fg: var(--ink);
+}
+.burst_ember {
+  --burst-bg: var(--ember);
+  --burst-fg: var(--white);
+}
+.burst_glow {
+  --burst-bg: var(--glow);
+  --burst-fg: var(--ink);
+}
+a.burst:hover,
+a.burst:focus-visible {
+  transform: rotate(calc(var(--tilt) * -1)) scale(1.12);
+}
+
+/* ---------- Sticker (AN-35) ---------- */
+.sticker {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.1;
+  padding: 8px 12px;
+  border: 3px solid var(--black);
+  box-shadow: var(--shadow-hard);
+  transform: rotate(var(--tilt)) scale(0.001);
+  opacity: 0;
+}
+.stickerOn {
+  animation: slap 380ms var(--ease-pop) forwards;
+}
+@keyframes slap {
+  0% {
+    transform: rotate(calc(var(--tilt) - 14deg)) scale(1.8);
+    opacity: 0;
+  }
+  60% {
+    transform: rotate(calc(var(--tilt) + 2deg)) scale(0.94);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--tilt)) scale(1);
+    opacity: 1;
+  }
+}
+:global(:root[data-motion="reduced"]) .sticker {
+  transform: rotate(var(--tilt));
+  opacity: 1;
+}
+.sticker_gold {
+  background: var(--gold);
+  color: var(--ink);
+}
+.sticker_ember {
+  background: var(--ember);
+  color: var(--white);
+}
+.sticker_parchment {
+  background: var(--parchment);
+  color: var(--ink);
+}
+
+/* ---------- Power Tip ---------- */
+.tip {
+  display: flex;
+  gap: var(--space-4);
+  align-items: baseline;
+  background: var(--gold);
+  color: var(--ink);
+  border: 3px solid var(--black);
+  padding: 12px 16px;
+  box-shadow: var(--shadow-hard);
+  max-width: 720px;
+}
+.tipEmber {
+  background: var(--ember);
+  color: var(--white);
+  transform: rotate(2deg);
+}
+.tipLabel {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 20px;
+  white-space: nowrap;
+}
+.tipBody {
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.4;
+}
+@media (max-width: 560px) {
+  .tip {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+/* ---------- Magazine screenshot (N-03, AN-39) ---------- */
+.shot {
+  margin: 0;
+  width: fit-content;
+  max-width: 100%;
+  background: var(--white);
+  padding: 6px 6px 0;
+  box-shadow:
+    0 1px 0 rgb(0 0 0 / 0.2),
+    var(--shadow-hard);
+  transform: rotate(var(--tilt));
+}
+.shotImg {
+  position: relative;
+  line-height: 0;
+}
+.shotImg img {
+  width: 100%;
+  height: auto;
+}
+.shotCaption {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--ink);
+  padding: 6px 4px 8px;
+  max-width: 46ch;
+}
+.marker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.markerPath {
+  fill: none;
+  stroke: var(--ember);
+  stroke-width: 4px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.shotOn .markerPath {
+  animation: draw 700ms steps(12) forwards;
+  animation-delay: var(--d);
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+:global(:root[data-motion="reduced"]) .markerPath {
+  stroke-dashoffset: 0;
+  animation: none;
+}
+
+/* ---------- NEW! tag and marquee (N-05, AN-47) ---------- */
+.newTag {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  line-height: 1;
+  padding: 4px 5px;
+  color: var(--white);
+  background: var(--ember);
+  border: 2px solid var(--black);
+  vertical-align: middle;
+  animation: var(--blink);
+}
+:global(:root[data-motion="reduced"]) .newTag {
+  animation: none;
+}
+.marquee {
+  display: flex;
+  align-items: stretch;
+  border-top: 3px solid var(--black);
+  border-bottom: 3px solid var(--black);
+  background: var(--ink);
+  color: var(--gold);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  overflow: hidden;
+}
+.marqueeLabel {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 12px;
+  background: var(--ember);
+  color: var(--white);
+}
+.marqueeWindow {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  padding: 10px 0;
+}
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: marquee var(--speed) linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee:hover .marqueeTrack,
+.marquee:focus-visible .marqueeTrack,
+.marquee:focus-within .marqueeTrack {
+  animation-play-state: paused;
+}
+:global(:root[data-motion="reduced"]) .marqueeTrack {
+  animation: none;
+}

@@ -8,13 +8,13 @@ All characters, art, names, logos and world content of **ENUK – Tales of Luna*
 
 All fonts are self-hosted from the `@fontsource` packages and are licensed under the **SIL Open Font License 1.1** (https://openfontlicense.org). Each licence is in `src/fonts/licenses/`.
 
-| Font               | Designer                         | Used for                         |
-| ------------------ | -------------------------------- | -------------------------------- |
-| Bungee             | David Jonathan Ross              | Magazine display type            |
-| Cinzel             | Natanael Gama                    | Hero names and places            |
-| Cormorant Garamond | Christian Thalmann (Catharsis)   | Lore and story text              |
-| Nunito Sans        | Jacques Le Bailly                | Interface and body text          |
-| Press Start 2P     | CodeMan38                        | Pixel HUD text                   |
+| Font               | Designer                       | Used for                |
+| ------------------ | ------------------------------ | ----------------------- |
+| Bungee             | David Jonathan Ross            | Magazine display type   |
+| Cinzel             | Natanael Gama                  | Hero names and places   |
+| Cormorant Garamond | Christian Thalmann (Catharsis) | Lore and story text     |
+| Nunito Sans        | Jacques Le Bailly              | Interface and body text |
+| Press Start 2P     | CodeMan38                      | Pixel HUD text          |
 
 ## Software
 

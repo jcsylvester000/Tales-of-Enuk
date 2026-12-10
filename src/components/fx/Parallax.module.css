@@ -1,0 +1,27 @@
+.scene {
+  --px: 0;
+  --py: 0;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ink);
+}
+.layer {
+  position: absolute;
+  /* overscan so shifted layers never show an edge */
+  inset: -6% -5%;
+  will-change: transform;
+  transform: translate3d(calc(var(--px) * var(--depth) * -28px), calc(var(--py) * var(--depth) * -22px), 0);
+}
+.img {
+  object-fit: cover;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+}
+:global(:root[data-motion="reduced"]) .layer {
+  transform: none;
+  will-change: auto;
+}

@@ -1,0 +1,143 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  container-type: size;
+}
+.layer i {
+  position: absolute;
+  top: -10px;
+  width: var(--size);
+  height: var(--size);
+  opacity: var(--o);
+  will-change: transform;
+  animation: fall var(--dur) linear var(--delay) infinite;
+}
+.paused i {
+  animation-play-state: paused;
+}
+
+/* Snow: soft round flakes drifting down */
+.snow i {
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px rgb(191 246 255 / 0.8);
+}
+@keyframes fall {
+  to {
+    transform: translate3d(var(--drift), calc(100cqh + 20px), 0);
+  }
+}
+
+/* Embers: square pixels rising and fading */
+.embers i {
+  top: auto;
+  bottom: -10px;
+  background: #ffb347;
+  box-shadow: 0 0 8px var(--ember);
+  animation-name: rise;
+}
+@keyframes rise {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: var(--o);
+  }
+  100% {
+    transform: translate3d(var(--drift), calc(-100cqh - 20px), 0);
+    opacity: 0;
+  }
+}
+
+/* Leaves: tumbling pixel leaves */
+.leaves i {
+  width: calc(var(--size) * 2);
+  height: var(--size);
+  background: var(--el-earth);
+  border-radius: 0 60% 0 60%;
+  animation-name: tumble;
+}
+@keyframes tumble {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(var(--drift), calc(100cqh + 20px), 0) rotate(540deg);
+  }
+}
+
+/* Fireflies: hovering glows, blinking in 8-step pulses */
+.fireflies i {
+  top: auto;
+  bottom: 20%;
+  border-radius: 50%;
+  background: #f6ffb0;
+  box-shadow: 0 0 10px 3px rgb(232 200 106 / 0.8);
+  animation-name: hover, glowPulse;
+  animation-duration: var(--dur), 2.2s;
+  animation-timing-function: ease-in-out, steps(8);
+  animation-direction: alternate, alternate;
+}
+@keyframes hover {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(var(--drift), -40cqh, 0);
+  }
+}
+@keyframes glowPulse {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: var(--o);
+  }
+}
+
+/* Sand: fast streaks blowing sideways */
+.sand i {
+  top: auto;
+  left: -10px !important;
+  width: calc(var(--size) * 5);
+  height: 1px;
+  background: #f3d9a0;
+  animation-name: blow;
+  animation-timing-function: linear;
+}
+.sand i:nth-child(odd) {
+  margin-top: 10cqh;
+}
+.sand i:nth-child(3n) {
+  margin-top: 40cqh;
+}
+.sand i:nth-child(5n) {
+  margin-top: 70cqh;
+}
+@keyframes blow {
+  to {
+    transform: translate3d(calc(100cqw + 40px), var(--drift), 0);
+  }
+}
+
+/* Sparkles: Methrill glints that twinkle in place */
+.sparkles i {
+  top: auto;
+  bottom: calc(var(--o) * 90%);
+  background: var(--glow-hot);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  width: calc(var(--size) * 3);
+  height: calc(var(--size) * 3);
+  animation-name: twinkle;
+  animation-timing-function: steps(6);
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1);
+  }
+}

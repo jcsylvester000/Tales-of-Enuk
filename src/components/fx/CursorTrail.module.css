@@ -1,0 +1,25 @@
+.trail {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  overflow: hidden;
+}
+.trail i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  opacity: 0;
+  background: var(--glow-hot);
+  box-shadow:
+    0 0 6px var(--glow),
+    0 0 2px #fff;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+@media (pointer: coarse) {
+  .trail {
+    display: none;
+  }
+}

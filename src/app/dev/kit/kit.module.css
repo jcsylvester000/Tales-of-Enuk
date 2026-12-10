@@ -223,3 +223,85 @@
   color: var(--text-on-night-muted);
   overflow-wrap: anywhere;
 }
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  align-items: center;
+  margin: var(--space-4) 0;
+}
+.coverDemo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+  margin: var(--space-5) 0;
+  padding: var(--space-5);
+  background: url("/assets/gallery/wp06-neo-luxor-at-dusk.webp") center / cover;
+}
+@media (max-width: 760px) {
+  .coverDemo,
+  .twoCol {
+    grid-template-columns: 1fr !important;
+  }
+}
+.twoCol {
+  display: grid;
+  grid-template-columns: minmax(280px, 440px) 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+.dialogName {
+  font-family: var(--font-brand);
+  font-weight: 900;
+  font-size: 34px;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.inset {
+  max-width: 1200px;
+  margin: var(--space-7) auto 0;
+}
+.spreadKicker {
+  font-family: var(--font-display);
+  font-size: 36px;
+  color: var(--ember);
+}
+.spreadTitle {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1;
+  color: var(--night);
+  text-shadow: 3px 3px 0 var(--brass);
+  margin: 8px 0 12px;
+}
+.spreadBody {
+  font-family: var(--font-lore);
+  font-size: 20px;
+  line-height: 1.45;
+  max-width: 40ch;
+}
+.fxGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: var(--space-4);
+}
+.fxBox {
+  position: relative;
+  height: 150px;
+  background: linear-gradient(#141c31, #0b1020);
+  border: 2px solid var(--brass);
+  display: grid;
+  place-items: end start;
+  padding: 8px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  overflow: hidden;
+}
+.fxBox span {
+  position: relative;
+  z-index: 1;
+}
+.loaderBox {
+  border: 2px dashed #39456a;
+}

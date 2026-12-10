@@ -1,0 +1,158 @@
+.rail {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  height: var(--nav-h);
+  background: linear-gradient(var(--night-2), #1a233a);
+  border-bottom: 3px solid var(--brass);
+  box-shadow:
+    0 2px 0 var(--black),
+    0 6px 18px rgb(47 166 184 / 0.25);
+}
+
+/* AN-01 Methrill vein: a bright core of light travels along the brass underline */
+.rail::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent 0 40%,
+    var(--glow) 45%,
+    var(--glow-hot) 50%,
+    var(--glow) 55%,
+    transparent 60% 100%
+  );
+  background-size: 250% 100%;
+  animation: vein 8s linear infinite;
+  pointer-events: none;
+}
+@keyframes vein {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -150% 0;
+  }
+}
+
+.inner {
+  max-width: var(--page-max);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-brand);
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.mark img {
+  filter: drop-shadow(0 0 6px rgb(47 166 184 / 0.6));
+}
+
+.tabs {
+  flex: 1;
+  min-width: 0;
+}
+.tabs ul {
+  list-style: none;
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+}
+
+/* AN-02 tabs: lift on hover, drop into the shadow on press. Snappy (no easing) = 90s menus. */
+.tab {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  line-height: 1;
+  color: var(--text-on-night-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 10px 9px;
+  border: 2px solid transparent;
+  transition:
+    transform var(--dur-instant) steps(1),
+    box-shadow var(--dur-instant) steps(1);
+}
+.tab:hover {
+  color: var(--white);
+  border-color: rgb(176 141 59 / 0.6);
+  transform: translateY(-2px);
+  box-shadow: 0 3px 0 var(--black);
+}
+.tab:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+/* Active tab: a gold cartridge label with a notched top corner */
+.tab[aria-current="page"] {
+  color: var(--ink);
+  background: var(--gold);
+  border-color: #fff3c0;
+  box-shadow: var(--shadow-hard-sm);
+  clip-path: polygon(8px 0, 100% 0, 100% 100%, 0 100%, 0 8px);
+}
+
+.end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.wishlist {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--white);
+  background: var(--ember);
+  border: 2px solid #ffd2c0;
+  padding: 10px 12px;
+  text-decoration: none;
+  box-shadow: var(--shadow-hard-sm);
+  transition:
+    transform var(--dur-instant) steps(1),
+    box-shadow var(--dur-instant) steps(1);
+}
+.wishlist:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--black);
+}
+.wishlist:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+@media (max-width: 1180px) {
+  .tabs {
+    display: none;
+  }
+  .end {
+    margin-left: auto;
+  }
+}
+@media (max-width: 560px) {
+  .wishlist {
+    display: none;
+  }
+  .inner {
+    padding: 0 var(--space-3);
+  }
+}

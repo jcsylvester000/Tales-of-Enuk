@@ -1,5 +1,33 @@
 # Changelog
 
+## Batch 2 — Chrome and components (2026-12-11)
+
+Checklist tasks: K-01 to K-19, N-01 to N-07.
+
+- **Site chrome:** sticky brass nav rail with pixel tabs, a gold "cartridge" active tab and the Methrill vein light (AN-01, AN-02); pixel Malakor patrols the rail (AN-03); a contents sheet for phones (native `<dialog>`: focus trap, Esc, backdrop click); the folio page number (flips on change); the back-cover footer with a dune buggy driving across (AN-36).
+- **Page turn** (AN-10): React `<ViewTransition>` + `Link transitionTypes` ("page-forward" / "page-back"). Desktop curls the old page away around its left edge; phones get a stepped wipe; reduced motion swaps instantly. The header and folio stay still.
+- **Settings:** quick sound/CRT switches and the Memory Card screen (N-06, AN-44): edit Slot 1, Save fills a stepped bar ("Do not remove the Memory Card"), Cancel/Esc discards.
+- **Game UI:** `DialogFrame`, `StatBar` (letter grades, stepped fill, `role="meter"`), `ElementChip` (name always printed, AA on every element colour).
+- **Magazine kit:** `Masthead` (letter drop-in + chrome sheen), `CoverLine` (flip-in + CMYK misprint hover), `Starburst`, `Sticker` (slap-on), `PowerTip`, `MagShot` (tilted screenshot with marker circles and arrows that draw on), `NewTag`, `Marquee` (pauses on hover/focus), `Spread` (paper stock, spine shadow, staples, crop marks, colour bar, corner curl).
+- **Effects:** `Particles` (snow, embers, leaves, fireflies, sand, sparkles; caps 60/36/24/0), `Parallax` (pointer + scroll, rAF, paused off-screen), `CrtOverlay` (CSS-only, `data-crt`), pixel gauntlet cursor + `CursorTrail` (12 pooled nodes, mouse only), `GearLoader` (`app/loading.tsx`, hidden for 300 ms), `Bit16Filter` (16-bit mode: Bayer dithering + 5-level palette via an SVG filter).
+- **Print textures:** `.tex-paper`, `.ink-bleed`, `.color-bar`.
+- **Motion register:** `docs/MOTION.md` (which animations are stepped vs smooth, and their reduced-motion fallbacks).
+- Placeholder pages ("Still at the printer!") for every section so the nav and page turns work end to end.
+- `/dev/kit` now shows every component and state.
+- Tests: 15 Playwright checks pass (nav, phone menu, Memory Card save/cancel, reduced motion, settings persistence, skip link).
+
+### Measurements (headless Chrome, no GPU)
+
+| Page                          | Setup                 | FPS  | Worst frame | Long tasks |
+| ----------------------------- | --------------------- | ---- | ----------- | ---------- |
+| Home                          | desktop, normal CPU   | 60.1 | 16.8 ms     | 0          |
+| Home                          | 390 px, CPU ×4 slower | 60.3 | 16.8 ms     | 0          |
+| /dev/kit particles + parallax | desktop, normal CPU   | 52.9 | 50 ms       | 0          |
+| /dev/kit particles + parallax | 390 px, CPU ×4 slower | 60.3 | 16.8 ms     | 0          |
+| 16-bit mode on                | 390 px, CPU ×4 slower | 60.3 | 16.8 ms     | 0          |
+
+The desktop kit figure runs six particle demos plus a parallax scene at once (more than any real page) under software rendering; re-check on real hardware in QA (QA-04).
+
 ## Batch 1 — Foundations (2026-12-11)
 
 Checklist tasks: S-01 to S-08, A-01 to A-04, A-10, A-11.

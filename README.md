@@ -16,19 +16,19 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
-Open `/dev/kit` to see the design tokens, type, textures, pixel sprites and every imported image.
+Open `/dev/kit` to see every component and state: tokens, type, textures, buttons, the magazine kit, game UI, particles, parallax, pixel sprites and every imported image.
 
 ## Scripts
 
-| Command                         | What it does                                                         |
-| ------------------------------- | -------------------------------------------------------------------- |
-| `npm run dev`                   | Development server                                                   |
-| `npm run build` / `npm start`   | Production build / serve it                                          |
-| `npm run lint`                  | ESLint                                                               |
-| `npm run typecheck`             | TypeScript check                                                     |
-| `npm run format`                | Prettier                                                             |
-| `npm run assets`                | Re-import art from the game folder (see below)                       |
-| `npm run test:e2e`              | Playwright smoke tests (run `npm run build` first)                   |
+| Command                       | What it does                                       |
+| ----------------------------- | -------------------------------------------------- |
+| `npm run dev`                 | Development server                                 |
+| `npm run build` / `npm start` | Production build / serve it                        |
+| `npm run lint`                | ESLint                                             |
+| `npm run typecheck`           | TypeScript check                                   |
+| `npm run format`              | Prettier                                           |
+| `npm run assets`              | Re-import art from the game folder (see below)     |
+| `npm run test:e2e`            | Playwright smoke tests (run `npm run build` first) |
 
 First time running tests: `npx playwright install chromium`.
 
@@ -44,14 +44,14 @@ Art lives in the game project, not here. `scripts/asset-manifest.json` lists eve
 
 ```
 src/app/            routes (App Router); /dev/kit is the internal design kit
-src/components/     UI components (fx/ = sprites, particles and other effects)
+src/components/     chrome/ (nav, footer, folio, page turn, settings), magazine/, game/, fx/, ui/
 src/content/        site content as typed data (heroes, regions, ...) + generated asset table
 src/lib/            settings (motion, sound, CRT, 16-bit), asset lookup
 src/styles/         tokens.css (brand palette and motion tokens), textures.css
 src/fonts/          self-hosted fonts (OFL)
 scripts/            asset manifest and import script
 tests/              Playwright smoke tests
-docs/               changelog and credits (docs/private/ is git-ignored)
+docs/               changelog, credits, motion register (docs/private/ is git-ignored)
 ```
 
 ## Rules for contributors

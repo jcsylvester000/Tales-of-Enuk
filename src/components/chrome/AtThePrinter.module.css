@@ -1,0 +1,31 @@
+.page {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 1;
+  color: var(--ember);
+}
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 0.95;
+  color: var(--night);
+  text-shadow: 4px 4px 0 var(--brass);
+  margin: var(--space-3) 0;
+}
+.blurb {
+  font-family: var(--font-lore);
+  font-size: 22px;
+  line-height: 1.4;
+  max-width: 34ch;
+}
+.right {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+  align-content: center;
+  min-height: 260px;
+}
+.note {
+  font-size: 16px;
+  max-width: 36ch;
+}

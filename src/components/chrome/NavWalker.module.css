@@ -1,0 +1,41 @@
+.track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  container-type: inline-size;
+  pointer-events: none;
+}
+.walker {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 64px;
+  height: 64px;
+  /* one full lap (there and back) every 46 s; stepped so it moves in 2 px pixel jumps */
+  animation: patrol 46s steps(920) infinite;
+  filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.6));
+}
+@keyframes patrol {
+  0% {
+    transform: translateX(0) scaleX(1);
+  }
+  49.99% {
+    transform: translateX(calc(100cqw - 64px)) scaleX(1);
+  }
+  50% {
+    transform: translateX(calc(100cqw - 64px)) scaleX(-1);
+  }
+  100% {
+    transform: translateX(0) scaleX(-1);
+  }
+}
+@media (max-width: 900px) {
+  .track {
+    display: none;
+  }
+}
+:global(:root[data-motion="reduced"]) .track {
+  display: none;
+}
