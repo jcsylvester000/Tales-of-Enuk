@@ -8,6 +8,10 @@ import type { ElementId } from "./elements";
  * from each entry's facts ("Standard" marks the journal's standard enemy families, which have no rarity class) (levels come from Enuk_Mechanics_02_Bestiary.xlsx via the journal); `text` is the
  * first sentences of the entry. Constructs are non-elemental (armoured), shown as Physical.
  *
+ * Batch 8.1: the Rusted Maintenance Droid (Chapter II side quest "The Forgotten Engine Core") is not in the journal yet;
+ * its name, family, element and weakness come from data/actors/rusted_maintenance_droid.tres. Its level is
+ * provisional in the game, so none is shown.
+ *
  * Left out on purpose: foes tied to later story beats, the Iron Vault, later regions, and every boss after
  * the Glacial Fissure. Two early foes (Glacial Cinder, Rime Crawler) are also
  * left out because their art files in the game are nearly empty (reported in the session log).
@@ -190,6 +194,17 @@ export const ENEMIES: Enemy[] = [
     weakness: "Shatter (armor-break)",
     rarity: "Standard",
     text: "A skittering machine of brass and iron that stalks the old workings around Vagris, stripping metal from ruins and from anyone foolish enough to linger. It answers to no living master.",
+  },
+  {
+    id: "rusted-maintenance-droid",
+    name: "Rusted Maintenance Droid",
+    family: "Construct",
+    habitat: "Solitude Outpost",
+    element: "physical",
+    elementLabel: "Non-elemental (armored)",
+    weakness: "Shatter (armor-break)",
+    rarity: "Common",
+    text: "A child-sized repair machine of rusted brass, with a wrench for one hand and a cutting torch for the other. Its single cracked amber eye still flickers, and it still tries to fix things, whether or not they want fixing.",
   },
   {
     id: "frost-bitten-wendigo",

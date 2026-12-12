@@ -783,5 +783,95 @@
     "src": "/assets/bestiary/tundra-vanguard-construct.webp",
     "width": 640,
     "height": 960
+  },
+  "aethel-sol-town": {
+    "id": "aethel-sol-town",
+    "src": "/assets/world/towns/aethel-sol.webp",
+    "width": 640,
+    "height": 360
+  },
+  "mirage-oasis-town": {
+    "id": "mirage-oasis-town",
+    "src": "/assets/world/towns/mirage-oasis.webp",
+    "width": 640,
+    "height": 360
+  },
+  "scrap-forge-town": {
+    "id": "scrap-forge-town",
+    "src": "/assets/world/towns/scrap-forge.webp",
+    "width": 640,
+    "height": 360
+  },
+  "sq-forgotten-engine-core": {
+    "id": "sq-forgotten-engine-core",
+    "src": "/assets/gallery/sq-forgotten-engine-core.webp",
+    "width": 1672,
+    "height": 941,
+    "title": "The Forgotten Engine Core",
+    "download": "/assets/gallery/sq-forgotten-engine-core-download.jpg"
+  },
+  "sq-whispers-of-the-dark-ice": {
+    "id": "sq-whispers-of-the-dark-ice",
+    "src": "/assets/gallery/sq-whispers-of-the-dark-ice.webp",
+    "width": 1672,
+    "height": 941,
+    "title": "Whispers of the Dark Ice",
+    "download": "/assets/gallery/sq-whispers-of-the-dark-ice-download.jpg"
+  },
+  "sq-the-hunt": {
+    "id": "sq-the-hunt",
+    "src": "/assets/gallery/sq-the-hunt.webp",
+    "width": 1672,
+    "height": 941,
+    "title": "The Hunt",
+    "download": "/assets/gallery/sq-the-hunt-download.jpg"
+  },
+  "enemy-rusted-maintenance-droid": {
+    "id": "enemy-rusted-maintenance-droid",
+    "src": "/assets/bestiary/rusted-maintenance-droid.webp",
+    "width": 640,
+    "height": 601
+  },
+  "bounty-bog-hound": {
+    "id": "bounty-bog-hound",
+    "src": "/assets/world/bounties/bog-hound.webp",
+    "width": 360,
+    "height": 480
+  },
+  "bounty-canopy-maw": {
+    "id": "bounty-canopy-maw",
+    "src": "/assets/world/bounties/canopy-maw.webp",
+    "width": 360,
+    "height": 480
+  },
+  "bounty-canopy-skitterling": {
+    "id": "bounty-canopy-skitterling",
+    "src": "/assets/world/bounties/canopy-skitterling.webp",
+    "width": 360,
+    "height": 480
+  },
+  "bounty-thorn-chittermite": {
+    "id": "bounty-thorn-chittermite",
+    "src": "/assets/world/bounties/thorn-chittermite.webp",
+    "width": 360,
+    "height": 480
+  },
+  "bounty-thorn-clawstrider": {
+    "id": "bounty-thorn-clawstrider",
+    "src": "/assets/world/bounties/thorn-clawstrider.webp",
+    "width": 360,
+    "height": 480
+  },
+  "bounty-timber-rendmaw": {
+    "id": "bounty-timber-rendmaw",
+    "src": "/assets/world/bounties/timber-rendmaw.webp",
+    "width": 360,
+    "height": 480
+  },
+  "bounty-verdant-drake": {
+    "id": "bounty-verdant-drake",
+    "src": "/assets/world/bounties/verdant-drake.webp",
+    "width": 360,
+    "height": 480
   }
 }

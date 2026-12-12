@@ -9,7 +9,8 @@ import styles from "./RegionPanels.module.css";
 
 /**
  * W-06 / AN-21 One panel per ring: a three-plate parallax scene from the game with the ring's weather,
- * then the ring's places as entries (crest or snapshot, kind, one-line hook).
+ * then the ring's places as entries (crest or snapshot, kind, one-line hook), and a bounty board of
+ * wanted posters where the ring has one (Heartlands: The Hunt).
  * Images are lazy (next/image default) and each panel skips rendering until it nears the viewport
  * (content-visibility), so nothing below the atlas costs anything on first paint.
  */
@@ -82,6 +83,27 @@ export function RegionPanels() {
                 );
               })}
             </ul>
+            {ring.bounties && (
+              <section className={styles.bounties} aria-labelledby={`bounty-${ring.id}`}>
+                <h3 id={`bounty-${ring.id}`} className={styles.bountyHead}>
+                  Bounty board <span>The Hunt · Chapter {ring.chapter}</span>
+                </h3>
+                <ul className={styles.bountyRow}>
+                  {ring.bounties.map((b, i) => {
+                    const a = asset(b.id);
+                    return (
+                      <li
+                        key={b.id}
+                        className={styles.bounty}
+                        style={{ "--tilt": `${[-3, 2, -1, 3, -2, 1, -3][i % 7]}deg` } as CSSProperties}
+                      >
+                        <Image src={a.src} alt={b.alt} width={a.width} height={a.height} sizes="120px" />
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
           </div>
         </section>
       ))}

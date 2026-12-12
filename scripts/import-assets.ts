@@ -12,7 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import sharp, { type OverlayOptions } from "sharp";
 
-type Kind = "image" | "crop" | "pixel" | "pixelate" | "og" | "move-reel";
+type Kind = "image" | "crop" | "pixel" | "pixelate" | "og" | "move-reel" | "layered";
 interface Entry {
   id: string;
   src: string;
@@ -37,6 +37,7 @@ interface Entry {
   height?: number;
   step?: number;
   label?: string;
+  layers?: string[]; // "layered": same-size plates drawn over src in order (paths relative to the studio folder)
 }
 interface Output {
   id: string;
@@ -186,6 +187,23 @@ async function run() {
         out.download = url(dl);
       }
       results.push(out);
+    } else if (e.kind === "layered" && e.layers?.length) {
+      // A town's parallax plates (far + mid) flattened into one picture, then optionally cropped and scaled.
+      const missing = e.layers.filter((l) => !fs.existsSync(path.join(GAME_ROOT, l)));
+      if (missing.length) {
+        failures.push(`${e.id}: missing layer ${missing.join(", ")}`);
+        continue;
+      }
+      const over: OverlayOptions[] = e.layers.map((l) => ({ input: path.join(GAME_ROOT, l), left: 0, top: 0 }));
+      let flat = await sharp(src).ensureAlpha().composite(over).png().toBuffer();
+      if (e.crop) flat = await sharp(flat).extract(e.crop).png().toBuffer();
+      const file = `${base}.webp`;
+      const info = await sharp(flat)
+        .resize({ width: e.maxWidth ?? 1280, withoutEnlargement: true })
+        .flatten({ background: "#000" })
+        .webp({ quality: 82, effort: 5 })
+        .toFile(file);
+      results.push({ id: e.id, src: url(file), width: info.width, height: info.height, title: e.title });
     } else if (e.kind === "crop" && e.crop) {
       let cropped = await sharp(src).extract(e.crop).ensureAlpha().png().toBuffer();
       if (e.fadeBottom) {

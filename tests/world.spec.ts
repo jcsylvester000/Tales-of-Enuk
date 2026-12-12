@@ -66,9 +66,9 @@ test("three region panels, ten towns and the dungeon, nothing past Chapter IV", 
   for (const name of ["Frostfell Rim", "Verdant Heartlands", "Sunken Meridian"]) {
     await expect(page.locator("[id^=ring-]").getByRole("heading", { level: 2, name })).toHaveCount(1);
   }
-  await expect(page.locator("[id^=ring-] li")).toHaveCount(11);
+  await expect(page.locator("[id^=ring-] li[id]")).toHaveCount(11);
   // Only the approved surface places (the spoiler list itself stays out of this public repo)
-  const ids = await page.locator("[id^=ring-] li").evaluateAll((els) => els.map((e) => e.id).sort());
+  const ids = await page.locator("[id^=ring-] li[id]").evaluateAll((els) => els.map((e) => e.id).sort());
   expect(ids).toEqual([
     "aethel-sol",
     "frostfell-post",
@@ -128,4 +128,11 @@ test("no sideways scroll on the world page", async ({ page }) => {
   await page.goto("/world");
   await page.waitForTimeout(500);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test("Heartlands bounty board: seven wanted posters, unnamed, with alt text", async ({ page }) => {
+  await page.goto("/world");
+  const board = page.getByRole("region", { name: /Bounty board/ });
+  await expect(board.getByRole("img", { name: /^Wanted poster:/ })).toHaveCount(7);
+  await expect(page.locator("#ring-meridian li[id] img").first()).toHaveAttribute("src", /aethel-sol/);
 });

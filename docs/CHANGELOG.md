@@ -1,5 +1,28 @@
 # Changelog
 
+## Batch 8.1 — New game art: Meridian towns, side quests, bounty board (2026-12-13)
+
+New art from the game (DEC-124: the Meridian pixel towns and the side-quest set). Spoiler policy unchanged: every new entry is labelled "None" in the manifest, nothing past Chapter IV.
+
+- **World, Sunken Meridian:** Aethel-Sol, Mirage Oasis and Scrap-Forge Outpost now show their own town (the game's far + mid backdrop plates, flattened and cropped to 16:9) instead of borrowing a poster. Used on the atlas card and the ring panel. The posters stay in the gallery.
+- **World, Verdant Heartlands:** a bounty board of seven wanted posters from The Hunt (Chapter III), under the places. The posters carry no names, and the alt text doesn't name the targets either (names still to be approved). `Ring.bounties` is optional, so the other rings are unchanged.
+- **Gallery:** three side-quest cards, The Forgotten Engine Core, Whispers of the Dark Ice and The Hunt, as a new "Side Quest" kind with its own filter. Each has a full-size download. That makes 13 pieces.
+- **Bestiary:** the Rusted Maintenance Droid (Construct, Chapter II side quest), making 15 entries. The game's stats are provisional, so it shows no level.
+- **Pipeline:** `import-assets.ts` has a new `layered` kind. It draws same-size plates over `src`, then crops and scales. Its first use is the town snapshots.
+- **Left out on purpose:**
+  - the Stone That Remembers and Moving Boulder cards;
+  - the Overseer Droid (a quest boss);
+  - the lore murals;
+  - wallpapers 04 and 07–10, and posters 13, 19, 20 and 23–25.
+
+  The reason is spoiler risk, under the same rule as before.
+
+- **Tests:**
+  - updated: gallery count and Side Quests filter, bestiary count 15, and place lists scoped to `li[id]`;
+  - new: the bounty board test.
+
+  Result: 88 passed, 8 skipped by design (desktop + phone).
+
 ## Batch 8 — Sound, copy and polish (2026-12-11)
 
 Checklist tasks: A-08, C-01, C-02, P-01, P-02, P-03, N-19, N-20 (P-04 is the walkthrough with the owner).

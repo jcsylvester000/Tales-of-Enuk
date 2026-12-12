@@ -1,9 +1,10 @@
 /**
  * M-01 The fold-out posters: only art whose spoiler label in scripts/asset-manifest.json is "None"
+ * (Batch 8.1 adds three early side-quest cards: Chapter II–III, no story beats on the art)
  * (the import script refuses anything else). Titles come from the art set; alt text is written for the site.
  * Sources are 1672 × 941, so there is one full-size download per piece (no 4K or phone crops; see Batch 7 notes).
  */
-export type PosterKind = "Wallpaper" | "Poster";
+export type PosterKind = "Wallpaper" | "Poster" | "Side Quest";
 
 export interface GalleryItem {
   id: string; // asset id
@@ -61,5 +62,20 @@ export const GALLERY: GalleryItem[] = [
     id: "p22-airstrike-on-the-raider-column",
     kind: "Poster",
     alt: "Rotor airships bomb a column of desert raiders as Malakor directs the strike from a ridge.",
+  },
+  {
+    id: "sq-forgotten-engine-core",
+    kind: "Side Quest",
+    alt: "Adventurers with lanterns wade through a flooded hall of old machinery as rusted little droids with amber eyes close in.",
+  },
+  {
+    id: "sq-whispers-of-the-dark-ice",
+    kind: "Side Quest",
+    alt: "Two cloaked travellers push through a blizzard toward a glowing ice cave between standing stones.",
+  },
+  {
+    id: "sq-the-hunt",
+    kind: "Side Quest",
+    alt: "A party studies a forest town's bounty board, pinned with sketches of the beasts they are paid to hunt.",
   },
 ];

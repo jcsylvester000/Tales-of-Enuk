@@ -11,7 +11,7 @@ import { UnfoldLightbox } from "./UnfoldLightbox";
 import styles from "./Coverflow.module.css";
 
 type Filter = "All" | PosterKind;
-const FILTERS: Filter[] = ["All", "Wallpaper", "Poster"];
+const FILTERS: Filter[] = ["All", "Wallpaper", "Poster", "Side Quest"];
 
 /**
  * M-02 / AN-26 3D coverflow of the fold-out posters (Embla Carousel). Drag, swipe, the arrow buttons,

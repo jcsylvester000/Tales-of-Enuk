@@ -1120,6 +1120,162 @@
       "spoiler": "None (early common; journal unlock start/ch2)",
       "use": "Bestiary card",
       "maxWidth": 640
+    },
+    {
+      "id": "aethel-sol-town",
+      "src": "5 - Final Application/Enuk - Tales/art/town/pixel/aethelsol/aethelsol_back_far.png",
+      "kind": "layered",
+      "layers": [
+        "5 - Final Application/Enuk - Tales/art/town/pixel/aethelsol/aethelsol_back_mid.png"
+      ],
+      "out": "world/towns/aethel-sol",
+      "spoiler": "None",
+      "use": "World: Meridian town snapshot (atlas card + ring panel); the town's own far + mid backdrop plates",
+      "crop": {
+        "left": 442,
+        "top": 0,
+        "width": 1287,
+        "height": 724
+      },
+      "maxWidth": 640
+    },
+    {
+      "id": "mirage-oasis-town",
+      "src": "5 - Final Application/Enuk - Tales/art/town/pixel/mirage/mirage_back_far.png",
+      "kind": "layered",
+      "layers": [
+        "5 - Final Application/Enuk - Tales/art/town/pixel/mirage/mirage_back_mid.png"
+      ],
+      "out": "world/towns/mirage-oasis",
+      "spoiler": "None",
+      "use": "World: Meridian town snapshot (atlas card + ring panel); the town's own far + mid backdrop plates",
+      "crop": {
+        "left": 442,
+        "top": 0,
+        "width": 1287,
+        "height": 724
+      },
+      "maxWidth": 640
+    },
+    {
+      "id": "scrap-forge-town",
+      "src": "5 - Final Application/Enuk - Tales/art/town/pixel/scrapforge/scrapforge_back_far.png",
+      "kind": "layered",
+      "layers": [
+        "5 - Final Application/Enuk - Tales/art/town/pixel/scrapforge/scrapforge_back_mid.png"
+      ],
+      "out": "world/towns/scrap-forge",
+      "spoiler": "None",
+      "use": "World: Meridian town snapshot (atlas card + ring panel); the town's own far + mid backdrop plates",
+      "crop": {
+        "left": 442,
+        "top": 0,
+        "width": 1287,
+        "height": 724
+      },
+      "maxWidth": 640
+    },
+    {
+      "id": "sq-forgotten-engine-core",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/quests/quest_forgotten_engine_core_card.png",
+      "kind": "image",
+      "out": "gallery/sq-forgotten-engine-core",
+      "spoiler": "None (Ch2-3 side quest card)",
+      "use": "Gallery: Side Quest art",
+      "title": "The Forgotten Engine Core",
+      "download": true
+    },
+    {
+      "id": "sq-whispers-of-the-dark-ice",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/quests/quest_whispers_dark_ice_card.png",
+      "kind": "image",
+      "out": "gallery/sq-whispers-of-the-dark-ice",
+      "spoiler": "None (Ch2-3 side quest card)",
+      "use": "Gallery: Side Quest art",
+      "title": "Whispers of the Dark Ice",
+      "download": true
+    },
+    {
+      "id": "sq-the-hunt",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/quests/quest_the_hunt_card.png",
+      "kind": "image",
+      "out": "gallery/sq-the-hunt",
+      "spoiler": "None (Ch2-3 side quest card)",
+      "use": "Gallery: Side Quest art",
+      "title": "The Hunt",
+      "download": true
+    },
+    {
+      "id": "enemy-rusted-maintenance-droid",
+      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_rusted_maintenance_droid.png",
+      "kind": "image",
+      "out": "bestiary/rusted-maintenance-droid",
+      "spoiler": "None (Ch2 side-quest common)",
+      "use": "Bestiary card",
+      "maxWidth": 640
+    },
+    {
+      "id": "bounty-bog-hound",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/quests/hunt/hunt_poster_bog_hound.png",
+      "kind": "image",
+      "out": "world/bounties/bog-hound",
+      "spoiler": "None (Ch3 bounty poster, no names on the art)",
+      "use": "World: Heartlands bounty board",
+      "maxWidth": 360
+    },
+    {
+      "id": "bounty-canopy-maw",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/quests/hunt/hunt_poster_canopy_maw.png",
+      "kind": "image",
+      "out": "world/bounties/canopy-maw",
+      "spoiler": "None (Ch3 bounty poster, no names on the art)",
+      "use": "World: Heartlands bounty board",
+      "maxWidth": 360
+    },
+    {
+      "id": "bounty-canopy-skitterling",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/quests/hunt/hunt_poster_canopy_skitterling.png",
+      "kind": "image",
+      "out": "world/bounties/canopy-skitterling",
+      "spoiler": "None (Ch3 bounty poster, no names on the art)",
+      "use": "World: Heartlands bounty board",
+      "maxWidth": 360
+    },
+    {
+      "id": "bounty-thorn-chittermite",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/quests/hunt/hunt_poster_thorn_chittermite.png",
+      "kind": "image",
+      "out": "world/bounties/thorn-chittermite",
+      "spoiler": "None (Ch3 bounty poster, no names on the art)",
+      "use": "World: Heartlands bounty board",
+      "maxWidth": 360
+    },
+    {
+      "id": "bounty-thorn-clawstrider",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/quests/hunt/hunt_poster_thorn_clawstrider.png",
+      "kind": "image",
+      "out": "world/bounties/thorn-clawstrider",
+      "spoiler": "None (Ch3 bounty poster, no names on the art)",
+      "use": "World: Heartlands bounty board",
+      "maxWidth": 360
+    },
+    {
+      "id": "bounty-timber-rendmaw",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/quests/hunt/hunt_poster_timber_rendmaw.png",
+      "kind": "image",
+      "out": "world/bounties/timber-rendmaw",
+      "spoiler": "None (Ch3 bounty poster, no names on the art)",
+      "use": "World: Heartlands bounty board",
+      "maxWidth": 360
+    },
+    {
+      "id": "bounty-verdant-drake",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/quests/hunt/hunt_poster_verdant_drake.png",
+      "kind": "image",
+      "out": "world/bounties/verdant-drake",
+      "spoiler": "None (Ch3 bounty poster, no names on the art)",
+      "use": "World: Heartlands bounty board",
+      "maxWidth": 360
     }
   ]
 }

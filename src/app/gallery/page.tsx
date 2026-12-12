@@ -12,7 +12,7 @@ const section = SECTIONS[5];
 
 export const metadata: Metadata = {
   title: section.title,
-  description: `${GALLERY.length} fold-out posters and wallpapers from ENUK – Tales of Luna, free to download.`,
+  description: `${GALLERY.length} fold-out posters, wallpapers and side-quest cards from ENUK – Tales of Luna, free to download.`,
 };
 
 export default function GalleryPage() {
@@ -22,7 +22,7 @@ export default function GalleryPage() {
         <PageHead
           kicker={`Fold-out posters · Page ${section.page}`}
           title={section.title}
-          deck="Ten pieces of key art, straight from the studio wall. Flick through, unfold your favourite and take it home as a wallpaper."
+          deck="Thirteen pieces of key art, straight from the studio wall, now with three side-quest cards. Flick through, unfold your favourite and take it home as a wallpaper."
           accent="var(--glow)"
         />
         <section className={styles.block} aria-label="Poster carousel">

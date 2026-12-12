@@ -70,18 +70,18 @@ test("tech cards: Chrono Flash and Siege Barrage with the right pairs, Triple hi
   await expect(techs.getByRole("heading", { name: "? ? ?" })).toBeVisible();
 });
 
-test("monster manual: 14 silhouettes; reveal by keyboard, remembered after reload", async ({ page }) => {
+test("monster manual: 15 silhouettes; reveal by keyboard, remembered after reload", async ({ page }) => {
   await page.goto("/bestiary");
   const reveal = page.getByRole("button", { name: /^Reveal entry/ });
-  await expect(reveal).toHaveCount(14);
+  await expect(reveal).toHaveCount(15);
   await reveal.first().focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { level: 3, name: "Frost-Bite Crawler" })).toBeVisible();
-  await expect(page.getByText(/Entries found: 1\/14/)).toBeVisible();
+  await expect(page.getByText(/Entries found: 1\/15/)).toBeVisible();
   await page.reload();
   await expect(page.getByRole("heading", { level: 3, name: "Frost-Bite Crawler" })).toBeVisible();
   await page.getByRole("button", { name: "Hide all" }).click();
-  await expect(page.getByText(/Entries found: 0\/14/)).toBeVisible();
+  await expect(page.getByText(/Entries found: 0\/15/)).toBeVisible();
 });
 
 test("no sideways scroll on the battle and bestiary pages", async ({ page }) => {

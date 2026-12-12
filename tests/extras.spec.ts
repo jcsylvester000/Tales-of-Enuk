@@ -4,15 +4,17 @@ test.beforeEach(async ({ page }) => {
   await skipGate(page);
 });
 
-test("gallery: ten posters, filters, arrows and the fold-out viewer", async ({ page }) => {
+test("gallery: thirteen posters, filters, arrows and the fold-out viewer", async ({ page }) => {
   await page.goto("/gallery");
   const carousel = page.getByRole("region", { name: "Fold-out posters" });
-  await expect(carousel.locator('[aria-roledescription="slide"]')).toHaveCount(10);
+  await expect(carousel.locator('[aria-roledescription="slide"]')).toHaveCount(13);
   await page.getByRole("button", { name: "Posters" }).click();
   await expect(carousel.locator('[aria-roledescription="slide"]')).toHaveCount(5);
+  await page.getByRole("button", { name: "Side Quests" }).click();
+  await expect(carousel.locator('[aria-roledescription="slide"]')).toHaveCount(3);
   await page.getByRole("button", { name: "Everything" }).click();
   await page.getByRole("button", { name: "Next poster" }).click();
-  await expect(carousel.getByText("2 / 10")).toBeVisible();
+  await expect(carousel.getByText("2 / 13")).toBeVisible();
   await page.getByRole("button", { name: "Unfold this poster" }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();

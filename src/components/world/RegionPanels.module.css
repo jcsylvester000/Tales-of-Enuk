@@ -168,6 +168,47 @@
   line-height: 1.45;
 }
 
+/* Bounty board (Heartlands: The Hunt). Pinned wanted posters on a cork strip. */
+.bounties {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  background: #6b4a2b;
+  border: 3px solid var(--night);
+  box-shadow: 4px 4px 0 var(--rc);
+}
+.bountyHead {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--parchment);
+}
+.bountyHead span {
+  margin-left: 8px;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  vertical-align: middle;
+}
+.bountyRow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: var(--space-4);
+}
+.bounty {
+  transform: rotate(var(--tilt));
+  filter: drop-shadow(3px 3px 0 rgb(0 0 0 / 0.45));
+}
+.bounty img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 :global(:root[data-motion="reduced"]) .place:target {
   animation: none;
 }
@@ -193,7 +234,8 @@
     grid-template-columns: 1fr 1fr;
     gap: var(--space-4);
   }
-  .place {
+  .place,
+  .bounty {
     transform: none;
   }
 }

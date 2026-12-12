@@ -29,6 +29,12 @@ export interface Place {
   photo?: string; // asset id, used when there is no crest
 }
 
+/** A wanted poster pinned to a ring's bounty board (The Hunt side quest). No names: the art carries none. */
+export interface Bounty {
+  id: string; // asset id
+  alt: string;
+}
+
 export interface Ring {
   id: RingId;
   numeral: string;
@@ -42,6 +48,8 @@ export interface Ring {
   scene: [string, string, string];
   intro: string;
   places: Place[];
+  /** Optional bounty board under the places (Heartlands: The Hunt, Chapter III). */
+  bounties?: Bounty[];
 }
 
 export const RINGS: Ring[] = [
@@ -128,6 +136,15 @@ export const RINGS: Ring[] = [
         hook: "A quarry town in the eastern basin, built from the stone it cuts.",
       },
     ],
+    bounties: [
+      { id: "bounty-bog-hound", alt: "Wanted poster: a moss-matted hound snarling in a swamp." },
+      { id: "bounty-canopy-maw", alt: "Wanted poster: a plant creature with a huge thorned jaw." },
+      { id: "bounty-canopy-skitterling", alt: "Wanted poster: a many-legged thorny crawler in the undergrowth." },
+      { id: "bounty-thorn-chittermite", alt: "Wanted poster: a spiked, beetle-backed mite with hooked legs." },
+      { id: "bounty-thorn-clawstrider", alt: "Wanted poster: a grey, spined beast mid-roar." },
+      { id: "bounty-timber-rendmaw", alt: "Wanted poster: a bark-skinned brute crouched among the trees." },
+      { id: "bounty-verdant-drake", alt: "Wanted poster: a leaf-winged drake rearing over the forest." },
+    ],
   },
   {
     id: "meridian",
@@ -147,7 +164,7 @@ export const RINGS: Ring[] = [
         name: "Aethel-Sol",
         kind: "Town",
         p: [397, 680],
-        photo: "p11-stand-by-me",
+        photo: "aethel-sol-town",
         hook: "A cliffside oasis port carved into sandstone ruins. Every desert road starts here.",
       },
       {
@@ -155,7 +172,7 @@ export const RINGS: Ring[] = [
         name: "Mirage Oasis",
         kind: "Town",
         p: [700, 430],
-        photo: "p12-outrun-the-glass-storm",
+        photo: "mirage-oasis-town",
         hook: "Hot springs to the north, across the glass-smelted dunes. Leave before the storm does.",
       },
       {
@@ -163,7 +180,7 @@ export const RINGS: Ring[] = [
         name: "Scrap-Forge Outpost",
         kind: "Outpost",
         p: [822, 669],
-        photo: "p17-graveyard-of-titans",
+        photo: "scrap-forge-town",
         hook: "Salvagers living in the shadow of a fallen colossus. Everything here used to be something bigger.",
       },
       {
