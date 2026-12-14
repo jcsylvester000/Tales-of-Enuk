@@ -37,3 +37,9 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Batch 10: one device per page, centred and not too wide */
+.solo {
+  max-width: 760px;
+  margin: 0 auto;
+}

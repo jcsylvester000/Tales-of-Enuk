@@ -1,24 +1,11 @@
 import { test, expect } from "./helpers";
+import { allPages } from "../src/content/site";
 
 /**
  * QA-05 cross-browser smoke: every route loads with a heading, throws no page errors and never scrolls
  * sideways. Runs on Chromium by default; Firefox, Safari and iPhones with PW_ALL_BROWSERS=1.
  */
-const ROUTES = [
-  "/",
-  "/world",
-  "/heroes",
-  "/heroes/cera",
-  "/heroes/malakor",
-  "/battle",
-  "/quests",
-  "/bestiary",
-  "/gallery",
-  "/codex",
-  "/media",
-  "/subscribe",
-  "/back-pages",
-];
+const ROUTES = [...allPages().map((p) => p.href), "/heroes/cera", "/heroes/malakor"];
 
 test("every route renders, no page errors, no sideways scroll", async ({ page }) => {
   test.slow();

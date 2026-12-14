@@ -6,6 +6,24 @@ Dispatches from the ENUK – Tales of Luna studio, one per push. Newest first.
 
 ---
 
+## 14 December 2026, late edition — The magazine gets dividers
+
+**Story development.** The world keeps growing, so the magazine had to grow with it. Every big section is now a chapter of its own pages, like the tabbed dividers in an old strategy-guide binder.
+
+**New on the site**
+
+- **Index tabs** under each section title: flip straight to Frostfell, the Heartlands or the Meridian; the Affinity Wheel or the Turn Clock; the arcade, the vaults or the Hunt; the posters, the storyboards or the garage; the letters, the hotline or the printables.
+- **Turn the page** at the bottom of every page walks you through the whole issue, front to back.
+- **31 pages now**, each with its own page number, so the folio in the corner finally tells the truth.
+
+**Changes under the hood.** Old links still work and forward to the right new page. Pages are lighter because each one only loads its own topic, and every page passes the same accessibility, phone and search checks as before.
+
+**Coming up.** Final checks on real phones, then the site goes live.
+
+_Concept art and work in progress throughout. The finished game will look different._
+
+---
+
 ## 14 December 2026, later that evening — Side quests, mini-games and a full pre-flight check
 
 **Story development.** Enuk's main road is only half the trip, so this update is all about the detours. The writers have the first side quests pinned up in town, the Neo-Luxor arcade has its prize counter stocked, and somewhere under the desert there are vaults that only open for sunlight.

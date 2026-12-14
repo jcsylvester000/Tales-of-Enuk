@@ -34,7 +34,7 @@ test("affinity wheel: choosing an element updates the readout", async ({ page })
 });
 
 test("turn ribbon: next turn steps the clock and move weight reshuffles the queue", async ({ page }) => {
-  await page.goto("/battle");
+  await page.goto("/battle/turns");
   const box = page.getByRole("region", { name: "Read the turn clock" });
   await box.evaluate((e) => e.scrollIntoView());
   const pause = box.getByRole("button", { name: "Pause" });
@@ -51,7 +51,7 @@ test("reduced motion: the ribbon never plays by itself", async ({ browser }) => 
   const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   await skipGate(page);
-  await page.goto("/battle");
+  await page.goto("/battle/turns");
   const box = page.getByRole("region", { name: "Read the turn clock" });
   await box.evaluate((e) => e.scrollIntoView());
   await page.waitForTimeout(3200);
@@ -61,7 +61,7 @@ test("reduced motion: the ribbon never plays by itself", async ({ browser }) => 
 });
 
 test("tech cards: Chrono Flash and Siege Barrage with the right pairs, Triple hidden", async ({ page }) => {
-  await page.goto("/battle");
+  await page.goto("/battle/techs");
   const techs = page.getByRole("region", { name: "Techs: two heroes, one move" });
   const chrono = techs.locator("article", { hasText: "Chrono Flash" });
   await expect(chrono.getByRole("link")).toHaveText(["Malakor", "Lyra"]);

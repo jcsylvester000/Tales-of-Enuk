@@ -3,7 +3,7 @@
 }
 .head {
   position: relative;
-  padding: var(--space-7) var(--space-5) var(--space-6);
+  padding: var(--space-7) var(--space-5) 0;
   color: var(--parchment);
   background: radial-gradient(ellipse at 20% 30%, #2b3a66, var(--ink) 70%);
   border-bottom: 4px solid var(--brass);
@@ -36,6 +36,9 @@
   font-family: var(--font-lore);
   font-size: 21px;
   line-height: 1.35;
+}
+.tabRow {
+  margin: var(--space-5) calc(-1 * var(--space-5)) 0;
 }
 .block {
   padding: var(--space-8) var(--space-5);

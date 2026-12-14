@@ -1,5 +1,31 @@
 # Changelog
 
+## Batch 10 — Every topic gets its own page (2026-12-14)
+
+Owner request: the big sections felt like everything was pushed onto one page. Plan `Enuk_Website_Sub-Pages_Plan_v1.0_2026-12-14` (approved: full map, magazine index tabs, each section opens on its first topic).
+
+- **Index tabs.** Six sections are now chapters of pages, 13 → 31 pages in all. Die-cut magazine tabs sit under each section title; every tab is a real page with its own address, title, description, share image and page number. The title and tabs stay put while the page underneath turns.
+  - **The World:** Map · Frostfell Rim · Verdant Heartlands (bounty board) · Sunken Meridian (Neo-Luxor locals) · Strategy Guide.
+  - **Battle Guide:** Affinity Wheel · Turn Clock · Team-up Techs · Power Tips.
+  - **Side Quests:** Quest Board · Neo-Luxor Arcade · Ancient Vaults (prism puzzle) · The Hunt · Fortification Battles.
+  - **Gallery:** Posters · Storyboards · Scrap-Forge Garage.
+  - **Media:** Trailer · Demo Disc · Sampler Tape. The disc's buttons turn to the TV or tape page and start it there.
+  - **Back Pages:** Letters · Gyver Hotline · Reviews · Contest · Printables.
+  - Heroes, Bestiary, Talen Codex, Cover and Subscribe are unchanged.
+- **Turn the page:** previous/next links at the foot of every section page walk the whole issue in order.
+- **Page numbers** follow the new pages (World 04–10, Battle 26–29, Side Quests 30–34, Bestiary 36, Gallery 38–40, Codex 42, Media 44–46, Back Pages 48–52, Subscribe 54). The folio shows each page's own number.
+- **Old links keep working:** saved links like `/world#ring-heartlands`, `/world#neo-luxor`, `/gallery#garage` or `/quests#arcade` forward to the new page. The map's "Read the entry" goes to the place on its ring's page. Unknown ring pages are real 404s (`src/proxy.ts`).
+- **Under the hood:**
+  - `Section.tabs` in `src/content/site.ts` drives the tabs, the pager, the folio and the sitemap;
+  - new helpers `allPages()`, `pageFor()` and `tabByHref()`;
+  - new components `SectionTabs`, `IssuePager` and `HashForward`;
+  - one `layout.tsx` per split section;
+  - `RegionPanels only`;
+  - the Media room is split into `TrailerRoom`, `DiscRoom` and `TapeRoom`;
+  - the Gallery section is now titled "The Gallery".
+- **Lighter pages:** each page now loads only its own topic. The World map page dropped from 721 KB to 597 KB, and Frostfell's largest paint lands in 1.8 s on the slow-phone profile.
+- **Tests:** 214 checks: 204 pass, 10 skipped by design (desktop-only or phone-only checks). New `tests/tabs.spec.ts`; the axe, cross-browser, alt-text and SEO checks now cover every page.
+
 ## Batch 9 — QA & launch prep, plus Side Quests & Mini-Games (2026-12-14)
 
 Checklist tasks QA-01 to QA-10, N-21 and N-22. The full record, with before/after numbers, is in `docs/QA.md`; deploy steps are in `docs/DEPLOY.md`.

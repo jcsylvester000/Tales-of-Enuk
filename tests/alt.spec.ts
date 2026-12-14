@@ -1,4 +1,5 @@
 import { skipGate, test, expect } from "./helpers";
+import { allPages } from "../src/content/site";
 
 /**
  * C-02 Every image has an alt attribute. Empty alt is allowed only where the image is decorative because
@@ -21,20 +22,7 @@ const DECORATIVE = [
   "quests%2Fjournal-scrap", // the Torn Journal Scraps card art, titled underneath
 ];
 
-const ROUTES = [
-  "/",
-  "/world",
-  "/heroes",
-  "/heroes/cera",
-  "/battle",
-  "/bestiary",
-  "/gallery",
-  "/quests",
-  "/codex",
-  "/media",
-  "/subscribe",
-  "/back-pages",
-];
+const ROUTES = [...allPages().map((p) => p.href), "/heroes/cera"];
 
 test("every image has alt text, and empty alt only on audited decorative images", async ({ page }) => {
   test.slow();

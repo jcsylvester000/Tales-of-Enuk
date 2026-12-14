@@ -1,27 +1,13 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import { skipGate, test, expect } from "./helpers";
+import { allPages } from "../src/content/site";
 
 /**
  * QA-01 / N-22: automated WCAG 2.2 AA check (axe-core) on every route, with the CRT overlay and 16-bit mode
  * switched on, because the busy spreads must stay readable with every effect on. Manual screen-reader passes
  * (NVDA, VoiceOver) are still owner tasks; this catches regressions between them.
  */
-const ROUTES = [
-  "/",
-  "/world",
-  "/heroes",
-  "/heroes/cera",
-  "/battle",
-  "/quests",
-  "/bestiary",
-  "/gallery",
-  "/codex",
-  "/media",
-  "/subscribe",
-  "/back-pages",
-  "/editors-desk",
-  "/fan/frostfell-shrine",
-];
+const ROUTES = [...allPages().map((p) => p.href), "/heroes/cera", "/editors-desk", "/fan/frostfell-shrine"];
 
 for (const r of ROUTES) {
   test(`axe: no WCAG A/AA violations on ${r}`, async ({ page }) => {

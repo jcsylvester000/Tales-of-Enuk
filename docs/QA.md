@@ -1,4 +1,6 @@
-# QA & launch record (Batch 9)
+# QA & launch record (Batch 9, re-run after Batch 10)
+
+> **Batch 10 (same day):** the six big sections were split into 31 tabbed pages. The axe, reduced-motion, cross-browser (6 engines and devices), alt-text and SEO checks were re-run over **every** page and pass. Page weight fell again on the split pages (for example, the World map page went from 721 to 597 KB).
 
 Measured 2026-12-14 against a production build (`next build` + `next start`). Numbers are from the cloud test machine; checks marked **owner** need a real device or a person.
 

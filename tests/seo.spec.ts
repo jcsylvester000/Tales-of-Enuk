@@ -1,9 +1,9 @@
 import { test, expect } from "./helpers";
 import { HEROES } from "../src/content/heroes";
-import { SECTIONS } from "../src/content/site";
+import { allPages, SECTIONS } from "../src/content/site";
 
 /** QA-06: titles, descriptions, canonicals, sharing images, structured data, sitemap and robots.txt. */
-const PUBLIC = [...SECTIONS.map((s) => s.href), "/heroes/cera", "/back-pages", "/subscribe"];
+const PUBLIC = [...allPages().map((p) => p.href), "/heroes/cera"];
 
 test("every public page has a unique title, a real description, a canonical and a share image", async ({ page }) => {
   test.slow();
@@ -34,7 +34,11 @@ test("home carries VideoGame structured data with no unannounced facts", async (
 
 test("sitemap lists every section and hero; robots points at it and hides the kit", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
-  for (const p of [...SECTIONS.map((s) => s.href), ...HEROES.map((h) => `/heroes/${h.slug}`)])
+  for (const p of [
+    ...allPages().map((x) => x.href),
+    ...SECTIONS.map((s) => s.href),
+    ...HEROES.map((h) => `/heroes/${h.slug}`),
+  ])
     expect(xml).toContain(`${p === "/" ? "" : p}</loc>`);
   expect(xml).not.toContain("editors-desk");
   const robots = await (await request.get("/robots.txt")).text();

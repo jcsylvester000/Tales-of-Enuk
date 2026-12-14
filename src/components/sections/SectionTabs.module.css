@@ -1,0 +1,98 @@
+/* Die-cut index tabs, like the dividers in a strategy-guide binder. The row sits on the section's top edge;
+   the current tab is gold, a little taller and joined to the page below it. */
+.wrap {
+  --tab-bg: var(--parchment-edge);
+  --tab-ink: var(--night);
+  --rule: var(--brass);
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+:is(.wrap)[data-tone="night"] {
+  --tab-bg: #2a3658;
+  --tab-ink: var(--text-on-night);
+}
+.wrap::after {
+  /* the page edge the tabs grow out of */
+  content: "";
+  position: absolute;
+  left: var(--space-5);
+  right: var(--space-5);
+  bottom: 0;
+  height: 4px;
+  background: var(--gold);
+  box-shadow: 0 2px 0 var(--black);
+}
+.tabs {
+  position: relative; /* offsetLeft of the tabs is measured from here */
+  list-style: none;
+  margin: 0;
+  padding: 10px 2px 0;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+.tabs li {
+  flex: 0 0 auto;
+}
+.tab {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 9px 16px 10px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--tab-ink);
+  background: var(--tab-bg);
+  border: 3px solid var(--black);
+  border-bottom: 0;
+  /* die-cut: angled shoulders */
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
+  transform: translateY(6px);
+  transition: transform var(--dur-fast) steps(2);
+}
+.tab:hover {
+  transform: translateY(2px);
+}
+.tab:focus-visible {
+  outline: 3px solid var(--glow);
+  outline-offset: -6px;
+}
+.tab[aria-current="page"] {
+  color: var(--ink);
+  background: var(--gold);
+  transform: none;
+  z-index: 1;
+  padding-bottom: 14px;
+}
+.pg {
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  opacity: 0.75;
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    padding: 0 var(--space-3);
+  }
+  .wrap::after {
+    left: var(--space-3);
+    right: var(--space-3);
+  }
+  .tab {
+    font-size: 15px;
+    padding: 8px 12px 9px;
+  }
+}
+:global(:root[data-motion="reduced"]) .tab {
+  transition: none;
+}

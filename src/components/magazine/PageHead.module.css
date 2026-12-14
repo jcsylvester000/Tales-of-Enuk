@@ -8,6 +8,12 @@
   background: radial-gradient(ellipse at 20% 30%, #2b3a66, var(--ink) 70%);
   border-bottom-color: var(--brass);
 }
+.withTabs {
+  padding-bottom: 0;
+}
+.tabRow {
+  margin: var(--space-5) calc(-1 * var(--space-5)) 0;
+}
 .inner {
   max-width: 1180px;
   margin: 0 auto;

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { DialogFrame } from "@/components/game/DialogFrame";
 import { ElementChip, TagChip } from "@/components/game/ElementChip";
@@ -171,9 +172,13 @@ export function Atlas() {
           <div className={styles.readoutChips}>
             <ElementChip element={selRing.element} />
             <TagChip>{`Chapter ${selRing.chapter}`}</TagChip>
-            <a className={styles.more} href={`#${selected.id}`}>
+            <Link
+              className={styles.more}
+              href={`/world/${selRing.id}#${selected.id}`}
+              transitionTypes={["page-forward"]}
+            >
               Read the entry
-            </a>
+            </Link>
           </div>
         </DialogFrame>
       </div>

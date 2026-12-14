@@ -5,7 +5,7 @@
 export const COVER_LINES_LEFT = [
   { href: "/heroes", title: "7 Heroes Revealed!", sub: "Full character files inside", big: true },
   { href: "/world", title: "Map of the Rings", sub: "Frostfell, the Heartlands and the Sunken Meridian, charted" },
-  { href: "/battle", title: "Power Tips", sub: "Master the Affinity Wheel before your first boss" },
+  { href: "/battle/tips", title: "Power Tips", sub: "Master the Affinity Wheel before your first boss" },
 ];
 
 export const COVER_LINES_RIGHT = [

@@ -1,0 +1,54 @@
+import type { Metadata } from "next";
+import { PageTurn } from "@/components/chrome/PageTurn";
+import { ScrapForgeGarage } from "@/components/garage/ScrapForgeGarage";
+import { Sticker } from "@/components/magazine/Sticker";
+import { AdPage } from "@/components/backpages/AdPage";
+import { adById } from "@/content/ads";
+import { tabByHref } from "@/content/site";
+import styles from "../../pages.module.css";
+
+const tab = tabByHref("/gallery/garage");
+
+export const metadata: Metadata = {
+  title: tab.title,
+  description: tab.blurb,
+  alternates: { canonical: tab.href },
+  openGraph: {
+    images: [
+      { url: "/assets/og/gallery.jpg", width: 1200, height: 630, alt: "Storyboard concept: Frostfell Post at dusk" },
+    ],
+  },
+};
+
+export default function GalleryGaragePage() {
+  return (
+    <PageTurn>
+      <div>
+        <section className={`${styles.block} ${styles.paper} tex-paper`} id="garage" aria-labelledby="garage-h">
+          <div>
+            <h2 id="garage-h" className={styles.h2}>
+              The Scrap-Forge garage
+            </h2>
+            <p className={styles.lede}>
+              Out in the Desert Meridian you will want wheels. Here is our buyer&apos;s guide to the fortress buggies:
+              pick a chassis, bolt on a part per slot, and fuel up on Ignition-Spark.
+            </p>
+            <p className={styles.note}>
+              <Sticker tone="gold" tilt={2}>
+                Work in progress
+              </Sticker>{" "}
+              Concept art only. No stats yet: the studio is still tuning them.
+            </p>
+            <ScrapForgeGarage />
+          </div>
+        </section>
+        <section className={`${styles.block} ${styles.paper} tex-paper`} aria-label="Advertisements">
+          <div className={styles.ads}>
+            <AdPage ad={adById("turbo")} />
+            <AdPage ad={adById("arena")} />
+          </div>
+        </section>
+      </div>
+    </PageTurn>
+  );
+}

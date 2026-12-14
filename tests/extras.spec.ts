@@ -44,6 +44,7 @@ test("media: no trailer until cleared; the tape deck plays and pauses", async ({
   await page.goto("/media");
   await expect(page.locator("video")).toHaveCount(0);
   await expect(page.getByText("NO TAPE")).toBeVisible();
+  await page.goto("/media/tape");
   const deck = page.getByRole("group", { name: "Tape deck" });
   await deck.getByRole("button", { name: /Play/ }).click();
   await expect(page.getByText(/Now playing: Side A · Frostfell Lullaby/)).toBeVisible();
@@ -77,7 +78,9 @@ test("game over 404: real 404, stoppable countdown, Yes goes home", async ({ pag
 test("back pages: in-world labels, a fictional 555 number, printables exist", async ({ page, request }) => {
   await page.goto("/back-pages");
   await expect(page.getByText(/These letters are fiction/)).toBeVisible();
+  await page.goto("/back-pages/hotline");
   await expect(page.getByText(/^555-01\d\d$/)).toBeVisible();
+  await page.goto("/back-pages/contest");
   await expect(page.getByText(/no real prize/)).toBeVisible();
   for (const f of ["enuk-hero-cards-a4", "enuk-hero-cards-letter", "enuk-stickers-a4", "enuk-stickers-letter"]) {
     const r = await request.get(`/print/${f}.pdf`);
@@ -87,7 +90,15 @@ test("back pages: in-world labels, a fictional 555 number, printables exist", as
 });
 
 test("no sideways scroll on the Batch 7 pages", async ({ page }) => {
-  for (const url of ["/gallery", "/codex", "/media", "/subscribe", "/back-pages"]) {
+  for (const url of [
+    "/gallery",
+    "/codex",
+    "/media",
+    "/media/tape",
+    "/subscribe",
+    "/back-pages",
+    "/back-pages/reviews",
+  ]) {
     await page.goto(url);
     await page.waitForTimeout(300);
     expect(

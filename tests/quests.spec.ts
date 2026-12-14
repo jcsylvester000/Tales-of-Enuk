@@ -2,18 +2,26 @@ import { test, expect } from "./helpers";
 import { PRIZES, SIDE_QUESTS } from "../src/content/quests";
 
 /** Side Quests & Mini-Games (/quests). */
-test("quests page: quest board, prize counter, dungeon floors, Hunt and sieges", async ({ page }) => {
+test("quests pages: quest board, prize counter, dungeon floors, Hunt and sieges", async ({ page }) => {
   await page.goto("/quests");
   await expect(page.getByRole("heading", { level: 1, name: "Side Quests & Mini-Games" })).toBeVisible();
   await expect(page.locator("[data-quest]")).toHaveCount(SIDE_QUESTS.length);
+  await page.goto("/quests/arcade");
   await expect(page.locator("[data-prize]")).toHaveCount(PRIZES.length);
-  await expect(page.locator("#vaults ol li")).toHaveCount(3);
-  for (const id of ["#hunt", "#sieges", "#arcade"]) await expect(page.locator(id)).toBeVisible();
   await expect(page.getByText(/can.t swap them for gold/)).toBeVisible();
+  await page.goto("/quests/vaults");
+  await expect(page.locator("#vaults ol li")).toHaveCount(3);
+  for (const [path, id] of [
+    ["/quests/hunt", "#hunt"],
+    ["/quests/sieges", "#sieges"],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator(id)).toBeVisible();
+  }
 });
 
 test("prism puzzle: turn the four path prisms and the vault opens; reset closes it", async ({ page }) => {
-  await page.goto("/quests");
+  await page.goto("/quests/vaults");
   const status = page.locator("#vaults [aria-live=polite]");
   await expect(status).toContainText("Turn the prisms");
   // the decoy (prism 5) changes nothing
@@ -26,7 +34,7 @@ test("prism puzzle: turn the four path prisms and the vault opens; reset closes 
 });
 
 test("prism puzzle works from the keyboard", async ({ page }) => {
-  await page.goto("/quests");
+  await page.goto("/quests/vaults");
   const p1 = page.getByRole("button", { name: /^Prism 1,/ });
   await p1.focus();
   await page.keyboard.press("Enter");

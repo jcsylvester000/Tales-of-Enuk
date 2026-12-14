@@ -61,14 +61,21 @@ test("ring buttons work from the keyboard", async ({ page, isMobile }) => {
   await expect(frost).toHaveAttribute("aria-pressed", "false");
 });
 
-test("three region panels, ten towns and the dungeon, nothing past Chapter IV", async ({ page }) => {
-  await page.goto("/world");
-  for (const name of ["Frostfell Rim", "Verdant Heartlands", "Sunken Meridian"]) {
+test("three ring pages, ten towns and the dungeon, nothing past Chapter IV", async ({ page }) => {
+  const ids: string[] = [];
+  for (const [slug, name] of [
+    ["frostfell", "Frostfell Rim"],
+    ["heartlands", "Verdant Heartlands"],
+    ["meridian", "Sunken Meridian"],
+  ]) {
+    await page.goto(`/world/${slug}`);
+    await expect(page.locator("section[id^=ring-]")).toHaveCount(1);
     await expect(page.locator("[id^=ring-]").getByRole("heading", { level: 2, name })).toHaveCount(1);
+    ids.push(...(await page.locator("[id^=ring-] li[id]").evaluateAll((els) => els.map((e) => e.id))));
   }
-  await expect(page.locator("[id^=ring-] li[id]")).toHaveCount(11);
+  ids.sort();
+  expect(ids).toHaveLength(11);
   // Only the approved surface places (the spoiler list itself stays out of this public repo)
-  const ids = await page.locator("[id^=ring-] li[id]").evaluateAll((els) => els.map((e) => e.id).sort());
   expect(ids).toEqual([
     "aethel-sol",
     "frostfell-post",
@@ -131,8 +138,9 @@ test("no sideways scroll on the world page", async ({ page }) => {
 });
 
 test("Heartlands bounty board: seven wanted posters, unnamed, with alt text", async ({ page }) => {
-  await page.goto("/world");
+  await page.goto("/world/heartlands");
   const board = page.getByRole("region", { name: /Bounty board/ });
   await expect(board.getByRole("img", { name: /^Wanted poster:/ })).toHaveCount(7);
+  await page.goto("/world/meridian");
   await expect(page.locator("#ring-meridian li[id] img").first()).toHaveAttribute("src", /aethel-sol/);
 });

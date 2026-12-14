@@ -9,6 +9,7 @@ export function PageHead({
   tone = "night",
   accent = "var(--ember)",
   children,
+  tabs,
 }: {
   kicker: string;
   title: string;
@@ -16,10 +17,12 @@ export function PageHead({
   tone?: "night" | "paper";
   accent?: string;
   children?: ReactNode;
+  /** Batch 10: the section's index tabs, sitting on the head's bottom edge. */
+  tabs?: ReactNode;
 }) {
   return (
     <header
-      className={`${styles.head} ${tone === "night" ? `${styles.night} tex-halftone` : ""}`}
+      className={`${styles.head} ${tone === "night" ? `${styles.night} tex-halftone` : ""} ${tabs ? styles.withTabs : ""}`}
       style={{ ["--accent" as string]: accent }}
     >
       <div className={styles.inner}>
@@ -28,6 +31,7 @@ export function PageHead({
         <p className={styles.deck}>{deck}</p>
         {children}
       </div>
+      {tabs && <div className={styles.tabRow}>{tabs}</div>}
     </header>
   );
 }
