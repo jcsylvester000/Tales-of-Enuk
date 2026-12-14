@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PageTurn } from "@/components/chrome/PageTurn";
+import { asset } from "@/lib/assets";
 import { ScrapForgeGarage } from "@/components/garage/ScrapForgeGarage";
 import { Sticker } from "@/components/magazine/Sticker";
 import { AdPage } from "@/components/backpages/AdPage";
@@ -21,6 +23,7 @@ export const metadata: Metadata = {
 };
 
 export default function GalleryGaragePage() {
+  const road = asset("sbq-q10-b");
   return (
     <PageTurn>
       <div>
@@ -40,6 +43,27 @@ export default function GalleryGaragePage() {
               Concept art only. No stats yet: the studio is still tuning them.
             </p>
             <ScrapForgeGarage />
+          </div>
+        </section>
+        <section className={`${styles.block} ${styles.paper} tex-paper`} aria-labelledby="roadtest-h">
+          <div>
+            <h2 id="roadtest-h" className={styles.h2}>
+              Road test
+            </h2>
+            <p className={styles.lede}>
+              We asked the studio what a buggy is actually for. They sent us this storyboard from a side quest in the
+              Meridian, and we stopped asking.
+            </p>
+            <figure className={styles.figure}>
+              <Image
+                src={road.src}
+                alt="Storyboard: Syd swings a burning sword from a speeding buggy as a raider sand-skiff gives chase."
+                width={road.width}
+                height={road.height}
+                sizes="(max-width: 1200px) 94vw, 960px"
+              />
+              <figcaption>From the storyboard · concept art, the finished game will look different</figcaption>
+            </figure>
           </div>
         </section>
         <section className={`${styles.block} ${styles.paper} tex-paper`} aria-label="Advertisements">

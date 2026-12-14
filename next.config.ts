@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
     // QA-03: big background art that sits under a shade or scrim ships at 60; everything else at the default 75.
     qualities: [60, 75],
   },
+  // The Talen Codex moved into the Language section (2026-12-15); keep old links working.
+  async redirects() {
+    return [{ source: "/codex", destination: "/language/talen", permanent: true }];
+  },
   turbopack: {
     rules: {
       "*.css": {

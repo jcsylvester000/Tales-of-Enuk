@@ -52,4 +52,16 @@ export const pressStart = localFont({
   fallback: ["Courier New", "monospace"],
 });
 
-export const fontVariables = [bungee, cinzel, cormorant, nunito, pressStart].map((f) => f.variable).join(" ");
+/**
+ * Talri, the alphabet of Enukar (the studio's own font, DEC-137; source 7 - Documentation/Enuk/Lore/Enukar/Talri.ttf).
+ * Typing Latin letters gives Talri letters; th, sh and ch join by ligature. Only the Language pages use it, so it
+ * does not preload; "block" keeps readers from seeing Latin letters flash in its place.
+ */
+export const talri = localFont({
+  src: "../fonts/talri-400-normal.woff2",
+  variable: "--font-talri",
+  display: "block",
+  preload: false,
+});
+
+export const fontVariables = [bungee, cinzel, cormorant, nunito, pressStart, talri].map((f) => f.variable).join(" ");

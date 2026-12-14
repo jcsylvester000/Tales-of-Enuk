@@ -20,6 +20,8 @@ All fonts are self-hosted from the `@fontsource` packages and are licensed under
 | Nunito Sans        | Jacques Le Bailly              | Interface and body text |
 | Press Start 2P     | CodeMan38                      | Pixel HUD text          |
 
+**Talri** (`src/fonts/talri-400-normal.woff2`) is the studio's own font for the Enukar alphabet, made for ENUK – Tales of Luna (DEC-137; source `7 - Documentation/Enuk/Lore/Enukar/Talri.ttf`). It is part of the game's art, not an open-licence font. Used on the Language pages.
+
 ## Software
 
 Next.js, React, Tailwind CSS, Motion, Embla Carousel, Howler.js, sharp and Playwright, each under its own open-source licence (see `node_modules/<package>/LICENSE`).

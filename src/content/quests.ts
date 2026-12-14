@@ -16,6 +16,9 @@ export interface SideQuest {
   title: string;
   where: string;
   hook: string;
+  /** Batch 11: the quest's storyboard still (12-13 Side Quests set, completed; set-up shots only). */
+  still: string;
+  stillAlt: string;
 }
 
 export const SIDE_QUESTS: SideQuest[] = [
@@ -24,18 +27,24 @@ export const SIDE_QUESTS: SideQuest[] = [
     title: "The Forgotten Engine Core",
     where: "Chapter II · under Solitude Outpost",
     hook: "Something old is still humming in the flooded sub-level. Wade in, mind the sparking wires, and find out what.",
+    still: "sbq-q01-a",
+    stillAlt: "Storyboard: the party wades through a flooded control room full of brass machines and sparking cables.",
   },
   {
     id: "sq-whispers-of-the-dark-ice",
     title: "Whispers in the Dark Ice",
     where: "Chapter II · Frostfell Rim",
     hook: "Two scouts never came back. Their trail ends at a ring of blank standing stones out on the ice.",
+    still: "sbq-q02-a",
+    stillAlt: "Storyboard: Lyra and Malakor follow a lantern-lit trail towards a ring of standing stones in the snow.",
   },
   {
     id: "q-journal-scrap",
     title: "Torn Journal Scraps",
     where: "Chapter IV · Scrap-Forge garages",
     hook: "A mechanic's diary, torn up and scattered across the rust garages. Collect every page.",
+    still: "sbq-q10-a",
+    stillAlt: "Storyboard: Syd crouches in a sunlit desert garage while Cera climbs a crane after a loose page.",
   },
 ];
 

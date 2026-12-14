@@ -149,213 +149,213 @@
     },
     {
       "id": "malakor-full",
-      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/01 Malakor/Malakor_full_body.png",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/malakor/malakor_art.png",
       "kind": "image",
       "out": "heroes/malakor-full",
-      "spoiler": "None",
-      "use": "Hero select, hero page",
+      "spoiler": "None (canon character sheet, DEC-138)",
+      "use": "Hero select, hero page, print cards (canon art, owner 2026-12-15)",
       "maxWidth": 1024
     },
     {
       "id": "malakor-portrait",
-      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/01 Malakor/Malakor_portrait.png",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/hero_malakor.png",
       "kind": "image",
       "out": "heroes/malakor-portrait",
-      "spoiler": "None",
+      "spoiler": "None (canon bust from the character sheet, DEC-138)",
       "use": "Tiles, turn ribbon",
-      "maxWidth": 768
+      "maxWidth": 512
     },
     {
       "id": "malakor-px-idle",
-      "src": "5 - Final Application/Enuk - Tales/entities/characters/malakor/anim/idle.png",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/malakor/malakor_sprite_front.png",
       "kind": "pixelate",
       "out": "pixel/malakor-idle",
-      "spoiler": "None",
-      "use": "Pixel idle sprite",
-      "frameW": 360,
-      "frameH": 440,
-      "scale": 0.2,
-      "colours": 40
+      "spoiler": "None (canon pixel sprite, DEC-138)",
+      "use": "Pixel sprite (canon front view; one frame until the animated sets land, Q-154)",
+      "frameW": 226,
+      "frameH": 357,
+      "scale": 0.2465,
+      "colours": 48
     },
     {
       "id": "lyra-full",
-      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/02 Lyra/Lyra_full_body.png",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/lyra/lyra_art.png",
       "kind": "image",
       "out": "heroes/lyra-full",
-      "spoiler": "None",
-      "use": "Hero select, hero page",
+      "spoiler": "None (canon character sheet, DEC-138)",
+      "use": "Hero select, hero page, print cards (canon art, owner 2026-12-15)",
       "maxWidth": 1024
     },
     {
       "id": "lyra-portrait",
-      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/02 Lyra/Lyra_portrait.png",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/hero_lyra.png",
       "kind": "image",
       "out": "heroes/lyra-portrait",
-      "spoiler": "None",
+      "spoiler": "None (canon bust from the character sheet, DEC-138)",
       "use": "Tiles, turn ribbon",
-      "maxWidth": 768
+      "maxWidth": 512
     },
     {
       "id": "lyra-px-idle",
-      "src": "5 - Final Application/Enuk - Tales/entities/characters/lyra/anim/idle.png",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/lyra/lyra_sprite_front.png",
       "kind": "pixelate",
       "out": "pixel/lyra-idle",
-      "spoiler": "None",
-      "use": "Pixel idle sprite",
-      "frameW": 360,
-      "frameH": 440,
-      "scale": 0.2,
-      "colours": 40
+      "spoiler": "None (canon pixel sprite, DEC-138)",
+      "use": "Pixel sprite (canon front view; one frame until the animated sets land, Q-154)",
+      "frameW": 238,
+      "frameH": 404,
+      "scale": 0.2178,
+      "colours": 48
     },
     {
       "id": "kaelen-full",
-      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/03 Kaelen/Kaelen_full_body.png",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/kaelen/kaelen_art.png",
       "kind": "image",
       "out": "heroes/kaelen-full",
-      "spoiler": "None",
-      "use": "Hero select, hero page",
+      "spoiler": "None (canon character sheet, DEC-138)",
+      "use": "Hero select, hero page, print cards (canon art, owner 2026-12-15)",
       "maxWidth": 1024
     },
     {
       "id": "kaelen-portrait",
-      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/03 Kaelen/Kaelen_portrait.png",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/hero_kaelen.png",
       "kind": "image",
       "out": "heroes/kaelen-portrait",
-      "spoiler": "None",
+      "spoiler": "None (canon bust from the character sheet, DEC-138)",
       "use": "Tiles, turn ribbon",
-      "maxWidth": 768
+      "maxWidth": 512
     },
     {
       "id": "kaelen-px-idle",
-      "src": "5 - Final Application/Enuk - Tales/entities/characters/kaelen/anim/idle.png",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/kaelen/kaelen_sprite_front.png",
       "kind": "pixelate",
       "out": "pixel/kaelen-idle",
-      "spoiler": "None",
-      "use": "Pixel idle sprite",
-      "frameW": 360,
-      "frameH": 440,
-      "scale": 0.2,
-      "colours": 40
+      "spoiler": "None (canon pixel sprite, DEC-138)",
+      "use": "Pixel sprite (canon front view; one frame until the animated sets land, Q-154)",
+      "frameW": 258,
+      "frameH": 354,
+      "scale": 0.2486,
+      "colours": 48
     },
     {
       "id": "cera-full",
-      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/04 Cera/Cera_full_body.png",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/cera/cera_art.png",
       "kind": "image",
       "out": "heroes/cera-full",
-      "spoiler": "None",
-      "use": "Hero select, hero page",
+      "spoiler": "None (canon character sheet, DEC-138)",
+      "use": "Hero select, hero page, print cards (canon art, owner 2026-12-15)",
       "maxWidth": 1024
     },
     {
       "id": "cera-portrait",
-      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/04 Cera/Cera_portrait.png",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/hero_cera.png",
       "kind": "image",
       "out": "heroes/cera-portrait",
-      "spoiler": "None",
+      "spoiler": "None (canon bust from the character sheet, DEC-138)",
       "use": "Tiles, turn ribbon",
-      "maxWidth": 768
+      "maxWidth": 512
     },
     {
       "id": "cera-px-idle",
-      "src": "5 - Final Application/Enuk - Tales/entities/characters/cera/anim/idle.png",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/cera/cera_sprite_front.png",
       "kind": "pixelate",
       "out": "pixel/cera-idle",
-      "spoiler": "None",
-      "use": "Pixel idle sprite",
-      "frameW": 360,
-      "frameH": 440,
-      "scale": 0.2,
-      "colours": 40
+      "spoiler": "None (canon pixel sprite, DEC-138)",
+      "use": "Pixel sprite (canon front view; one frame until the animated sets land, Q-154)",
+      "frameW": 219,
+      "frameH": 361,
+      "scale": 0.2438,
+      "colours": 48
     },
     {
       "id": "bardock-full",
-      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/05 Bardock/Bardock_full_body.png",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/bardock/bardock_art.png",
       "kind": "image",
       "out": "heroes/bardock-full",
-      "spoiler": "None",
-      "use": "Hero select, hero page",
+      "spoiler": "None (canon character sheet, DEC-138)",
+      "use": "Hero select, hero page, print cards (canon art, owner 2026-12-15)",
       "maxWidth": 1024
     },
     {
       "id": "bardock-portrait",
-      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/05 Bardock/Bardock_portrait.png",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/hero_bardock.png",
       "kind": "image",
       "out": "heroes/bardock-portrait",
-      "spoiler": "None",
+      "spoiler": "None (canon bust from the character sheet, DEC-138)",
       "use": "Tiles, turn ribbon",
-      "maxWidth": 768
+      "maxWidth": 512
     },
     {
       "id": "bardock-px-idle",
-      "src": "5 - Final Application/Enuk - Tales/entities/characters/bardock/anim/idle.png",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/bardock/bardock_sprite_front.png",
       "kind": "pixelate",
       "out": "pixel/bardock-idle",
-      "spoiler": "None",
-      "use": "Pixel idle sprite",
-      "frameW": 360,
-      "frameH": 440,
-      "scale": 0.2,
-      "colours": 40
+      "spoiler": "None (canon pixel sprite, DEC-138)",
+      "use": "Pixel sprite (canon front view; one frame until the animated sets land, Q-154)",
+      "frameW": 254,
+      "frameH": 368,
+      "scale": 0.2391,
+      "colours": 48
     },
     {
       "id": "syd-full",
-      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/06 Syd/Syd_full_body.png",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/syd/syd_art.png",
       "kind": "image",
       "out": "heroes/syd-full",
-      "spoiler": "None",
-      "use": "Hero select, hero page",
+      "spoiler": "None (canon character sheet, DEC-138)",
+      "use": "Hero select, hero page, print cards (canon art, owner 2026-12-15)",
       "maxWidth": 1024
     },
     {
       "id": "syd-portrait",
-      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/06 Syd/Syd_portrait.png",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/hero_syd.png",
       "kind": "image",
       "out": "heroes/syd-portrait",
-      "spoiler": "None",
+      "spoiler": "None (canon bust from the character sheet, DEC-138)",
       "use": "Tiles, turn ribbon",
-      "maxWidth": 768
+      "maxWidth": 512
     },
     {
       "id": "syd-px-idle",
-      "src": "5 - Final Application/Enuk - Tales/entities/characters/syd/anim/idle.png",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/syd/syd_sprite_front.png",
       "kind": "pixelate",
       "out": "pixel/syd-idle",
-      "spoiler": "None",
-      "use": "Pixel idle sprite",
-      "frameW": 360,
-      "frameH": 440,
-      "scale": 0.2,
-      "colours": 40
+      "spoiler": "None (canon pixel sprite, DEC-138)",
+      "use": "Pixel sprite (canon front view; one frame until the animated sets land, Q-154)",
+      "frameW": 225,
+      "frameH": 373,
+      "scale": 0.2359,
+      "colours": 48
     },
     {
       "id": "vesper-full",
-      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/07 Vesper/Vesper_full_body.png",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/vesper/vesper_art.png",
       "kind": "image",
       "out": "heroes/vesper-full",
-      "spoiler": "None",
-      "use": "Hero select, hero page",
+      "spoiler": "None (canon character sheet, DEC-138)",
+      "use": "Hero select, hero page, print cards (canon art, owner 2026-12-15)",
       "maxWidth": 1024
     },
     {
       "id": "vesper-portrait",
-      "src": "7 - Documentation/Enuk/Reference/Enuk Heroes - Final Art (Malakor Style)/07 Vesper/Vesper_portrait.png",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/hero_vesper.png",
       "kind": "image",
       "out": "heroes/vesper-portrait",
-      "spoiler": "None",
+      "spoiler": "None (canon bust from the character sheet, DEC-138)",
       "use": "Tiles, turn ribbon",
-      "maxWidth": 768
+      "maxWidth": 512
     },
     {
       "id": "vesper-px-idle",
-      "src": "5 - Final Application/Enuk - Tales/entities/characters/vesper/anim/idle.png",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/vesper/vesper_sprite_front.png",
       "kind": "pixelate",
       "out": "pixel/vesper-idle",
-      "spoiler": "None",
-      "use": "Pixel idle sprite",
-      "frameW": 360,
-      "frameH": 440,
-      "scale": 0.2,
-      "colours": 40
+      "spoiler": "None (canon pixel sprite, DEC-138)",
+      "use": "Pixel sprite (canon front view; one frame until the animated sets land, Q-154)",
+      "frameW": 244,
+      "frameH": 364,
+      "scale": 0.2418,
+      "colours": 48
     },
     {
       "id": "malakor-px-walk",
@@ -797,58 +797,58 @@
     },
     {
       "id": "og-malakor",
-      "src": "7 - Documentation/Enuk/Marketing/Facebook_2026-12-04/Enuk_FB_Hero_01_Malakor_1200x630@2x.png",
+      "src": "7 - Documentation/Enuk/Marketing/Website_OG_2026-12-15/Enuk_Website_OG_Hero_Malakor_2400x1260.png",
       "kind": "og",
       "out": "og/malakor",
-      "spoiler": "None",
+      "spoiler": "None (canon art share card)",
       "use": "Malakor hero page OG image"
     },
     {
       "id": "og-lyra",
-      "src": "7 - Documentation/Enuk/Marketing/Facebook_2026-12-04/Enuk_FB_Hero_02_Lyra_1200x630@2x.png",
+      "src": "7 - Documentation/Enuk/Marketing/Website_OG_2026-12-15/Enuk_Website_OG_Hero_Lyra_2400x1260.png",
       "kind": "og",
       "out": "og/lyra",
-      "spoiler": "None",
+      "spoiler": "None (canon art share card)",
       "use": "Lyra hero page OG image"
     },
     {
       "id": "og-vesper",
-      "src": "7 - Documentation/Enuk/Marketing/Facebook_2026-12-04/Enuk_FB_Hero_03_Vesper_1200x630@2x.png",
+      "src": "7 - Documentation/Enuk/Marketing/Website_OG_2026-12-15/Enuk_Website_OG_Hero_Vesper_2400x1260.png",
       "kind": "og",
       "out": "og/vesper",
-      "spoiler": "None",
+      "spoiler": "None (canon art share card)",
       "use": "Vesper hero page OG image"
     },
     {
       "id": "og-kaelen",
-      "src": "7 - Documentation/Enuk/Marketing/Facebook_2026-12-04/Enuk_FB_Hero_04_Kaelen_1200x630@2x.png",
+      "src": "7 - Documentation/Enuk/Marketing/Website_OG_2026-12-15/Enuk_Website_OG_Hero_Kaelen_2400x1260.png",
       "kind": "og",
       "out": "og/kaelen",
-      "spoiler": "None",
+      "spoiler": "None (canon art share card)",
       "use": "Kaelen hero page OG image"
     },
     {
       "id": "og-bardock",
-      "src": "7 - Documentation/Enuk/Marketing/Facebook_2026-12-04/Enuk_FB_Hero_05_Bardock_1200x630@2x.png",
+      "src": "7 - Documentation/Enuk/Marketing/Website_OG_2026-12-15/Enuk_Website_OG_Hero_Bardock_2400x1260.png",
       "kind": "og",
       "out": "og/bardock",
-      "spoiler": "None",
+      "spoiler": "None (canon art share card)",
       "use": "Bardock hero page OG image"
     },
     {
       "id": "og-cera",
-      "src": "7 - Documentation/Enuk/Marketing/Facebook_2026-12-04/Enuk_FB_Hero_06_Cera_1200x630@2x.png",
+      "src": "7 - Documentation/Enuk/Marketing/Website_OG_2026-12-15/Enuk_Website_OG_Hero_Cera_2400x1260.png",
       "kind": "og",
       "out": "og/cera",
-      "spoiler": "None",
+      "spoiler": "None (canon art share card)",
       "use": "Cera hero page OG image"
     },
     {
       "id": "og-syd",
-      "src": "7 - Documentation/Enuk/Marketing/Facebook_2026-12-04/Enuk_FB_Hero_07_Syd_1200x630@2x.png",
+      "src": "7 - Documentation/Enuk/Marketing/Website_OG_2026-12-15/Enuk_Website_OG_Hero_Syd_2400x1260.png",
       "kind": "og",
       "out": "og/syd",
-      "spoiler": "None",
+      "spoiler": "None (canon art share card)",
       "use": "Syd hero page OG image"
     },
     {
@@ -1793,6 +1793,438 @@
       "out": "og/gallery",
       "spoiler": "None (storyboard: Frostfell Post at dusk)",
       "use": "Gallery OG image"
+    },
+    {
+      "id": "ms-malakor-front",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/malakor/malakor_sprite_front.png",
+      "kind": "image",
+      "out": "heroes/model/malakor-front",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-malakor-side",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/malakor/malakor_sprite_side.png",
+      "kind": "image",
+      "out": "heroes/model/malakor-side",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-malakor-back",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/malakor/malakor_sprite_back.png",
+      "kind": "image",
+      "out": "heroes/model/malakor-back",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-malakor-walk",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/malakor/malakor_sprite_walk.png",
+      "kind": "image",
+      "out": "heroes/model/malakor-walk",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-lyra-front",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/lyra/lyra_sprite_front.png",
+      "kind": "image",
+      "out": "heroes/model/lyra-front",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-lyra-side",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/lyra/lyra_sprite_side.png",
+      "kind": "image",
+      "out": "heroes/model/lyra-side",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-lyra-back",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/lyra/lyra_sprite_back.png",
+      "kind": "image",
+      "out": "heroes/model/lyra-back",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-lyra-walk",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/lyra/lyra_sprite_walk.png",
+      "kind": "image",
+      "out": "heroes/model/lyra-walk",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-vesper-front",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/vesper/vesper_sprite_front.png",
+      "kind": "image",
+      "out": "heroes/model/vesper-front",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-vesper-side",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/vesper/vesper_sprite_side.png",
+      "kind": "image",
+      "out": "heroes/model/vesper-side",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-vesper-back",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/vesper/vesper_sprite_back.png",
+      "kind": "image",
+      "out": "heroes/model/vesper-back",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-vesper-walk",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/vesper/vesper_sprite_walk.png",
+      "kind": "image",
+      "out": "heroes/model/vesper-walk",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-kaelen-front",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/kaelen/kaelen_sprite_front.png",
+      "kind": "image",
+      "out": "heroes/model/kaelen-front",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-kaelen-side",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/kaelen/kaelen_sprite_side.png",
+      "kind": "image",
+      "out": "heroes/model/kaelen-side",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-kaelen-back",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/kaelen/kaelen_sprite_back.png",
+      "kind": "image",
+      "out": "heroes/model/kaelen-back",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-kaelen-walk",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/kaelen/kaelen_sprite_walk.png",
+      "kind": "image",
+      "out": "heroes/model/kaelen-walk",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-bardock-front",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/bardock/bardock_sprite_front.png",
+      "kind": "image",
+      "out": "heroes/model/bardock-front",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-bardock-side",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/bardock/bardock_sprite_side.png",
+      "kind": "image",
+      "out": "heroes/model/bardock-side",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-bardock-back",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/bardock/bardock_sprite_back.png",
+      "kind": "image",
+      "out": "heroes/model/bardock-back",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-bardock-walk",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/bardock/bardock_sprite_walk.png",
+      "kind": "image",
+      "out": "heroes/model/bardock-walk",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-cera-front",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/cera/cera_sprite_front.png",
+      "kind": "image",
+      "out": "heroes/model/cera-front",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-cera-side",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/cera/cera_sprite_side.png",
+      "kind": "image",
+      "out": "heroes/model/cera-side",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-cera-back",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/cera/cera_sprite_back.png",
+      "kind": "image",
+      "out": "heroes/model/cera-back",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-cera-walk",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/cera/cera_sprite_walk.png",
+      "kind": "image",
+      "out": "heroes/model/cera-walk",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-syd-front",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/syd/syd_sprite_front.png",
+      "kind": "image",
+      "out": "heroes/model/syd-front",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-syd-side",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/syd/syd_sprite_side.png",
+      "kind": "image",
+      "out": "heroes/model/syd-side",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-syd-back",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/syd/syd_sprite_back.png",
+      "kind": "image",
+      "out": "heroes/model/syd-back",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "ms-syd-walk",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/syd/syd_sprite_walk.png",
+      "kind": "image",
+      "out": "heroes/model/syd-walk",
+      "spoiler": "None (canon character sheet, DEC-138: pixel view)",
+      "use": "Hero page: model sheet",
+      "maxWidth": 240
+    },
+    {
+      "id": "sbq-q01-a",
+      "src": "5 - Final Application/Enuk - Tales/art/story/side_quests/sq_q01_a.png",
+      "kind": "image",
+      "out": "quests/storyboard/q01-a",
+      "spoiler": "None (side-quest storyboard: Q-01 flooded control room, Ch2; set-up only)",
+      "use": "Quests: storyboard stills",
+      "maxWidth": 960
+    },
+    {
+      "id": "sbq-q02-a",
+      "src": "5 - Final Application/Enuk - Tales/art/story/side_quests/sq_q02_a.png",
+      "kind": "image",
+      "out": "quests/storyboard/q02-a",
+      "spoiler": "None (side-quest storyboard: Q-02 ring of monoliths, Ch2; set-up only)",
+      "use": "Quests: storyboard stills",
+      "maxWidth": 960
+    },
+    {
+      "id": "sbq-q10-a",
+      "src": "5 - Final Application/Enuk - Tales/art/story/side_quests/sq_q10_a.png",
+      "kind": "image",
+      "out": "quests/storyboard/q10-a",
+      "spoiler": "None (side-quest storyboard: Q-10 rust garages, Ch4; set-up only)",
+      "use": "Quests: storyboard stills",
+      "maxWidth": 960
+    },
+    {
+      "id": "sbq-q10-b",
+      "src": "5 - Final Application/Enuk - Tales/art/story/side_quests/sq_q10_b.png",
+      "kind": "image",
+      "out": "quests/storyboard/q10-b",
+      "spoiler": "None (side-quest storyboard: Q-10 buggy chase, Ch4; set-up only)",
+      "use": "Quests: storyboard stills",
+      "maxWidth": 960
+    },
+    {
+      "id": "lang-talen-circle",
+      "src": "5 - Final Application/Enuk - Tales/art/story/lore/lr_talen_02.png",
+      "kind": "image",
+      "out": "language/talen-circle",
+      "spoiler": "None (lore storyboard: six Talen glyph shapes, no readings)",
+      "use": "Language: Talen tab",
+      "maxWidth": 1280
+    },
+    {
+      "id": "local-aethelsol-tamsin",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/aethelsol__tamsin.png",
+      "kind": "image",
+      "out": "world/locals/aethelsol-tamsin",
+      "spoiler": "None (Meridian townsfolk bust)",
+      "use": "World: Meridian locals",
+      "maxWidth": 320
+    },
+    {
+      "id": "local-aethelsol-kadir",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/aethelsol__kadir.png",
+      "kind": "image",
+      "out": "world/locals/aethelsol-kadir",
+      "spoiler": "None (Meridian townsfolk bust)",
+      "use": "World: Meridian locals",
+      "maxWidth": 320
+    },
+    {
+      "id": "local-aethelsol-imani",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/aethelsol__imani.png",
+      "kind": "image",
+      "out": "world/locals/aethelsol-imani",
+      "spoiler": "None (Meridian townsfolk bust)",
+      "use": "World: Meridian locals",
+      "maxWidth": 320
+    },
+    {
+      "id": "local-aethelsol-selim",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/aethelsol__selim.png",
+      "kind": "image",
+      "out": "world/locals/aethelsol-selim",
+      "spoiler": "None (Meridian townsfolk bust)",
+      "use": "World: Meridian locals",
+      "maxWidth": 320
+    },
+    {
+      "id": "local-aethelsol-nell",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/aethelsol__nell.png",
+      "kind": "image",
+      "out": "world/locals/aethelsol-nell",
+      "spoiler": "None (Meridian townsfolk bust)",
+      "use": "World: Meridian locals",
+      "maxWidth": 320
+    },
+    {
+      "id": "local-mirage-amaru",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/mirage__amaru.png",
+      "kind": "image",
+      "out": "world/locals/mirage-amaru",
+      "spoiler": "None (Meridian townsfolk bust)",
+      "use": "World: Meridian locals",
+      "maxWidth": 320
+    },
+    {
+      "id": "local-mirage-zephra",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/mirage__zephra.png",
+      "kind": "image",
+      "out": "world/locals/mirage-zephra",
+      "spoiler": "None (Meridian townsfolk bust)",
+      "use": "World: Meridian locals",
+      "maxWidth": 320
+    },
+    {
+      "id": "local-mirage-hadi",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/mirage__hadi.png",
+      "kind": "image",
+      "out": "world/locals/mirage-hadi",
+      "spoiler": "None (Meridian townsfolk bust)",
+      "use": "World: Meridian locals",
+      "maxWidth": 320
+    },
+    {
+      "id": "local-mirage-lark",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/mirage__lark.png",
+      "kind": "image",
+      "out": "world/locals/mirage-lark",
+      "spoiler": "None (Meridian townsfolk bust)",
+      "use": "World: Meridian locals",
+      "maxWidth": 320
+    },
+    {
+      "id": "local-mirage-oona",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/mirage__oona.png",
+      "kind": "image",
+      "out": "world/locals/mirage-oona",
+      "spoiler": "None (Meridian townsfolk bust)",
+      "use": "World: Meridian locals",
+      "maxWidth": 320
+    },
+    {
+      "id": "local-scrapforge-hesk",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/scrapforge__hesk.png",
+      "kind": "image",
+      "out": "world/locals/scrapforge-hesk",
+      "spoiler": "None (Meridian townsfolk bust)",
+      "use": "World: Meridian locals",
+      "maxWidth": 320
+    },
+    {
+      "id": "local-scrapforge-ilse",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/scrapforge__ilse.png",
+      "kind": "image",
+      "out": "world/locals/scrapforge-ilse",
+      "spoiler": "None (Meridian townsfolk bust)",
+      "use": "World: Meridian locals",
+      "maxWidth": 320
+    },
+    {
+      "id": "local-scrapforge-pell",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/scrapforge__pell.png",
+      "kind": "image",
+      "out": "world/locals/scrapforge-pell",
+      "spoiler": "None (Meridian townsfolk bust)",
+      "use": "World: Meridian locals",
+      "maxWidth": 320
+    },
+    {
+      "id": "local-scrapforge-mags",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/scrapforge__mags.png",
+      "kind": "image",
+      "out": "world/locals/scrapforge-mags",
+      "spoiler": "None (Meridian townsfolk bust)",
+      "use": "World: Meridian locals",
+      "maxWidth": 320
+    },
+    {
+      "id": "local-scrapforge-tobin",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/scrapforge__tobin.png",
+      "kind": "image",
+      "out": "world/locals/scrapforge-tobin",
+      "spoiler": "None (Meridian townsfolk bust)",
+      "use": "World: Meridian locals",
+      "maxWidth": 320
     }
   ]
 }

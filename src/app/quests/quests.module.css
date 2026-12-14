@@ -71,6 +71,28 @@
   object-fit: contain;
   padding: 6px;
 }
+.still {
+  margin: 4px 0 0;
+  display: grid;
+  gap: 4px;
+  padding: 6px 6px 4px;
+  background: var(--white);
+  border: 1px solid var(--parchment-edge);
+  box-shadow: 2px 3px 0 rgb(0 0 0 / 0.25);
+  transform: rotate(1deg);
+}
+.still img {
+  width: 100%;
+  height: auto;
+}
+.still figcaption {
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  color: var(--slate);
+}
+:global(:root[data-motion="reduced"]) .still {
+  transform: none;
+}
 .where {
   font-family: var(--font-pixel);
   font-size: 8px;

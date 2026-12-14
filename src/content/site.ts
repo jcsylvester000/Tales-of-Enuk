@@ -200,32 +200,81 @@ export const SECTIONS: Section[] = [
     ],
   },
   {
-    href: "/codex",
-    label: "Talen Codex",
-    short: "Codex",
-    title: "Decode the Talen",
+    href: "/language",
+    label: "Language",
+    title: "The Language of Enuk",
     page: "42",
-    blurb: "Can you read the old glyphs?",
+    blurb: "Say hello in Enukar, write your name in Talri, count like a clock.",
+    tabs: [
+      {
+        href: "/language",
+        label: "Speak Enukar",
+        title: "Speak Enukar: your first words",
+        page: "42",
+        blurb:
+          "Learn to say hello, thank you and goodbye in Enukar, the old tongue of Enuk, with a phrasebook, flip cards and a pop quiz.",
+      },
+      {
+        href: "/language/talri",
+        label: "Talri Alphabet",
+        title: "The Talri alphabet",
+        page: "43",
+        blurb:
+          "Twenty-four letters that hang from a line of light. Learn Talri, the alphabet of Enukar, and write your own name in it.",
+      },
+      {
+        href: "/language/numbers",
+        label: "Numbers & Days",
+        title: "Count like a clock",
+        page: "44",
+        blurb:
+          "Enukar counts in twelves and writes each digit as a little clock face. Convert any number, then learn the months and days.",
+      },
+      {
+        href: "/language/sayings",
+        label: "Sayings & Songs",
+        title: "Proverbs, tongue-twisters and a lullaby",
+        page: "45",
+        blurb:
+          "Sixteen proverbs of Enuk, four tongue-twisters to trip over and the lullaby every Frostfell child falls asleep to.",
+      },
+      {
+        href: "/language/names",
+        label: "Names",
+        title: "What the names mean",
+        page: "46",
+        blurb:
+          "What do Malakor, Lyra and Kael-Tora really mean? The heroes' and towns' names explained, plus a forge for your own Enukar name.",
+      },
+      {
+        href: "/language/talen",
+        label: "Talen Codex",
+        title: "Decode the Talen",
+        page: "47",
+        blurb:
+          "Talen is the far older glyph script of Enuk's builders, and it is not Enukar. Match eight of its glyphs to their meanings.",
+      },
+    ],
   },
   {
     href: "/media",
     label: "Media",
     title: "Trailer & Sound",
-    page: "44",
+    page: "48",
     blurb: "Watch, listen, and keep the demo disc.",
     tabs: [
       {
         href: "/media",
         label: "Trailer",
         title: "The trailer",
-        page: "44",
+        page: "48",
         blurb: "The ENUK – Tales of Luna trailer on a living-room CRT, VHS tracking lines and all.",
       },
       {
         href: "/media/demo-disc",
         label: "Demo Disc",
         title: "Free demo disc",
-        page: "45",
+        page: "49",
         blurb:
           "Spin the demo disc that came taped to the cover of Slyderverse Monthly #01: the trailer and the sampler tape, one click each.",
       },
@@ -233,7 +282,7 @@ export const SECTIONS: Section[] = [
         href: "/media/tape",
         label: "Sampler Tape",
         title: "Sampler tape",
-        page: "46",
+        page: "50",
         blurb:
           "Three chiptunes written for this issue and played live by your browser, on a tape deck with turning reels.",
       },
@@ -276,42 +325,42 @@ export const BACK_PAGES: Section = {
   href: "/back-pages",
   label: "Back Pages",
   title: "The Back Pages",
-  page: "48",
+  page: "52",
   blurb: "Letters, the Gyver Hotline, reviews and a contest.",
   tabs: [
     {
       href: "/back-pages",
       label: "Letters",
       title: "The Mailbag",
-      page: "48",
+      page: "52",
       blurb: "Letters from across the rings of Enuk, answered by the editor. All in-world fiction.",
     },
     {
       href: "/back-pages/hotline",
       label: "Gyver Hotline",
       title: "The Gyver Hotline",
-      page: "49",
+      page: "53",
       blurb: "The hotline for stuck adventurers: tip of the month and answers to the questions everyone asks.",
     },
     {
       href: "/back-pages/reviews",
       label: "Reviews",
       title: "The heroes review",
-      page: "50",
+      page: "54",
       blurb: "The seven heroes of ENUK – Tales of Luna rate the gear and gadgets of their own world, in character.",
     },
     {
       href: "/back-pages/contest",
       label: "Contest",
       title: "The joke contest",
-      page: "51",
+      page: "55",
       blurb: "A joke contest from inside the world of Enuk, plus a word from Marta at Frostfell Post.",
     },
     {
       href: "/back-pages/printables",
       label: "Printables",
       title: "Cut-outs: cards and stickers",
-      page: "52",
+      page: "56",
       blurb: "Seven hero trading cards and a sticker sheet to print at home, in A4 and US Letter.",
     },
   ],
@@ -321,7 +370,7 @@ export const SUBSCRIBE: Section = {
   href: "/subscribe",
   label: "Wishlist",
   title: "Subscribe & Wishlist",
-  page: "54",
+  page: "58",
   blurb: "Get word the moment Enuk launches.",
 };
 

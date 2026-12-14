@@ -67,6 +67,10 @@ export default function QuestBoardPage() {
                   <span className={styles.where}>{q.where}</span>
                   <h3 className={styles.questName}>{q.title}</h3>
                   <p>{q.hook}</p>
+                  <figure className={styles.still}>
+                    <Pic id={q.still} alt={q.stillAlt} sizes="(max-width: 900px) 90vw, 360px" />
+                    <figcaption>From the storyboard · concept</figcaption>
+                  </figure>
                 </li>
               ))}
             </ul>

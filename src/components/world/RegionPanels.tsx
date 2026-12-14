@@ -113,6 +113,36 @@ export function RegionPanels({ only }: { only?: RingId } = {}) {
                   </ul>
                 </section>
               )}
+              {ring.townsfolk && (
+                <section className={styles.locals} aria-labelledby={`folk-${ring.id}`}>
+                  <h3 id={`folk-${ring.id}`} className={styles.localsHead}>
+                    Around the Meridian <span>Townsfolk · concept portraits</span>
+                  </h3>
+                  {ring.townsfolk.map((t) => (
+                    <div key={t.town} className={styles.folkTown}>
+                      <h4 className={styles.folkHead}>{t.town}</h4>
+                      <ul className={styles.localRow}>
+                        {t.people.map((l) => {
+                          const a = asset(l.id);
+                          return (
+                            <li key={l.id} className={styles.local} data-local={l.id}>
+                              <Image
+                                src={a.src}
+                                alt={`Portrait of ${l.name}`}
+                                width={a.width}
+                                height={a.height}
+                                sizes="140px"
+                              />
+                              <strong>{l.name}</strong>
+                              <span className={styles.localTitle}>{l.title}</span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ))}
+                </section>
+              )}
               {ring.bounties && (
                 <section className={styles.bounties} aria-labelledby={`bounty-${ring.id}`}>
                   <h3 id={`bounty-${ring.id}`} className={styles.bountyHead}>

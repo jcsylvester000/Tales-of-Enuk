@@ -11,11 +11,18 @@ import { DialogFrame } from "@/components/game/DialogFrame";
 import { ElementChip, TagChip } from "@/components/game/ElementChip";
 import { StatBar } from "@/components/game/StatBar";
 import { ArtsReel } from "@/components/game/ArtsReel";
-import { PixelSprite } from "@/components/fx/PixelSprite";
 import { Particles } from "@/components/fx/Particles";
 import { DOUBLE_TECHS, HEROES, STAT_KEYS, TRIPLE_COUNTS, gradeFor, heroBySlug } from "@/content/heroes";
 import { asset } from "@/lib/assets";
 import styles from "./hero.module.css";
+
+/** The four pixel views from the canon character sheet (DEC-138; owner 2026-12-15: the sheets are canon). */
+const VIEWS = [
+  { id: "front", label: "Front" },
+  { id: "side", label: "Side" },
+  { id: "back", label: "Back" },
+  { id: "walk", label: "Walk" },
+];
 
 /** All seven pages are built at compile time; any other slug is a 404 (Cache Components forbids dynamicParams). */
 export function generateStaticParams() {
@@ -117,10 +124,29 @@ export default async function HeroPage({ params }: PageProps<"/heroes/[slug]">) 
             <div className={styles.left}>
               <h2 className={`${styles.h2} ink-bleed`}>Who is {hero.name}?</h2>
               <p className={styles.bio}>{hero.bio}</p>
-              <div className={styles.spriteRow}>
-                <PixelSprite id={`${hero.slug}-px-idle`} scale={3} fps={8} label={`${hero.name}, pixel sprite`} />
-                <p className={styles.spriteNote}>In the field, {hero.name} looks like this.</p>
-              </div>
+              <figure className={styles.modelSheet} data-testid="model-sheet">
+                <ul className={styles.views}>
+                  {VIEWS.map((v) => {
+                    const a = asset(`ms-${hero.slug}-${v.id}`);
+                    return (
+                      <li key={v.id}>
+                        <Image
+                          src={a.src}
+                          alt={`${hero.name}, pixel sprite, ${v.label.toLowerCase()} view`}
+                          width={a.width}
+                          height={a.height}
+                          sizes="90px"
+                          unoptimized
+                        />
+                        <span>{v.label}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <figcaption className={styles.spriteNote}>
+                  Official model sheet: this is how {hero.name} looks in towns, on the map and in battle.
+                </figcaption>
+              </figure>
               <PowerTip>{hero.tip}</PowerTip>
             </div>
           }

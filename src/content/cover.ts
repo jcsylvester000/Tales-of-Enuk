@@ -10,7 +10,7 @@ export const COVER_LINES_LEFT = [
 
 export const COVER_LINES_RIGHT = [
   { href: "/gallery", title: "Free Fold-out Poster", sub: "Neo-Luxor at Dusk, desktop size" },
-  { href: "/codex", title: "Decode the Talen", sub: "Can you read the old glyphs?" },
+  { href: "/language", title: "Speak Enukar!", sub: "Say hello in the old tongue of Enuk" },
   { href: "/bestiary", title: "Monster Manual", sub: "What waits in the snow" },
 ];
 

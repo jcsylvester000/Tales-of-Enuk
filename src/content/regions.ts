@@ -52,6 +52,14 @@ export interface Ring {
   bounties?: Bounty[];
   /** Batch 8.2: a few townsfolk with one of their own lines (data/towns/luxor.json `npcs`). */
   locals?: Local[];
+  /** Batch 11: townsfolk of the other towns in this ring (portraits + job; their lines await approval, Q-147). */
+  townsfolk?: { town: string; people: Townsperson[] }[];
+}
+
+export interface Townsperson {
+  id: string; // asset id
+  name: string;
+  title: string;
 }
 
 export interface Local {
@@ -189,6 +197,38 @@ export const RINGS: Ring[] = [
         name: "Nomad Idris",
         title: "Caravan Guide",
         line: "Drink before you're thirsty and never trust a mirage.",
+      },
+    ],
+    townsfolk: [
+      {
+        town: "Aethel-Sol",
+        people: [
+          { id: "local-aethelsol-tamsin", name: "Tamsin", title: "Rust-Garage Mechanic" },
+          { id: "local-aethelsol-kadir", name: "Kadir", title: "Buggy Rentals" },
+          { id: "local-aethelsol-imani", name: "Imani", title: "Bounty Board" },
+          { id: "local-aethelsol-selim", name: "Old Selim", title: "Water-seller" },
+          { id: "local-aethelsol-nell", name: "Nell", title: "Cantina Keeper" },
+        ],
+      },
+      {
+        town: "Mirage Oasis",
+        people: [
+          { id: "local-mirage-amaru", name: "Amaru", title: "High Sun-Priestess" },
+          { id: "local-mirage-zephra", name: "Zephra", title: "Master Alchemist" },
+          { id: "local-mirage-hadi", name: "Hadi", title: "Glassblower" },
+          { id: "local-mirage-lark", name: "Lark", title: "Turbo-kit Mechanic" },
+          { id: "local-mirage-oona", name: "Oona", title: "Bathhouse Keeper" },
+        ],
+      },
+      {
+        town: "Scrap-Forge",
+        people: [
+          { id: "local-scrapforge-hesk", name: "Hesk", title: "Master Armorer" },
+          { id: "local-scrapforge-ilse", name: "Ilse Varn", title: "Head Scholar" },
+          { id: "local-scrapforge-pell", name: "Pell", title: "Buggy Gunsmith" },
+          { id: "local-scrapforge-mags", name: "Mags", title: "Salvage Boss" },
+          { id: "local-scrapforge-tobin", name: "Tobin", title: "Power-station Engineer" },
+        ],
       },
     ],
     scene: ["luxor-far", "luxor-mid", "luxor-fg"],

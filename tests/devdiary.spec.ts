@@ -32,6 +32,9 @@ test("Neo-Luxor locals: five townsfolk with a line each", async ({ page }) => {
   const locals = page.getByRole("region", { name: /Who's who in Neo-Luxor/ });
   await expect(locals.locator("[data-local]")).toHaveCount(5);
   await expect(locals.getByRole("img", { name: /^Portrait of / })).toHaveCount(5);
+  const folk = page.getByRole("region", { name: /Around the Meridian/ });
+  await expect(folk.locator("[data-local]")).toHaveCount(15);
+  await expect(folk.getByRole("heading", { level: 4 })).toHaveText(["Aethel-Sol", "Mirage Oasis", "Scrap-Forge"]);
 });
 
 test("concept-art notice in the footer on every page", async ({ page }) => {

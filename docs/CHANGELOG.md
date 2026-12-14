@@ -1,5 +1,25 @@
 # Changelog
 
+## Batch 11 — The Language of Enuk, and the heroes' official look (2026-12-15)
+
+- **New section: The Language of Enuk** (`/language`, pages 42–47; it replaces the Talen Codex tab in the menu). Content comes from the studio's Enukar Language Bible v1.0, with the self-hosted Talri font.
+  - **Speak Enukar:** three ways to write in Enuk, six flip cards of first words, a pronunciation guide, a phrasebook of 85 phrases in six topics (word-by-word line and Talri for each), and a six-question pop quiz with ranks.
+  - **Talri Alphabet:** all 24 letters with their names, meanings, sounds and families, how the letters are built, and "Write your name in Talri" (spelled by sound, saved as a picture, nothing leaves the browser).
+  - **Numbers & Days:** the twelve clock-face digits, a twelve-count converter (0–1,728), the twelve months and the six-day week.
+  - **Sayings & Songs:** 16 proverbs, 4 tongue-twisters and the Rim lullaby "Numash, helli".
+  - **Names:** what the seven heroes' names and four places mean, plus a name forge.
+  - **Talen Codex:** the existing glyph game moved here, with storyboard art of Talen glyphs. `/codex` now redirects to `/language/talen`.
+  - The sacred texts, the history of the language and anything about what the old words can do stay in the book.
+- **The heroes' official look (owner, 2026-12-15: the Character Sheets are canon).** Every hero's main art (hero select, hero pages, attract mode, print cards) is now the painted figure from their character sheet. Their busts (tiles, turn ribbon, Tech cards, reviews, stickers) are cut from that same art, and their pixel sprite is the sheet's front view.
+  - New **model sheet** on every hero page: front, side, back and walk.
+  - New share cards for all seven heroes.
+  - Still on the older art until the new animation sets exist: the walking Malakor in the nav bar, the Arts reels and the gallery posters.
+- **Side Quests:** each quest on the board now carries its storyboard still.
+- **Gallery → Garage:** a "Road test" storyboard of a buggy chase.
+- **World → Sunken Meridian:** "Around the Meridian", 15 townsfolk of Aethel-Sol, Mirage Oasis and Scrap-Forge (portrait, name and job).
+- **Page numbers:** Language 42–47, Media 48–50, Back Pages 52–56, Subscribe 58.
+- **Tests:** 240 checks: 230 pass, 10 skipped by design. New `tests/language.spec.ts`; the axe, cross-browser, alt-text and SEO checks cover the six new pages.
+
 ## Batch 10 — Every topic gets its own page (2026-12-14)
 
 Owner request: the big sections felt like everything was pushed onto one page. Plan `Enuk_Website_Sub-Pages_Plan_v1.0_2026-12-14` (approved: full map, magazine index tabs, each section opens on its first topic).

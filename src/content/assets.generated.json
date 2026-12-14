@@ -106,8 +106,8 @@
   "malakor-full": {
     "id": "malakor-full",
     "src": "/assets/heroes/malakor-full.webp",
-    "width": 1024,
-    "height": 1536
+    "width": 722,
+    "height": 858
   },
   "malakor-portrait": {
     "id": "malakor-portrait",
@@ -118,10 +118,10 @@
   "malakor-px-idle": {
     "id": "malakor-px-idle",
     "src": "/assets/pixel/malakor-idle.png",
-    "width": 72,
+    "width": 56,
     "height": 88,
     "frames": 1,
-    "frameW": 72,
+    "frameW": 56,
     "frameH": 88,
     "cols": 1,
     "rows": 1
@@ -129,54 +129,54 @@
   "lyra-full": {
     "id": "lyra-full",
     "src": "/assets/heroes/lyra-full.webp",
-    "width": 1024,
-    "height": 1536
+    "width": 602,
+    "height": 875
   },
   "lyra-portrait": {
     "id": "lyra-portrait",
     "src": "/assets/heroes/lyra-portrait.webp",
     "width": 512,
-    "height": 601
+    "height": 600
   },
   "lyra-px-idle": {
     "id": "lyra-px-idle",
     "src": "/assets/pixel/lyra-idle.png",
-    "width": 576,
+    "width": 52,
     "height": 88,
-    "frames": 8,
-    "frameW": 72,
+    "frames": 1,
+    "frameW": 52,
     "frameH": 88,
-    "cols": 8,
+    "cols": 1,
     "rows": 1
   },
   "kaelen-full": {
     "id": "kaelen-full",
     "src": "/assets/heroes/kaelen-full.webp",
-    "width": 1024,
-    "height": 1536
+    "width": 670,
+    "height": 875
   },
   "kaelen-portrait": {
     "id": "kaelen-portrait",
     "src": "/assets/heroes/kaelen-portrait.webp",
     "width": 512,
-    "height": 601
+    "height": 600
   },
   "kaelen-px-idle": {
     "id": "kaelen-px-idle",
     "src": "/assets/pixel/kaelen-idle.png",
-    "width": 576,
+    "width": 64,
     "height": 88,
-    "frames": 8,
-    "frameW": 72,
+    "frames": 1,
+    "frameW": 64,
     "frameH": 88,
-    "cols": 8,
+    "cols": 1,
     "rows": 1
   },
   "cera-full": {
     "id": "cera-full",
     "src": "/assets/heroes/cera-full.webp",
-    "width": 1024,
-    "height": 1536
+    "width": 656,
+    "height": 871
   },
   "cera-portrait": {
     "id": "cera-portrait",
@@ -187,19 +187,19 @@
   "cera-px-idle": {
     "id": "cera-px-idle",
     "src": "/assets/pixel/cera-idle.png",
-    "width": 576,
+    "width": 53,
     "height": 88,
-    "frames": 8,
-    "frameW": 72,
+    "frames": 1,
+    "frameW": 53,
     "frameH": 88,
-    "cols": 8,
+    "cols": 1,
     "rows": 1
   },
   "bardock-full": {
     "id": "bardock-full",
     "src": "/assets/heroes/bardock-full.webp",
-    "width": 1024,
-    "height": 1536
+    "width": 683,
+    "height": 880
   },
   "bardock-portrait": {
     "id": "bardock-portrait",
@@ -210,19 +210,19 @@
   "bardock-px-idle": {
     "id": "bardock-px-idle",
     "src": "/assets/pixel/bardock-idle.png",
-    "width": 576,
+    "width": 61,
     "height": 88,
-    "frames": 8,
-    "frameW": 72,
+    "frames": 1,
+    "frameW": 61,
     "frameH": 88,
-    "cols": 8,
+    "cols": 1,
     "rows": 1
   },
   "syd-full": {
     "id": "syd-full",
     "src": "/assets/heroes/syd-full.webp",
-    "width": 1024,
-    "height": 1536
+    "width": 636,
+    "height": 886
   },
   "syd-portrait": {
     "id": "syd-portrait",
@@ -233,35 +233,35 @@
   "syd-px-idle": {
     "id": "syd-px-idle",
     "src": "/assets/pixel/syd-idle.png",
-    "width": 576,
+    "width": 53,
     "height": 88,
-    "frames": 8,
-    "frameW": 72,
+    "frames": 1,
+    "frameW": 53,
     "frameH": 88,
-    "cols": 8,
+    "cols": 1,
     "rows": 1
   },
   "vesper-full": {
     "id": "vesper-full",
     "src": "/assets/heroes/vesper-full.webp",
-    "width": 1024,
-    "height": 1536
+    "width": 602,
+    "height": 902
   },
   "vesper-portrait": {
     "id": "vesper-portrait",
     "src": "/assets/heroes/vesper-portrait.webp",
     "width": 512,
-    "height": 601
+    "height": 600
   },
   "vesper-px-idle": {
     "id": "vesper-px-idle",
     "src": "/assets/pixel/vesper-idle.png",
-    "width": 576,
+    "width": 59,
     "height": 88,
-    "frames": 8,
-    "frameW": 72,
+    "frames": 1,
+    "frameW": 59,
     "frameH": 88,
-    "cols": 8,
+    "cols": 1,
     "rows": 1
   },
   "malakor-px-walk": {
@@ -1215,5 +1215,293 @@
     "src": "/assets/og/gallery.jpg",
     "width": 1200,
     "height": 630
+  },
+  "ms-malakor-front": {
+    "id": "ms-malakor-front",
+    "src": "/assets/heroes/model/malakor-front.webp",
+    "width": 226,
+    "height": 357
+  },
+  "ms-malakor-side": {
+    "id": "ms-malakor-side",
+    "src": "/assets/heroes/model/malakor-side.webp",
+    "width": 155,
+    "height": 355
+  },
+  "ms-malakor-back": {
+    "id": "ms-malakor-back",
+    "src": "/assets/heroes/model/malakor-back.webp",
+    "width": 200,
+    "height": 358
+  },
+  "ms-malakor-walk": {
+    "id": "ms-malakor-walk",
+    "src": "/assets/heroes/model/malakor-walk.webp",
+    "width": 240,
+    "height": 307
+  },
+  "ms-lyra-front": {
+    "id": "ms-lyra-front",
+    "src": "/assets/heroes/model/lyra-front.webp",
+    "width": 238,
+    "height": 404
+  },
+  "ms-lyra-side": {
+    "id": "ms-lyra-side",
+    "src": "/assets/heroes/model/lyra-side.webp",
+    "width": 210,
+    "height": 408
+  },
+  "ms-lyra-back": {
+    "id": "ms-lyra-back",
+    "src": "/assets/heroes/model/lyra-back.webp",
+    "width": 201,
+    "height": 418
+  },
+  "ms-lyra-walk": {
+    "id": "ms-lyra-walk",
+    "src": "/assets/heroes/model/lyra-walk.webp",
+    "width": 240,
+    "height": 323
+  },
+  "ms-vesper-front": {
+    "id": "ms-vesper-front",
+    "src": "/assets/heroes/model/vesper-front.webp",
+    "width": 240,
+    "height": 358
+  },
+  "ms-vesper-side": {
+    "id": "ms-vesper-side",
+    "src": "/assets/heroes/model/vesper-side.webp",
+    "width": 165,
+    "height": 364
+  },
+  "ms-vesper-back": {
+    "id": "ms-vesper-back",
+    "src": "/assets/heroes/model/vesper-back.webp",
+    "width": 220,
+    "height": 364
+  },
+  "ms-vesper-walk": {
+    "id": "ms-vesper-walk",
+    "src": "/assets/heroes/model/vesper-walk.webp",
+    "width": 240,
+    "height": 334
+  },
+  "ms-kaelen-front": {
+    "id": "ms-kaelen-front",
+    "src": "/assets/heroes/model/kaelen-front.webp",
+    "width": 240,
+    "height": 329
+  },
+  "ms-kaelen-side": {
+    "id": "ms-kaelen-side",
+    "src": "/assets/heroes/model/kaelen-side.webp",
+    "width": 161,
+    "height": 356
+  },
+  "ms-kaelen-back": {
+    "id": "ms-kaelen-back",
+    "src": "/assets/heroes/model/kaelen-back.webp",
+    "width": 233,
+    "height": 355
+  },
+  "ms-kaelen-walk": {
+    "id": "ms-kaelen-walk",
+    "src": "/assets/heroes/model/kaelen-walk.webp",
+    "width": 240,
+    "height": 285
+  },
+  "ms-bardock-front": {
+    "id": "ms-bardock-front",
+    "src": "/assets/heroes/model/bardock-front.webp",
+    "width": 240,
+    "height": 348
+  },
+  "ms-bardock-side": {
+    "id": "ms-bardock-side",
+    "src": "/assets/heroes/model/bardock-side.webp",
+    "width": 164,
+    "height": 369
+  },
+  "ms-bardock-back": {
+    "id": "ms-bardock-back",
+    "src": "/assets/heroes/model/bardock-back.webp",
+    "width": 240,
+    "height": 349
+  },
+  "ms-bardock-walk": {
+    "id": "ms-bardock-walk",
+    "src": "/assets/heroes/model/bardock-walk.webp",
+    "width": 240,
+    "height": 327
+  },
+  "ms-cera-front": {
+    "id": "ms-cera-front",
+    "src": "/assets/heroes/model/cera-front.webp",
+    "width": 219,
+    "height": 361
+  },
+  "ms-cera-side": {
+    "id": "ms-cera-side",
+    "src": "/assets/heroes/model/cera-side.webp",
+    "width": 175,
+    "height": 356
+  },
+  "ms-cera-back": {
+    "id": "ms-cera-back",
+    "src": "/assets/heroes/model/cera-back.webp",
+    "width": 197,
+    "height": 364
+  },
+  "ms-cera-walk": {
+    "id": "ms-cera-walk",
+    "src": "/assets/heroes/model/cera-walk.webp",
+    "width": 240,
+    "height": 310
+  },
+  "ms-syd-front": {
+    "id": "ms-syd-front",
+    "src": "/assets/heroes/model/syd-front.webp",
+    "width": 225,
+    "height": 373
+  },
+  "ms-syd-side": {
+    "id": "ms-syd-side",
+    "src": "/assets/heroes/model/syd-side.webp",
+    "width": 159,
+    "height": 372
+  },
+  "ms-syd-back": {
+    "id": "ms-syd-back",
+    "src": "/assets/heroes/model/syd-back.webp",
+    "width": 217,
+    "height": 372
+  },
+  "ms-syd-walk": {
+    "id": "ms-syd-walk",
+    "src": "/assets/heroes/model/syd-walk.webp",
+    "width": 240,
+    "height": 317
+  },
+  "sbq-q01-a": {
+    "id": "sbq-q01-a",
+    "src": "/assets/quests/storyboard/q01-a.webp",
+    "width": 960,
+    "height": 540
+  },
+  "sbq-q02-a": {
+    "id": "sbq-q02-a",
+    "src": "/assets/quests/storyboard/q02-a.webp",
+    "width": 960,
+    "height": 540
+  },
+  "sbq-q10-a": {
+    "id": "sbq-q10-a",
+    "src": "/assets/quests/storyboard/q10-a.webp",
+    "width": 960,
+    "height": 541
+  },
+  "sbq-q10-b": {
+    "id": "sbq-q10-b",
+    "src": "/assets/quests/storyboard/q10-b.webp",
+    "width": 960,
+    "height": 540
+  },
+  "lang-talen-circle": {
+    "id": "lang-talen-circle",
+    "src": "/assets/language/talen-circle.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "local-aethelsol-tamsin": {
+    "id": "local-aethelsol-tamsin",
+    "src": "/assets/world/locals/aethelsol-tamsin.webp",
+    "width": 320,
+    "height": 384
+  },
+  "local-aethelsol-kadir": {
+    "id": "local-aethelsol-kadir",
+    "src": "/assets/world/locals/aethelsol-kadir.webp",
+    "width": 320,
+    "height": 367
+  },
+  "local-aethelsol-imani": {
+    "id": "local-aethelsol-imani",
+    "src": "/assets/world/locals/aethelsol-imani.webp",
+    "width": 320,
+    "height": 383
+  },
+  "local-aethelsol-selim": {
+    "id": "local-aethelsol-selim",
+    "src": "/assets/world/locals/aethelsol-selim.webp",
+    "width": 320,
+    "height": 383
+  },
+  "local-aethelsol-nell": {
+    "id": "local-aethelsol-nell",
+    "src": "/assets/world/locals/aethelsol-nell.webp",
+    "width": 320,
+    "height": 384
+  },
+  "local-mirage-amaru": {
+    "id": "local-mirage-amaru",
+    "src": "/assets/world/locals/mirage-amaru.webp",
+    "width": 320,
+    "height": 383
+  },
+  "local-mirage-zephra": {
+    "id": "local-mirage-zephra",
+    "src": "/assets/world/locals/mirage-zephra.webp",
+    "width": 320,
+    "height": 384
+  },
+  "local-mirage-hadi": {
+    "id": "local-mirage-hadi",
+    "src": "/assets/world/locals/mirage-hadi.webp",
+    "width": 320,
+    "height": 383
+  },
+  "local-mirage-lark": {
+    "id": "local-mirage-lark",
+    "src": "/assets/world/locals/mirage-lark.webp",
+    "width": 320,
+    "height": 384
+  },
+  "local-mirage-oona": {
+    "id": "local-mirage-oona",
+    "src": "/assets/world/locals/mirage-oona.webp",
+    "width": 320,
+    "height": 384
+  },
+  "local-scrapforge-hesk": {
+    "id": "local-scrapforge-hesk",
+    "src": "/assets/world/locals/scrapforge-hesk.webp",
+    "width": 320,
+    "height": 384
+  },
+  "local-scrapforge-ilse": {
+    "id": "local-scrapforge-ilse",
+    "src": "/assets/world/locals/scrapforge-ilse.webp",
+    "width": 320,
+    "height": 384
+  },
+  "local-scrapforge-pell": {
+    "id": "local-scrapforge-pell",
+    "src": "/assets/world/locals/scrapforge-pell.webp",
+    "width": 320,
+    "height": 384
+  },
+  "local-scrapforge-mags": {
+    "id": "local-scrapforge-mags",
+    "src": "/assets/world/locals/scrapforge-mags.webp",
+    "width": 320,
+    "height": 384
+  },
+  "local-scrapforge-tobin": {
+    "id": "local-scrapforge-tobin",
+    "src": "/assets/world/locals/scrapforge-tobin.webp",
+    "width": 320,
+    "height": 384
   }
 }

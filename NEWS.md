@@ -6,6 +6,24 @@ Dispatches from the ENUK – Tales of Luna studio, one per push. Newest first.
 
 ---
 
+## 15 December 2026 — Solve, teli! (Hello, friend!)
+
+**Story development.** Enuk has found its voice. The writers have finished the first guide to **Enukar**, the old tongue of Enuk's peoples, and its alphabet, **Talri**: twenty-four letters that hang from a line of light like lanterns on a string. It's in the names you already know (Malakor means "Heart of the Land"), on the gates you'll walk under, and in the lullaby every Frostfell child falls asleep to.
+
+**New on the site**
+
+- **The Language of Enuk**, a whole new section: learn your first words with flip cards, browse an 85-phrase phrasebook, take the pop quiz (can you earn _Talen Scholar_?), **write your own name in Talri** and save it as a picture, count to 1,728 the Enukar way (they count in twelves, like a clock), and forge yourself an Enukar name.
+- **The heroes' official look.** The seven heroes now wear their final character-sheet art across the whole site, and every hero page has a model sheet showing them front, side, back and mid-stride.
+- **More of the desert.** Fifteen new faces around the Sunken Meridian, storyboard stills on the quest board, and a buggy chase in the garage.
+
+**Changes under the hood.** The Talen Codex moved into the Language section, and the old link still works. Every new page passes the accessibility, phone and search checks.
+
+**Coming up.** More words, more letters, and the site's launch.
+
+_Concept art and work in progress throughout. The language guide is version 1.0, and words, art and everything else may change before the finished game._
+
+---
+
 ## 14 December 2026, late edition — The magazine gets dividers
 
 **Story development.** The world keeps growing, so the magazine had to grow with it. Every big section is now a chapter of its own pages, like the tabbed dividers in an old strategy-guide binder.

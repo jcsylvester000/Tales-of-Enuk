@@ -24,7 +24,7 @@ test("gallery: thirteen posters, filters, arrows and the fold-out viewer", async
 });
 
 test("codex: place glyphs by keyboard; right lights up, wrong bounces; progress kept", async ({ page }) => {
-  await page.goto("/codex");
+  await page.goto("/language/talen");
   await page.getByTestId("glyph-fire").focus();
   await page.keyboard.press("Enter");
   await page.getByTestId("slot-ice").focus();
@@ -92,7 +92,7 @@ test("back pages: in-world labels, a fictional 555 number, printables exist", as
 test("no sideways scroll on the Batch 7 pages", async ({ page }) => {
   for (const url of [
     "/gallery",
-    "/codex",
+    "/language/talen",
     "/media",
     "/media/tape",
     "/subscribe",
