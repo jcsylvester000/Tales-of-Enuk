@@ -10,7 +10,8 @@ import styles from "./RegionPanels.module.css";
 /**
  * W-06 / AN-21 One panel per ring: a three-plate parallax scene from the game with the ring's weather,
  * then the ring's places as entries (crest or snapshot, kind, one-line hook), and a bounty board of
- * wanted posters where the ring has one (Heartlands: The Hunt).
+ * wanted posters where the ring has one (Heartlands: The Hunt), and a row of townsfolk where the ring
+ * has them (Meridian: Neo-Luxor, Batch 8.2).
  * Images are lazy (next/image default) and each panel skips rendering until it nears the viewport
  * (content-visibility), so nothing below the atlas costs anything on first paint.
  */
@@ -83,6 +84,32 @@ export function RegionPanels() {
                 );
               })}
             </ul>
+            {ring.locals && (
+              <section className={styles.locals} aria-labelledby={`locals-${ring.id}`}>
+                <h3 id={`locals-${ring.id}`} className={styles.localsHead}>
+                  Who&apos;s who in Neo-Luxor <span>Townsfolk · concept portraits</span>
+                </h3>
+                <ul className={styles.localRow}>
+                  {ring.locals.map((l) => {
+                    const a = asset(l.id);
+                    return (
+                      <li key={l.id} className={styles.local} data-local={l.id}>
+                        <Image
+                          src={a.src}
+                          alt={`Portrait of ${l.name}`}
+                          width={a.width}
+                          height={a.height}
+                          sizes="140px"
+                        />
+                        <strong>{l.name}</strong>
+                        <span className={styles.localTitle}>{l.title}</span>
+                        <q>{l.line}</q>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
             {ring.bounties && (
               <section className={styles.bounties} aria-labelledby={`bounty-${ring.id}`}>
                 <h3 id={`bounty-${ring.id}`} className={styles.bountyHead}>

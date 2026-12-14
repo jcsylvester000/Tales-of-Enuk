@@ -1,5 +1,18 @@
 # Changelog
 
+## Batch 8.2 — Dev diary: storyboards, the Scrap-Forge garage, Neo-Luxor locals (2026-12-14)
+
+New art from two incoming folders (Enuk Image Assets 12-8-2026 and the Main Story storyboards of 12-13-2026). Spoiler policy unchanged: every new manifest entry is labelled "None", nothing past the Chapter IV arrival, no late bosses. All of it is labelled concept art on the page.
+
+- **Gallery, "Dev diary: from the storyboard":** 18 storyboard panels as film strips, one strip per act (Prologue title card, Chapter II Northern Tundra, Chapter III Verdant Heartlands, Chapter IV Desert Meridian arrival). Each frame is stamped CONCEPT, scrolls inside its own strip on phones, and enlarges in a native dialog that repeats the concept note. Captions are our own and only describe the panel.
+- **Gallery, "The Scrap-Forge garage":** a buyer's guide to the fortress buggies: three chassis (Light Interceptor, Standard Vanguard, Heavy Crawler), eight bolt-on parts by slot (front, roof turret, rear) and three more machines (Mekka Suit, Township Supply Truck, Aerial Support Craft). No stats: none are final. Placing the laser, flamethrower and tremor cannon in the roof turret is our reading of the art.
+- **World, Sunken Meridian:** "Who's who in Neo-Luxor", five townsfolk portraits with one of their own lines each (`data/towns/luxor.json`). `Ring.locals` is optional.
+- **Site-wide:** a footer line on every page says most of the art is concept art and the finished game will look different.
+- **NEWS.md:** a new "News Update & Development" bulletin at the repo root. Every push from now on adds an entry and uses the same bulletin style for the commit message.
+- **Pipeline:** `ENUK_ONLY=prefix,…` imports only matching manifest entries and keeps the rest of `assets.generated.json`, for when only part of the game folder is to hand.
+- **Left out on purpose:** the rest of the Prologue, the interludes, the Chapter II vault and summit beats, the Gyver Sentinel, Kael-Tora's throne room, Stonehaven's standoff, the Moving Boulder, everything after the Chapter IV arrival, the boss and siege-enemy sheets, the lore murals, and two Neo-Luxor locals whose lines touch the plot.
+- **Tests:** new `devdiary.spec.ts` (panel count and stamps, dialog, garage counts and no stats, five locals, footer notice, no sideways scroll); the alt audit lists the storyboard thumbnails and part icons as named beside the image. Result: 98 passed, 8 skipped by design (desktop + phone).
+
 ## Batch 8.1 — New game art: Meridian towns, side quests, bounty board (2026-12-13)
 
 New art from the game (DEC-124: the Meridian pixel towns and the side-quest set). Spoiler policy unchanged: every new entry is labelled "None" in the manifest, nothing past Chapter IV.

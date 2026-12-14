@@ -50,6 +50,15 @@ export interface Ring {
   places: Place[];
   /** Optional bounty board under the places (Heartlands: The Hunt, Chapter III). */
   bounties?: Bounty[];
+  /** Batch 8.2: a few townsfolk with one of their own lines (data/towns/luxor.json `npcs`). */
+  locals?: Local[];
+}
+
+export interface Local {
+  id: string; // asset id
+  name: string;
+  title: string;
+  line: string;
 }
 
 export const RINGS: Ring[] = [
@@ -155,6 +164,33 @@ export const RINGS: Ring[] = [
     element: "fire",
     weather: ["sand"],
     heat: true,
+    locals: [
+      {
+        id: "local-zahra",
+        name: "Zahra",
+        title: "Grand Bazaar Arms",
+        line: "Sunforged steel — quenched in oasis water under a noon sky. The desert's finest.",
+      },
+      {
+        id: "local-faisal",
+        name: "Faisal the Magnificent",
+        title: "Oasis Emporium",
+        line: "For you? Fair price. For the arena crowd? Magnificent price.",
+      },
+      { id: "local-rashid", name: "Rashid", title: "Arcade Host", line: "Gold stays gold; tokens are for fun." },
+      {
+        id: "local-kip",
+        name: "Kip",
+        title: "Neo-Luxor local",
+        line: "I won forty tokens on the dune racer! Then I lost forty-one.",
+      },
+      {
+        id: "local-idris",
+        name: "Nomad Idris",
+        title: "Caravan Guide",
+        line: "Drink before you're thirsty and never trust a mirage.",
+      },
+    ],
     scene: ["luxor-far", "luxor-mid", "luxor-fg"],
     intro:
       "The innermost ring is sand melted into glass. Buggies outrun the storms, salvagers pick over fallen giants, and the lights of a domed city glow all night.",

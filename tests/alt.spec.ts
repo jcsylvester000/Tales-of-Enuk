@@ -12,6 +12,8 @@ const DECORATIVE = [
   "bestiary%2F", // silhouettes ("? ? ?") and ad art; revealed cards carry the name
   "vehicles%2F", // ad art beside the ad copy
   "title-bg", // title gate backdrop behind the logo
+  "storyboard%2F", // thumbnails inside a button named after the panel, caption printed below (Batch 8.2)
+  "garage%2Fparts%2F", // buggy parts with the part name printed underneath (Batch 8.2)
 ];
 
 const ROUTES = [

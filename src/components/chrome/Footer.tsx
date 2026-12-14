@@ -41,6 +41,9 @@ export function Footer() {
           ENUK – Tales of Luna is a single-player HD-2D fantasy RPG. {ISSUE.magazine} is a fictional magazine made for
           this site; it is not affiliated with any real publication.
         </p>
+        <p data-concept-note>
+          Most of the art on this site is concept art and work in progress. The finished game will look different.
+        </p>
         <p>© 2026 The Enuk studio. All characters, art and names belong to their owners.</p>
       </div>
     </footer>

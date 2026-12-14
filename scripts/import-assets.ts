@@ -156,7 +156,11 @@ async function run() {
   const results: Output[] = [];
   const failures: string[] = [];
 
+  // ENUK_ONLY=prefix1,prefix2 imports just the matching entries and keeps the rest of
+  // assets.generated.json as it is (handy when only part of the game folder is available).
+  const only = (process.env.ENUK_ONLY ?? "").split(",").map((x) => x.trim()).filter(Boolean);
   for (const e of manifest.entries) {
+    if (only.length && !only.some((p) => e.id.startsWith(p))) continue;
     if (!cleared(e.spoiler)) {
       failures.push(`${e.id}: spoiler label "${e.spoiler}" is not cleared; skipped`);
       continue;
@@ -303,8 +307,14 @@ async function run() {
     process.stdout.write(".");
   }
 
-  const map = Object.fromEntries(results.map((r) => [r.id, r]));
-  fs.writeFileSync(path.join(ROOT, "src", "content", "assets.generated.json"), JSON.stringify(map, null, 2) + "\n");
+  const genPath = path.join(ROOT, "src", "content", "assets.generated.json");
+  const fresh = Object.fromEntries(results.map((r) => [r.id, r]));
+  const old: Record<string, Output> = only.length && fs.existsSync(genPath) ? JSON.parse(fs.readFileSync(genPath, "utf8")) : {};
+  // keep manifest order; a partial run overlays its fresh entries on the previous file
+  const map = Object.fromEntries(
+    manifest.entries.filter((e) => fresh[e.id] || old[e.id]).map((e) => [e.id, fresh[e.id] ?? old[e.id]]),
+  );
+  fs.writeFileSync(genPath, JSON.stringify(map, null, 2) + "\n");
   console.log(`\n${results.length} assets written to public/assets.`);
   if (failures.length) {
     console.error(`${failures.length} problem(s):\n - ` + failures.join("\n - "));

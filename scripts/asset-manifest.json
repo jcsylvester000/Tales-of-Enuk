@@ -1276,6 +1276,339 @@
       "spoiler": "None (Ch3 bounty poster, no names on the art)",
       "use": "World: Heartlands bounty board",
       "maxWidth": 360
+    },
+    {
+      "id": "sb-p-s05-c",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Main Story/sb_p_s05_c.png.png",
+      "kind": "image",
+      "out": "storyboard/p-s05-c",
+      "spoiler": "None (storyboard concept, Prologue; checked against the policy 2026-12-14: no reveals, no late bosses)",
+      "use": "Gallery: storyboard strip",
+      "maxWidth": 1280
+    },
+    {
+      "id": "sb-c2-s01-a",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Main Story/sb_c2_s01_a.png.png",
+      "kind": "image",
+      "out": "storyboard/c2-s01-a",
+      "spoiler": "None (storyboard concept, Ch2; checked against the policy 2026-12-14: no reveals, no late bosses)",
+      "use": "Gallery: storyboard strip",
+      "maxWidth": 1280
+    },
+    {
+      "id": "sb-c2-s01-b",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Main Story/sb_c2_s01_b.png.png",
+      "kind": "image",
+      "out": "storyboard/c2-s01-b",
+      "spoiler": "None (storyboard concept, Ch2; checked against the policy 2026-12-14: no reveals, no late bosses)",
+      "use": "Gallery: storyboard strip",
+      "maxWidth": 1280
+    },
+    {
+      "id": "sb-c2-s01-c",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Main Story/sb_c2_s01_c.png.png",
+      "kind": "image",
+      "out": "storyboard/c2-s01-c",
+      "spoiler": "None (storyboard concept, Ch2; checked against the policy 2026-12-14: no reveals, no late bosses)",
+      "use": "Gallery: storyboard strip",
+      "maxWidth": 1280
+    },
+    {
+      "id": "sb-c2-s02-b",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Main Story/sb_c2_s02_b.png.png",
+      "kind": "image",
+      "out": "storyboard/c2-s02-b",
+      "spoiler": "None (storyboard concept, Ch2; checked against the policy 2026-12-14: no reveals, no late bosses)",
+      "use": "Gallery: storyboard strip",
+      "maxWidth": 1280
+    },
+    {
+      "id": "sb-c2-s02-d",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Main Story/sb_c2_s02_d.png.png",
+      "kind": "image",
+      "out": "storyboard/c2-s02-d",
+      "spoiler": "None (storyboard concept, Ch2; checked against the policy 2026-12-14: no reveals, no late bosses)",
+      "use": "Gallery: storyboard strip",
+      "maxWidth": 1280
+    },
+    {
+      "id": "sb-c2-s03-a",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Main Story/sb_c2_s03_a.png.png",
+      "kind": "image",
+      "out": "storyboard/c2-s03-a",
+      "spoiler": "None (storyboard concept, Ch2; checked against the policy 2026-12-14: no reveals, no late bosses)",
+      "use": "Gallery: storyboard strip",
+      "maxWidth": 1280
+    },
+    {
+      "id": "sb-c2-s03-c",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Main Story/sb_c2_s03_c.png.png",
+      "kind": "image",
+      "out": "storyboard/c2-s03-c",
+      "spoiler": "None (storyboard concept, Ch2; checked against the policy 2026-12-14: no reveals, no late bosses)",
+      "use": "Gallery: storyboard strip",
+      "maxWidth": 1280
+    },
+    {
+      "id": "sb-c2-s04-a",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Main Story/sb_c2_s04_a.png.png",
+      "kind": "image",
+      "out": "storyboard/c2-s04-a",
+      "spoiler": "None (storyboard concept, Ch2; checked against the policy 2026-12-14: no reveals, no late bosses)",
+      "use": "Gallery: storyboard strip",
+      "maxWidth": 1280
+    },
+    {
+      "id": "sb-c2-s06-a",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Main Story/sb_c2_s06_a.png.png",
+      "kind": "image",
+      "out": "storyboard/c2-s06-a",
+      "spoiler": "None (storyboard concept, Ch2; checked against the policy 2026-12-14: no reveals, no late bosses)",
+      "use": "Gallery: storyboard strip",
+      "maxWidth": 1280
+    },
+    {
+      "id": "sb-c2-s06-c",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Main Story/sb_c2_s06_c.png.png",
+      "kind": "image",
+      "out": "storyboard/c2-s06-c",
+      "spoiler": "None (storyboard concept, Ch2; checked against the policy 2026-12-14: no reveals, no late bosses)",
+      "use": "Gallery: storyboard strip",
+      "maxWidth": 1280
+    },
+    {
+      "id": "sb-c3-s01-a",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Main Story/sb_c3_s01_a.png.png",
+      "kind": "image",
+      "out": "storyboard/c3-s01-a",
+      "spoiler": "None (storyboard concept, Ch3; checked against the policy 2026-12-14: no reveals, no late bosses)",
+      "use": "Gallery: storyboard strip",
+      "maxWidth": 1280
+    },
+    {
+      "id": "sb-c3-s02-a",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Main Story/sb_c3_s02_a.png.png",
+      "kind": "image",
+      "out": "storyboard/c3-s02-a",
+      "spoiler": "None (storyboard concept, Ch3; checked against the policy 2026-12-14: no reveals, no late bosses)",
+      "use": "Gallery: storyboard strip",
+      "maxWidth": 1280
+    },
+    {
+      "id": "sb-c3-s02-c",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Main Story/sb_c3_s02_c.png.png",
+      "kind": "image",
+      "out": "storyboard/c3-s02-c",
+      "spoiler": "None (storyboard concept, Ch3; checked against the policy 2026-12-14: no reveals, no late bosses)",
+      "use": "Gallery: storyboard strip",
+      "maxWidth": 1280
+    },
+    {
+      "id": "sb-c3-s02-d",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Main Story/sb_c3_s02_d.png.png",
+      "kind": "image",
+      "out": "storyboard/c3-s02-d",
+      "spoiler": "None (storyboard concept, Ch3; checked against the policy 2026-12-14: no reveals, no late bosses)",
+      "use": "Gallery: storyboard strip",
+      "maxWidth": 1280
+    },
+    {
+      "id": "sb-c3-s06-a",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Main Story/sb_c3_s06_a.png.png",
+      "kind": "image",
+      "out": "storyboard/c3-s06-a",
+      "spoiler": "None (storyboard concept, Ch3; checked against the policy 2026-12-14: no reveals, no late bosses)",
+      "use": "Gallery: storyboard strip",
+      "maxWidth": 1280
+    },
+    {
+      "id": "sb-c4-s02-a",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Main Story/sb_c4_s02_a.png.png",
+      "kind": "image",
+      "out": "storyboard/c4-s02-a",
+      "spoiler": "None (storyboard concept, Ch4; checked against the policy 2026-12-14: no reveals, no late bosses)",
+      "use": "Gallery: storyboard strip",
+      "maxWidth": 1280
+    },
+    {
+      "id": "sb-c4-s02-b",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Main Story/sb_c4_s02_b.png.png",
+      "kind": "image",
+      "out": "storyboard/c4-s02-b",
+      "spoiler": "None (storyboard concept, Ch4; checked against the policy 2026-12-14: no reveals, no late bosses)",
+      "use": "Gallery: storyboard strip",
+      "maxWidth": 1280
+    },
+    {
+      "id": "local-zahra",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/neoluxor__zahra.png",
+      "kind": "image",
+      "out": "world/locals/zahra",
+      "spoiler": "None (Neo-Luxor townsfolk bust)",
+      "use": "World: Meridian locals",
+      "maxWidth": 320
+    },
+    {
+      "id": "local-faisal",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/neoluxor__faisal.png",
+      "kind": "image",
+      "out": "world/locals/faisal",
+      "spoiler": "None (Neo-Luxor townsfolk bust)",
+      "use": "World: Meridian locals",
+      "maxWidth": 320
+    },
+    {
+      "id": "local-rashid",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/neoluxor__rashid.png",
+      "kind": "image",
+      "out": "world/locals/rashid",
+      "spoiler": "None (Neo-Luxor townsfolk bust)",
+      "use": "World: Meridian locals",
+      "maxWidth": 320
+    },
+    {
+      "id": "local-kip",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/neoluxor__kip.png",
+      "kind": "image",
+      "out": "world/locals/kip",
+      "spoiler": "None (Neo-Luxor townsfolk bust)",
+      "use": "World: Meridian locals",
+      "maxWidth": 320
+    },
+    {
+      "id": "local-idris",
+      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/neoluxor__idris.png",
+      "kind": "image",
+      "out": "world/locals/idris",
+      "spoiler": "None (Neo-Luxor townsfolk bust)",
+      "use": "World: Meridian locals",
+      "maxWidth": 320
+    },
+    {
+      "id": "garage-vanguard",
+      "src": "5 - Final Application/Enuk - Tales/art/vehicles/veh_buggy_standard_vanguard_showcase.png",
+      "kind": "image",
+      "out": "garage/vanguard",
+      "spoiler": "None (vehicle concept)",
+      "use": "Gallery: Scrap-Forge garage",
+      "maxWidth": 640
+    },
+    {
+      "id": "garage-interceptor",
+      "src": "5 - Final Application/Enuk - Tales/art/vehicles/veh_buggy_light_interceptor_showcase.png",
+      "kind": "image",
+      "out": "garage/interceptor",
+      "spoiler": "None (vehicle concept)",
+      "use": "Gallery: Scrap-Forge garage",
+      "maxWidth": 640
+    },
+    {
+      "id": "garage-crawler",
+      "src": "5 - Final Application/Enuk - Tales/art/vehicles/veh_buggy_heavy_crawler_showcase.png",
+      "kind": "image",
+      "out": "garage/crawler",
+      "spoiler": "None (vehicle concept)",
+      "use": "Gallery: Scrap-Forge garage",
+      "maxWidth": 640
+    },
+    {
+      "id": "garage-mekka",
+      "src": "5 - Final Application/Enuk - Tales/art/vehicles/veh_mekka_suit_showcase.png",
+      "kind": "image",
+      "out": "garage/mekka",
+      "spoiler": "None (vehicle concept)",
+      "use": "Gallery: Scrap-Forge garage",
+      "maxWidth": 640
+    },
+    {
+      "id": "garage-aerial",
+      "src": "5 - Final Application/Enuk - Tales/art/vehicles/veh_aerial_support_craft.png",
+      "kind": "image",
+      "out": "garage/aerial",
+      "spoiler": "None (vehicle concept)",
+      "use": "Gallery: Scrap-Forge garage",
+      "maxWidth": 640
+    },
+    {
+      "id": "garage-convoy",
+      "src": "5 - Final Application/Enuk - Tales/art/vehicles/veh_convoy_truck_battle.png",
+      "kind": "image",
+      "out": "garage/convoy",
+      "spoiler": "None (vehicle concept)",
+      "use": "Gallery: Scrap-Forge garage",
+      "maxWidth": 640
+    },
+    {
+      "id": "part-aether-laser",
+      "src": "5 - Final Application/Enuk - Tales/art/vehicles/veh_part_aether_laser.png",
+      "kind": "image",
+      "out": "garage/parts/aether-laser",
+      "spoiler": "None (buggy part concept)",
+      "use": "Gallery: Scrap-Forge garage",
+      "maxWidth": 280
+    },
+    {
+      "id": "part-flamethrower",
+      "src": "5 - Final Application/Enuk - Tales/art/vehicles/veh_part_flamethrower.png",
+      "kind": "image",
+      "out": "garage/parts/flamethrower",
+      "spoiler": "None (buggy part concept)",
+      "use": "Gallery: Scrap-Forge garage",
+      "maxWidth": 280
+    },
+    {
+      "id": "part-tremor-cannon",
+      "src": "5 - Final Application/Enuk - Tales/art/vehicles/veh_part_tremor_cannon.png",
+      "kind": "image",
+      "out": "garage/parts/tremor-cannon",
+      "spoiler": "None (buggy part concept)",
+      "use": "Gallery: Scrap-Forge garage",
+      "maxWidth": 280
+    },
+    {
+      "id": "part-kinetic-ram",
+      "src": "5 - Final Application/Enuk - Tales/art/vehicles/veh_part_kinetic_ram.png",
+      "kind": "image",
+      "out": "garage/parts/kinetic-ram",
+      "spoiler": "None (buggy part concept)",
+      "use": "Gallery: Scrap-Forge garage",
+      "maxWidth": 280
+    },
+    {
+      "id": "part-harpoon-cable",
+      "src": "5 - Final Application/Enuk - Tales/art/vehicles/veh_part_harpoon_cable.png",
+      "kind": "image",
+      "out": "garage/parts/harpoon-cable",
+      "spoiler": "None (buggy part concept)",
+      "use": "Gallery: Scrap-Forge garage",
+      "maxWidth": 280
+    },
+    {
+      "id": "part-sand-plow",
+      "src": "5 - Final Application/Enuk - Tales/art/vehicles/veh_part_sand_plow.png",
+      "kind": "image",
+      "out": "garage/parts/sand-plow",
+      "spoiler": "None (buggy part concept)",
+      "use": "Gallery: Scrap-Forge garage",
+      "maxWidth": 280
+    },
+    {
+      "id": "part-cargo-crates",
+      "src": "5 - Final Application/Enuk - Tales/art/vehicles/veh_part_cargo_crates.png",
+      "kind": "image",
+      "out": "garage/parts/cargo-crates",
+      "spoiler": "None (buggy part concept)",
+      "use": "Gallery: Scrap-Forge garage",
+      "maxWidth": 280
+    },
+    {
+      "id": "part-telemetry-beacon",
+      "src": "5 - Final Application/Enuk - Tales/art/vehicles/veh_part_telemetry_beacon.png",
+      "kind": "image",
+      "out": "garage/parts/telemetry-beacon",
+      "spoiler": "None (buggy part concept)",
+      "use": "Gallery: Scrap-Forge garage",
+      "maxWidth": 280
     }
   ]
 }

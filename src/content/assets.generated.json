@@ -873,5 +873,227 @@
     "src": "/assets/world/bounties/verdant-drake.webp",
     "width": 360,
     "height": 480
+  },
+  "sb-p-s05-c": {
+    "id": "sb-p-s05-c",
+    "src": "/assets/storyboard/p-s05-c.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "sb-c2-s01-a": {
+    "id": "sb-c2-s01-a",
+    "src": "/assets/storyboard/c2-s01-a.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "sb-c2-s01-b": {
+    "id": "sb-c2-s01-b",
+    "src": "/assets/storyboard/c2-s01-b.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "sb-c2-s01-c": {
+    "id": "sb-c2-s01-c",
+    "src": "/assets/storyboard/c2-s01-c.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "sb-c2-s02-b": {
+    "id": "sb-c2-s02-b",
+    "src": "/assets/storyboard/c2-s02-b.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "sb-c2-s02-d": {
+    "id": "sb-c2-s02-d",
+    "src": "/assets/storyboard/c2-s02-d.webp",
+    "width": 1280,
+    "height": 721
+  },
+  "sb-c2-s03-a": {
+    "id": "sb-c2-s03-a",
+    "src": "/assets/storyboard/c2-s03-a.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "sb-c2-s03-c": {
+    "id": "sb-c2-s03-c",
+    "src": "/assets/storyboard/c2-s03-c.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "sb-c2-s04-a": {
+    "id": "sb-c2-s04-a",
+    "src": "/assets/storyboard/c2-s04-a.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "sb-c2-s06-a": {
+    "id": "sb-c2-s06-a",
+    "src": "/assets/storyboard/c2-s06-a.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "sb-c2-s06-c": {
+    "id": "sb-c2-s06-c",
+    "src": "/assets/storyboard/c2-s06-c.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "sb-c3-s01-a": {
+    "id": "sb-c3-s01-a",
+    "src": "/assets/storyboard/c3-s01-a.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "sb-c3-s02-a": {
+    "id": "sb-c3-s02-a",
+    "src": "/assets/storyboard/c3-s02-a.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "sb-c3-s02-c": {
+    "id": "sb-c3-s02-c",
+    "src": "/assets/storyboard/c3-s02-c.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "sb-c3-s02-d": {
+    "id": "sb-c3-s02-d",
+    "src": "/assets/storyboard/c3-s02-d.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "sb-c3-s06-a": {
+    "id": "sb-c3-s06-a",
+    "src": "/assets/storyboard/c3-s06-a.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "sb-c4-s02-a": {
+    "id": "sb-c4-s02-a",
+    "src": "/assets/storyboard/c4-s02-a.webp",
+    "width": 1280,
+    "height": 721
+  },
+  "sb-c4-s02-b": {
+    "id": "sb-c4-s02-b",
+    "src": "/assets/storyboard/c4-s02-b.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "local-zahra": {
+    "id": "local-zahra",
+    "src": "/assets/world/locals/zahra.webp",
+    "width": 320,
+    "height": 382
+  },
+  "local-faisal": {
+    "id": "local-faisal",
+    "src": "/assets/world/locals/faisal.webp",
+    "width": 320,
+    "height": 382
+  },
+  "local-rashid": {
+    "id": "local-rashid",
+    "src": "/assets/world/locals/rashid.webp",
+    "width": 320,
+    "height": 384
+  },
+  "local-kip": {
+    "id": "local-kip",
+    "src": "/assets/world/locals/kip.webp",
+    "width": 320,
+    "height": 381
+  },
+  "local-idris": {
+    "id": "local-idris",
+    "src": "/assets/world/locals/idris.webp",
+    "width": 320,
+    "height": 384
+  },
+  "garage-vanguard": {
+    "id": "garage-vanguard",
+    "src": "/assets/garage/vanguard.webp",
+    "width": 640,
+    "height": 476
+  },
+  "garage-interceptor": {
+    "id": "garage-interceptor",
+    "src": "/assets/garage/interceptor.webp",
+    "width": 640,
+    "height": 477
+  },
+  "garage-crawler": {
+    "id": "garage-crawler",
+    "src": "/assets/garage/crawler.webp",
+    "width": 640,
+    "height": 470
+  },
+  "garage-mekka": {
+    "id": "garage-mekka",
+    "src": "/assets/garage/mekka.webp",
+    "width": 578,
+    "height": 768
+  },
+  "garage-aerial": {
+    "id": "garage-aerial",
+    "src": "/assets/garage/aerial.webp",
+    "width": 640,
+    "height": 329
+  },
+  "garage-convoy": {
+    "id": "garage-convoy",
+    "src": "/assets/garage/convoy.webp",
+    "width": 640,
+    "height": 325
+  },
+  "part-aether-laser": {
+    "id": "part-aether-laser",
+    "src": "/assets/garage/parts/aether-laser.webp",
+    "width": 280,
+    "height": 204
+  },
+  "part-flamethrower": {
+    "id": "part-flamethrower",
+    "src": "/assets/garage/parts/flamethrower.webp",
+    "width": 280,
+    "height": 244
+  },
+  "part-tremor-cannon": {
+    "id": "part-tremor-cannon",
+    "src": "/assets/garage/parts/tremor-cannon.webp",
+    "width": 280,
+    "height": 243
+  },
+  "part-kinetic-ram": {
+    "id": "part-kinetic-ram",
+    "src": "/assets/garage/parts/kinetic-ram.webp",
+    "width": 280,
+    "height": 213
+  },
+  "part-harpoon-cable": {
+    "id": "part-harpoon-cable",
+    "src": "/assets/garage/parts/harpoon-cable.webp",
+    "width": 280,
+    "height": 229
+  },
+  "part-sand-plow": {
+    "id": "part-sand-plow",
+    "src": "/assets/garage/parts/sand-plow.webp",
+    "width": 280,
+    "height": 223
+  },
+  "part-cargo-crates": {
+    "id": "part-cargo-crates",
+    "src": "/assets/garage/parts/cargo-crates.webp",
+    "width": 280,
+    "height": 275
+  },
+  "part-telemetry-beacon": {
+    "id": "part-telemetry-beacon",
+    "src": "/assets/garage/parts/telemetry-beacon.webp",
+    "width": 280,
+    "height": 397
   }
 }
