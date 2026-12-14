@@ -52,7 +52,7 @@ src/styles/         tokens.css (brand palette and motion tokens), textures.css
 src/fonts/          self-hosted fonts (OFL)
 scripts/            asset manifest and import script
 tests/              Playwright smoke tests
-docs/               changelog, credits, motion register (docs/private/ is git-ignored)
+docs/               changelog, credits, motion register, QA record, deploy steps (docs/private/ is git-ignored)
 NEWS.md             "News Update & Development" bulletins, one per push
 ```
 

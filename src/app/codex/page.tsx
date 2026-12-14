@@ -3,12 +3,13 @@ import { PageTurn } from "@/components/chrome/PageTurn";
 import { PageHead } from "@/components/magazine/PageHead";
 import { CodexGame } from "@/components/codex/CodexGame";
 import { PowerTip } from "@/components/magazine/PowerTip";
-import { SECTIONS } from "@/content/site";
+import { sectionByHref } from "@/content/site";
 import styles from "../pages.module.css";
 
-const section = SECTIONS[6];
+const section = sectionByHref("/codex");
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/codex" },
   title: section.title,
   description: "Talen is the written language of Enuk's old builders. Match eight glyphs to their meanings.",
 };

@@ -82,7 +82,7 @@
   background: var(--el-earth);
 }
 .vu i:nth-child(n + 8)[data-on="y"] {
-  background: var(--ember);
+  background: var(--ember-deep);
 }
 .keys {
   display: flex;

@@ -50,6 +50,7 @@
   max-width: 1180px;
   margin: 0 auto;
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* QA-05: wide tables scroll in their own box on 320 px phones */
   gap: var(--space-4);
 }
 .num {

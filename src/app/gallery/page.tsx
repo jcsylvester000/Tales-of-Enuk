@@ -9,14 +9,20 @@ import { Sticker } from "@/components/magazine/Sticker";
 import { STORYBOARD } from "@/content/storyboard";
 import { adById } from "@/content/ads";
 import { GALLERY } from "@/content/gallery";
-import { SECTIONS } from "@/content/site";
+import { sectionByHref } from "@/content/site";
 import styles from "../pages.module.css";
 
 const PANELS = STORYBOARD.reduce((n, act) => n + act.panels.length, 0);
 
-const section = SECTIONS[5];
+const section = sectionByHref("/gallery");
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/gallery" },
+  openGraph: {
+    images: [
+      { url: "/assets/og/gallery.jpg", width: 1200, height: 630, alt: "Storyboard concept: Frostfell Post at dusk" },
+    ],
+  },
   title: section.title,
   description: `${GALLERY.length} fold-out posters, wallpapers and side-quest cards from ENUK – Tales of Luna, free to download, plus storyboard panels and the Scrap-Forge garage.`,
 };

@@ -1,0 +1,297 @@
+.h3 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1;
+}
+.rules {
+  margin: 0 0 var(--space-4);
+  padding-left: 1.2em;
+  display: grid;
+  gap: 6px;
+  max-width: 60ch;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+/* Quest board: cork with pinned cards */
+.board {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-5);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+  background: radial-gradient(circle at 30% 20%, var(--brass), var(--parchment-edge) 60%, var(--brass));
+  border: 4px solid var(--black);
+  box-shadow: 6px 6px 0 var(--black);
+}
+.quest {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: var(--space-3) var(--space-3) var(--space-4);
+  color: var(--night);
+  background: var(--parchment);
+  border: 2px solid var(--night);
+  box-shadow: 4px 4px 0 rgb(0 0 0 / 0.35);
+  transform: rotate(var(--tilt));
+}
+.quest p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.pin {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: var(--ember-deep);
+  border: 2px solid var(--black);
+}
+.questArt {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+  overflow: hidden;
+}
+.questArt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+:is(.quest)[data-quest="q-journal-scrap"] .questArt img {
+  object-fit: contain;
+  padding: 6px;
+}
+.where {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  line-height: 1.6;
+}
+.questName {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* Arcade */
+.arcade {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-6);
+  align-items: center;
+  margin-bottom: var(--space-6);
+}
+.hall {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  font-size: 13px;
+  color: var(--slate);
+}
+.hall img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(6px 6px 0 rgb(0 0 0 / 0.25));
+}
+.prizes {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-4);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-4);
+  background: var(--night);
+  border: 4px solid var(--black);
+  box-shadow: 6px 6px 0 var(--brass);
+}
+.prize {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  justify-items: center;
+  text-align: center;
+  padding: var(--space-3);
+  color: var(--text-on-night);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.06), transparent);
+  border: 2px solid var(--brass);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.prize img {
+  width: 100%;
+  max-width: 130px;
+  height: auto;
+  transition: transform var(--dur-fast) steps(3);
+}
+.prize:hover img {
+  transform: translateY(-4px) rotate(-3deg);
+}
+.prize strong {
+  color: var(--gold);
+  font-size: 15px;
+}
+
+/* Vaults */
+.vaultIntro {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+.card {
+  margin: 0;
+}
+.card img {
+  width: 100%;
+  height: auto;
+  border: 3px solid var(--black);
+  box-shadow: 6px 6px 0 var(--black);
+}
+.tiers {
+  list-style: none;
+  margin: var(--space-5) 0 var(--space-6);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+.tiers li {
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+}
+.tiers img {
+  width: 100%;
+  height: auto;
+  border: 3px solid var(--black);
+}
+.tiers strong {
+  color: var(--gold);
+  font-size: 18px;
+}
+.floor {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--glow-hot);
+}
+.pieces {
+  list-style: none;
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+.pieces li {
+  display: grid;
+  grid-template-rows: 110px auto auto;
+  align-content: start;
+  justify-items: center;
+  text-align: center;
+  gap: 2px;
+  font-size: 14px;
+}
+.pieces img {
+  width: 100%;
+  max-width: 120px;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+.pieces strong {
+  color: var(--gold);
+}
+.try {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: var(--space-6);
+  align-items: start;
+  padding: var(--space-5);
+  border: 3px dashed var(--gold);
+}
+.try p {
+  margin: 0 0 var(--space-4);
+  line-height: 1.45;
+}
+
+/* Hunt */
+.hunt {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--space-6);
+  align-items: center;
+}
+.trophies {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+.trophies li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: var(--space-3);
+  background: var(--parchment);
+  border: 3px solid var(--night);
+  box-shadow: 4px 4px 0 var(--brass);
+}
+.trophies img {
+  width: 100%;
+  height: auto;
+}
+
+/* Sieges */
+.siege {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-6);
+  align-items: center;
+}
+.siege figure {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-on-night-muted);
+}
+.siege img {
+  width: 100%;
+  height: auto;
+  border: 3px solid var(--black);
+  box-shadow: 6px 6px 0 var(--ember-deep);
+}
+
+:global(:root[data-motion="reduced"]) .quest {
+  transform: none;
+}
+@media (max-width: 900px) {
+  .board,
+  .tiers {
+    grid-template-columns: 1fr;
+  }
+  .pieces {
+    grid-template-columns: 1fr 1fr;
+  }
+  .arcade,
+  .vaultIntro,
+  .try,
+  .hunt,
+  .siege {
+    grid-template-columns: 1fr;
+  }
+}

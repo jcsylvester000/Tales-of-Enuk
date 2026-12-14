@@ -25,6 +25,7 @@ export function Cover() {
         alt="Cover art: the seven heroes stand together on a neon-lit plaza in Neo-Luxor at sunset."
         fill
         priority
+        quality={60}
         sizes="100vw"
         className={styles.art}
       />
@@ -55,7 +56,7 @@ export function Cover() {
             width={logo.width}
             height={logo.height}
             priority
-            sizes="(max-width: 760px) 80vw, 520px"
+            sizes="(max-width: 760px) 86vw, 640px" // QA-03: matches the title gate logo
             className={styles.logo}
           />
           <p className={styles.tagline}>A world of golden light, and the shadow that pays for it.</p>

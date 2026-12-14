@@ -5,12 +5,13 @@ import { RegionPanels } from "@/components/world/RegionPanels";
 import { GuideSpread } from "@/components/world/GuideSpread";
 import { Sticker } from "@/components/magazine/Sticker";
 import { RINGS } from "@/content/regions";
-import { SECTIONS } from "@/content/site";
+import { sectionByHref } from "@/content/site";
 import styles from "./world.module.css";
 
-const section = SECTIONS[1];
+const section = sectionByHref("/world");
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/world" },
   title: section.title,
   description: `${section.blurb} An atlas of the three rings, ${RINGS.reduce((n, r) => n + r.places.length, 0)} places, and a strategy-guide map of Frostfell Rim.`,
   openGraph: { images: [{ url: "/assets/og/world.jpg", width: 1200, height: 630, alt: "The world of Enuk" }] },

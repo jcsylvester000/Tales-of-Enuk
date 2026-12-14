@@ -47,6 +47,10 @@
   gap: 8px;
   align-content: start;
 }
+.thumb {
+  position: relative;
+  overflow: hidden;
+}
 .open {
   position: relative;
   display: block;
@@ -71,6 +75,7 @@
   outline-offset: 2px;
 }
 .stamp {
+  pointer-events: none;
   position: absolute;
   top: 8px;
   right: -26px;
@@ -85,6 +90,7 @@
   box-shadow: 0 2px 0 rgb(0 0 0 / 0.4);
 }
 .no {
+  pointer-events: none;
   position: absolute;
   left: 6px;
   bottom: 6px;

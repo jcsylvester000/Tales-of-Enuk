@@ -532,21 +532,9 @@
     "width": 640,
     "height": 670
   },
-  "enemy-corrupted-ice-bat": {
-    "id": "enemy-corrupted-ice-bat",
-    "src": "/assets/bestiary/corrupted-ice-bat.webp",
-    "width": 420,
-    "height": 290
-  },
   "enemy-frost-bite-crawler": {
     "id": "enemy-frost-bite-crawler",
     "src": "/assets/bestiary/frost-bite-crawler.webp",
-    "width": 768,
-    "height": 512
-  },
-  "enemy-frozen-nipper": {
-    "id": "enemy-frozen-nipper",
-    "src": "/assets/bestiary/frozen-nipper.webp",
     "width": 768,
     "height": 512
   },
@@ -567,18 +555,6 @@
     "src": "/assets/bestiary/rime-gnasher.webp",
     "width": 640,
     "height": 427
-  },
-  "enemy-sleet-wraith": {
-    "id": "enemy-sleet-wraith",
-    "src": "/assets/bestiary/sleet-wraith.webp",
-    "width": 768,
-    "height": 512
-  },
-  "enemy-snow-revenant": {
-    "id": "enemy-snow-revenant",
-    "src": "/assets/bestiary/snow-revenant.webp",
-    "width": 768,
-    "height": 875
   },
   "enemy-frost-bitten-wendigo": {
     "id": "enemy-frost-bitten-wendigo",
@@ -1095,5 +1071,149 @@
     "src": "/assets/garage/parts/telemetry-beacon.webp",
     "width": 280,
     "height": 397
+  },
+  "q-ancient-dungeons-card": {
+    "id": "q-ancient-dungeons-card",
+    "src": "/assets/quests/ancient-dungeons-card.webp",
+    "width": 900,
+    "height": 507
+  },
+  "q-tier-antechamber": {
+    "id": "q-tier-antechamber",
+    "src": "/assets/quests/tier-antechamber.webp",
+    "width": 720,
+    "height": 405
+  },
+  "q-tier-aqueducts": {
+    "id": "q-tier-aqueducts",
+    "src": "/assets/quests/tier-aqueducts.webp",
+    "width": 720,
+    "height": 405
+  },
+  "q-tier-vault-core": {
+    "id": "q-tier-vault-core",
+    "src": "/assets/quests/tier-vault-core.webp",
+    "width": 720,
+    "height": 405
+  },
+  "q-pz-brass-prism": {
+    "id": "q-pz-brass-prism",
+    "src": "/assets/quests/puzzle/brass-prism.webp",
+    "width": 360,
+    "height": 351
+  },
+  "q-pz-solar-emitter": {
+    "id": "q-pz-solar-emitter",
+    "src": "/assets/quests/puzzle/solar-emitter.webp",
+    "width": 360,
+    "height": 388
+  },
+  "q-pz-laser-gate": {
+    "id": "q-pz-laser-gate",
+    "src": "/assets/quests/puzzle/laser-gate.webp",
+    "width": 360,
+    "height": 342
+  },
+  "q-pz-door-sealed": {
+    "id": "q-pz-door-sealed",
+    "src": "/assets/quests/puzzle/door-sealed.webp",
+    "width": 360,
+    "height": 327
+  },
+  "q-pz-relic-chest": {
+    "id": "q-pz-relic-chest",
+    "src": "/assets/quests/puzzle/relic-chest.webp",
+    "width": 360,
+    "height": 321
+  },
+  "q-pz-glass-dome": {
+    "id": "q-pz-glass-dome",
+    "src": "/assets/quests/puzzle/glass-dome.webp",
+    "width": 360,
+    "height": 233
+  },
+  "q-prize-dune-racer-trophy": {
+    "id": "q-prize-dune-racer-trophy",
+    "src": "/assets/quests/prizes/dune-racer-trophy.webp",
+    "width": 320,
+    "height": 320
+  },
+  "q-prize-mini-arcade-cabinet": {
+    "id": "q-prize-mini-arcade-cabinet",
+    "src": "/assets/quests/prizes/mini-arcade-cabinet.webp",
+    "width": 320,
+    "height": 320
+  },
+  "q-prize-arena-champion-banner": {
+    "id": "q-prize-arena-champion-banner",
+    "src": "/assets/quests/prizes/arena-champion-banner.webp",
+    "width": 320,
+    "height": 320
+  },
+  "q-prize-neon-sun-lantern": {
+    "id": "q-prize-neon-sun-lantern",
+    "src": "/assets/quests/prizes/neon-sun-lantern.webp",
+    "width": 320,
+    "height": 320
+  },
+  "q-prize-golden-palm-fountain": {
+    "id": "q-prize-golden-palm-fountain",
+    "src": "/assets/quests/prizes/golden-palm-fountain.webp",
+    "width": 320,
+    "height": 320
+  },
+  "q-prize-oasis-statue": {
+    "id": "q-prize-oasis-statue",
+    "src": "/assets/quests/prizes/oasis-statue.webp",
+    "width": 320,
+    "height": 320
+  },
+  "q-prize-sun-disc-clock": {
+    "id": "q-prize-sun-disc-clock",
+    "src": "/assets/quests/prizes/sun-disc-clock.webp",
+    "width": 320,
+    "height": 320
+  },
+  "q-arcade-hall": {
+    "id": "q-arcade-hall",
+    "src": "/assets/quests/arcade-hall.webp",
+    "width": 512,
+    "height": 323
+  },
+  "q-hunt-hide": {
+    "id": "q-hunt-hide",
+    "src": "/assets/quests/hunt-hide.webp",
+    "width": 280,
+    "height": 280
+  },
+  "q-hunt-core": {
+    "id": "q-hunt-core",
+    "src": "/assets/quests/hunt-core.webp",
+    "width": 280,
+    "height": 280
+  },
+  "q-journal-scrap": {
+    "id": "q-journal-scrap",
+    "src": "/assets/quests/journal-scrap.webp",
+    "width": 280,
+    "height": 280
+  },
+  "q-data-slate": {
+    "id": "q-data-slate",
+    "src": "/assets/quests/data-slate.webp",
+    "width": 280,
+    "height": 280
+  },
+  "og-quests": {
+    "id": "og-quests",
+    "src": "/assets/og/quests.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "og-gallery": {
+    "id": "og-gallery",
+    "src": "/assets/og/gallery.jpg",
+    "width": 1200,
+    "height": 630
   }
 }

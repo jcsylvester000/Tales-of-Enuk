@@ -4,10 +4,9 @@
  * art/incoming/Story Board Art - 12-13-2026/Main Story). Every panel is CONCEPT art: the finished
  * scenes in the game will look different.
  *
- * Spoiler check (2026-12-14, plan §5): only scene-setting and recruitment panels. Left out: the
- * Prologue's Wardens and vault, anything about the Clock, the Iron Vault and what happens there, the
- * Herald, the interludes, the empty seat in Kael-Tora, the Stonehaven standoff, the Moving Boulder gag,
- * Captain Ilwen, the Dead Lift, and every boss after the Glacial Fissure.
+ * Spoiler check (2026-12-14, plan §5): only scene-setting and recruitment panels, nothing past the Chapter IV
+ * arrival and no boss after the Glacial Fissure. Which panels were held back, and why, is in the studio's
+ * private session log (not in this public repo).
  * Captions are written for the site and claim no story beat beyond the panel itself.
  */
 export interface Panel {

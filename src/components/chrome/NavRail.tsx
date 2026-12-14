@@ -37,8 +37,16 @@ export function NavRail() {
                     className={styles.tab}
                     aria-current={active ? "page" : undefined}
                     transitionTypes={[i >= currentIndex ? "page-forward" : "page-back"]}
+                    aria-label={s.short ? s.label : undefined}
                   >
-                    {s.label}
+                    {s.short ? (
+                      <>
+                        <span className={styles.long}>{s.label}</span>
+                        <span className={styles.short}>{s.short}</span>
+                      </>
+                    ) : (
+                      s.label
+                    )}
                   </Link>
                 </li>
               );

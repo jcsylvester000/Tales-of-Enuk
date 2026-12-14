@@ -81,6 +81,7 @@ export function TitleGate() {
           width={logo.width}
           height={logo.height}
           priority
+          sizes="(max-width: 760px) 86vw, 640px" // QA-03: same as the cover logo, so one file serves both
           className={styles.logo}
         />
         <button ref={startRef} type="button" className={styles.press} onClick={start}>

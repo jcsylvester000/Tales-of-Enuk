@@ -12,7 +12,7 @@ import type { ElementId } from "./elements";
  * its name, family, element and weakness come from data/actors/rusted_maintenance_droid.tres. Its level is
  * provisional in the game, so none is shown.
  *
- * Left out on purpose: foes tied to later story beats, the Iron Vault, later regions, and every boss after
+ * Left out on purpose: foes tied to later story beats, later regions, and every boss after
  * the Glacial Fissure. Two early foes (Glacial Cinder, Rime Crawler) are also
  * left out because their art files in the game are nearly empty (reported in the session log).
  */

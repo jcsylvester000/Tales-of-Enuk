@@ -6,12 +6,13 @@ import { TurnRibbon } from "@/components/battle/TurnRibbon";
 import { TechCards } from "@/components/battle/TechCards";
 import { PowerTip } from "@/components/magazine/PowerTip";
 import { BATTLE_TIPS } from "@/content/battle";
-import { SECTIONS } from "@/content/site";
+import { sectionByHref } from "@/content/site";
 import styles from "./battle.module.css";
 
-const section = SECTIONS[3];
+const section = sectionByHref("/battle");
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/battle" },
   title: section.title,
   description: `${section.blurb} The Affinity Wheel, how the turn clock works, and two Double Techs in action.`,
 };

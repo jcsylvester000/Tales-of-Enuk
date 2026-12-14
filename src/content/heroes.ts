@@ -112,8 +112,8 @@ export const HEROES: Hero[] = [
     role: "Main Physical Tank",
     elements: ["earth", "physical"],
     colourVar: "--el-earth",
-    joins: "Chapter 2 · The Iron Vault",
-    bio: "A stone-skinned guardian sworn to hold the gates of Mount Vagris and the seal of the Iron Vault. He once held the line alone against a Goliath automaton, and he would do it again.",
+    joins: "Chapter 2 · Mount Vagris",
+    bio: "A stone-skinned guardian sworn to hold the gates of Mount Vagris. He once held the line alone against a Goliath automaton, and he would do it again.",
     quote: "Strength protects what matters.",
     tip: "Titan's Bastion redirects the hits meant for his allies to Kaelen and raises his defence.",
     arts: [

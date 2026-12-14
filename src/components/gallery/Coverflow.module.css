@@ -64,6 +64,11 @@
 .card[data-on="y"] .open:hover {
   outline: 4px solid var(--gold);
 }
+/* QA-01/N-22: side cards are dimmed by the coverflow tween; their small label would drop below AA, so only the
+   card in front shows it (the slide's accessible name still says what it is). */
+.card[data-on="n"] .kind {
+  visibility: hidden;
+}
 .kind {
   position: absolute;
   top: -12px;

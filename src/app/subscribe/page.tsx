@@ -5,7 +5,11 @@ import { TearOutCard } from "@/components/subscribe/TearOutCard";
 import { SUBSCRIBE } from "@/content/site";
 import styles from "../pages.module.css";
 
-export const metadata: Metadata = { title: SUBSCRIBE.title, description: SUBSCRIBE.blurb };
+export const metadata: Metadata = {
+  title: SUBSCRIBE.title,
+  description: `${SUBSCRIBE.blurb} Tear out the card to hear when ENUK – Tales of Luna opens its wishlist, demo and launch dates.`,
+  alternates: { canonical: SUBSCRIBE.href },
+};
 
 export default function SubscribePage() {
   return (

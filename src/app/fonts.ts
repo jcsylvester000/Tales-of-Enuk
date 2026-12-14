@@ -18,6 +18,7 @@ export const cinzel = localFont({
   ],
   variable: "--font-cinzel",
   display: "swap",
+  preload: false, // QA-03: only the small ENUK wordmark uses it; don't let it compete with the first image
   fallback: ["Georgia", "serif"],
 });
 

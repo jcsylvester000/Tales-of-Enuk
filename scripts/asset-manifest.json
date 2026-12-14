@@ -735,28 +735,10 @@
       "maxWidth": 768
     },
     {
-      "id": "enemy-corrupted-ice-bat",
-      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_corrupted_ice_bat.png",
-      "kind": "image",
-      "out": "bestiary/corrupted-ice-bat",
-      "spoiler": "None",
-      "use": "Bestiary (Frostfell, Ch.2)",
-      "maxWidth": 768
-    },
-    {
       "id": "enemy-frost-bite-crawler",
       "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_frost_bite_crawler.png",
       "kind": "image",
       "out": "bestiary/frost-bite-crawler",
-      "spoiler": "None",
-      "use": "Bestiary (Frostfell, Ch.2)",
-      "maxWidth": 768
-    },
-    {
-      "id": "enemy-frozen-nipper",
-      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_frozen_nipper.png",
-      "kind": "image",
-      "out": "bestiary/frozen-nipper",
       "spoiler": "None",
       "use": "Bestiary (Frostfell, Ch.2)",
       "maxWidth": 768
@@ -784,24 +766,6 @@
       "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_rime_gnasher.png",
       "kind": "image",
       "out": "bestiary/rime-gnasher",
-      "spoiler": "None",
-      "use": "Bestiary (Frostfell, Ch.2)",
-      "maxWidth": 768
-    },
-    {
-      "id": "enemy-sleet-wraith",
-      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_sleet_wraith.png",
-      "kind": "image",
-      "out": "bestiary/sleet-wraith",
-      "spoiler": "None",
-      "use": "Bestiary (Frostfell, Ch.2)",
-      "maxWidth": 768
-    },
-    {
-      "id": "enemy-snow-revenant",
-      "src": "5 - Final Application/Enuk - Tales/art/enemies/enemy_snow_revenant.png",
-      "kind": "image",
-      "out": "bestiary/snow-revenant",
       "spoiler": "None",
       "use": "Bestiary (Frostfell, Ch.2)",
       "maxWidth": 768
@@ -1609,6 +1573,226 @@
       "spoiler": "None (buggy part concept)",
       "use": "Gallery: Scrap-Forge garage",
       "maxWidth": 280
+    },
+    {
+      "id": "q-ancient-dungeons-card",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/quest_ancient_dungeons_card.png.png",
+      "kind": "image",
+      "out": "quests/ancient-dungeons-card",
+      "spoiler": "None (Ch4 side-content card: dig site, no story beat)",
+      "use": "Quests: dungeons",
+      "maxWidth": 900
+    },
+    {
+      "id": "q-tier-antechamber",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/bg_vault_glass_dome_antechamber.png.png",
+      "kind": "image",
+      "out": "quests/tier-antechamber",
+      "spoiler": "None (empty dungeon room backdrop, no characters)",
+      "use": "Quests: dungeon tiers",
+      "maxWidth": 720
+    },
+    {
+      "id": "q-tier-aqueducts",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/bg_vault_sunken_aqueducts.png.png",
+      "kind": "image",
+      "out": "quests/tier-aqueducts",
+      "spoiler": "None (empty dungeon room backdrop, no characters)",
+      "use": "Quests: dungeon tiers",
+      "maxWidth": 720
+    },
+    {
+      "id": "q-tier-vault-core",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/bg_vault_primordial_core.png.png",
+      "kind": "image",
+      "out": "quests/tier-vault-core",
+      "spoiler": "None (empty dungeon room backdrop, no characters)",
+      "use": "Quests: dungeon tiers",
+      "maxWidth": 720
+    },
+    {
+      "id": "q-pz-brass-prism",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/pt_vault_brass_prism.png.png",
+      "kind": "image",
+      "out": "quests/puzzle/brass-prism",
+      "spoiler": "None (puzzle prop)",
+      "use": "Quests: prism puzzle",
+      "maxWidth": 360,
+      "keyMagenta": true
+    },
+    {
+      "id": "q-pz-solar-emitter",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/pt_vault_solar_emitter.png.png",
+      "kind": "image",
+      "out": "quests/puzzle/solar-emitter",
+      "spoiler": "None (puzzle prop)",
+      "use": "Quests: prism puzzle",
+      "maxWidth": 360,
+      "keyMagenta": true
+    },
+    {
+      "id": "q-pz-laser-gate",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/pt_vault_laser_gate.png.png",
+      "kind": "image",
+      "out": "quests/puzzle/laser-gate",
+      "spoiler": "None (puzzle prop)",
+      "use": "Quests: prism puzzle",
+      "maxWidth": 360,
+      "keyMagenta": true
+    },
+    {
+      "id": "q-pz-door-sealed",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/pt_vault_door_sealed.png.png",
+      "kind": "image",
+      "out": "quests/puzzle/door-sealed",
+      "spoiler": "None (puzzle prop)",
+      "use": "Quests: prism puzzle",
+      "maxWidth": 360,
+      "keyMagenta": true
+    },
+    {
+      "id": "q-pz-relic-chest",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/pt_vault_relic_chest.png.png",
+      "kind": "image",
+      "out": "quests/puzzle/relic-chest",
+      "spoiler": "None (puzzle prop)",
+      "use": "Quests: prism puzzle",
+      "maxWidth": 360,
+      "keyMagenta": true
+    },
+    {
+      "id": "q-pz-glass-dome",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/pt_world_glass_sand_dome.png.png",
+      "kind": "image",
+      "out": "quests/puzzle/glass-dome",
+      "spoiler": "None (world-map prop)",
+      "use": "Quests: dungeons",
+      "maxWidth": 360,
+      "keyMagenta": true
+    },
+    {
+      "id": "q-prize-dune-racer-trophy",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/decor_dune_racer_trophy.png.png",
+      "kind": "image",
+      "out": "quests/prizes/dune-racer-trophy",
+      "spoiler": "None (token prize d\u00e9cor)",
+      "use": "Quests: arcade prize counter",
+      "maxWidth": 320
+    },
+    {
+      "id": "q-prize-mini-arcade-cabinet",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/decor_mini_arcade_cabinet.png.png",
+      "kind": "image",
+      "out": "quests/prizes/mini-arcade-cabinet",
+      "spoiler": "None (token prize d\u00e9cor)",
+      "use": "Quests: arcade prize counter",
+      "maxWidth": 320
+    },
+    {
+      "id": "q-prize-arena-champion-banner",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/decor_arena_champion_banner.png.png",
+      "kind": "image",
+      "out": "quests/prizes/arena-champion-banner",
+      "spoiler": "None (token prize d\u00e9cor)",
+      "use": "Quests: arcade prize counter",
+      "maxWidth": 320
+    },
+    {
+      "id": "q-prize-neon-sun-lantern",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/decor_neon_sun_lantern.png.png",
+      "kind": "image",
+      "out": "quests/prizes/neon-sun-lantern",
+      "spoiler": "None (token prize d\u00e9cor)",
+      "use": "Quests: arcade prize counter",
+      "maxWidth": 320
+    },
+    {
+      "id": "q-prize-golden-palm-fountain",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/decor_golden_palm_fountain.png.png",
+      "kind": "image",
+      "out": "quests/prizes/golden-palm-fountain",
+      "spoiler": "None (token prize d\u00e9cor)",
+      "use": "Quests: arcade prize counter",
+      "maxWidth": 320
+    },
+    {
+      "id": "q-prize-oasis-statue",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/decor_oasis_statue.png.png",
+      "kind": "image",
+      "out": "quests/prizes/oasis-statue",
+      "spoiler": "None (token prize d\u00e9cor)",
+      "use": "Quests: arcade prize counter",
+      "maxWidth": 320
+    },
+    {
+      "id": "q-prize-sun-disc-clock",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/decor_sun_disc_clock.png.png",
+      "kind": "image",
+      "out": "quests/prizes/sun-disc-clock",
+      "spoiler": "None (token prize d\u00e9cor)",
+      "use": "Quests: arcade prize counter",
+      "maxWidth": 320
+    },
+    {
+      "id": "q-arcade-hall",
+      "src": "5 - Final Application/Enuk - Tales/art/town/pixel/neoluxor/pt_neoluxor_arcade_hall.png",
+      "kind": "image",
+      "out": "quests/arcade-hall",
+      "spoiler": "None (Neo-Luxor pixel building)",
+      "use": "Quests: arcade",
+      "maxWidth": 512
+    },
+    {
+      "id": "q-hunt-hide",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/hunt_hide_verdant_drake.png.png",
+      "kind": "image",
+      "out": "quests/hunt-hide",
+      "spoiler": "None (Hunt trophy item; target not named on the site)",
+      "use": "Quests: the Hunt",
+      "maxWidth": 280
+    },
+    {
+      "id": "q-hunt-core",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/hunt_core_verdant_drake.png.png",
+      "kind": "image",
+      "out": "quests/hunt-core",
+      "spoiler": "None (Hunt trophy item; target not named on the site)",
+      "use": "Quests: the Hunt",
+      "maxWidth": 280
+    },
+    {
+      "id": "q-journal-scrap",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/journal_scrap.png.png",
+      "kind": "image",
+      "out": "quests/journal-scrap",
+      "spoiler": "None (Ch4 side quest item, a drawing of a cart wheel)",
+      "use": "Quests: side quests",
+      "maxWidth": 280
+    },
+    {
+      "id": "q-data-slate",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/precursor_data_slate.png.png",
+      "kind": "image",
+      "out": "quests/data-slate",
+      "spoiler": "None (VIP archive prize item, no text)",
+      "use": "Quests: arcade",
+      "maxWidth": 280
+    },
+    {
+      "id": "og-quests",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Side Quests - Completed/quest_ancient_dungeons_card.png.png",
+      "kind": "og",
+      "out": "og/quests",
+      "spoiler": "None (Ch4 side-content card)",
+      "use": "Side Quests OG image"
+    },
+    {
+      "id": "og-gallery",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Main Story/sb_c2_s01_a.png.png",
+      "kind": "og",
+      "out": "og/gallery",
+      "spoiler": "None (storyboard: Frostfell Post at dusk)",
+      "use": "Gallery OG image"
     }
   ]
 }

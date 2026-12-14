@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/heroes/[slug]">):
   return {
     title: `${hero.name}, ${hero.title}`,
     description: `${hero.name}: ${hero.role}. ${hero.bio}`,
+    alternates: { canonical: `/heroes/${hero.slug}` },
     openGraph: {
       images: [{ url: `/assets/og/${hero.slug}.jpg`, width: 1200, height: 630, alt: `${hero.name}, ${hero.title}` }],
     },

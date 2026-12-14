@@ -15,7 +15,7 @@
   font-family: var(--font-pixel);
   font-size: 8px;
   color: var(--parchment);
-  background: var(--ember);
+  background: var(--ember-deep);
   border: 3px solid var(--black);
   border-left: 0;
 }

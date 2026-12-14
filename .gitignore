@@ -49,3 +49,6 @@ next-env.d.ts
 
 # trailer encodes waiting for the owner's spoiler sign-off (A-06 / D6)
 /media-pending/
+
+# ad-hoc audit and screenshot scripts (cloud only; the spoiler audit list must never be pushed)
+/.shots/

@@ -1,0 +1,122 @@
+.wrap {
+  display: grid;
+  gap: var(--space-3);
+}
+.board {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  background:
+    linear-gradient(90deg, transparent calc(100% / 8 - 1px), rgb(0 0 0 / 0.18) 0) 0 0 / calc(100% / 8) 100%,
+    linear-gradient(transparent calc(25% - 1px), rgb(0 0 0 / 0.18) 0) 0 0 / 100% 25%,
+    radial-gradient(circle at 50% 40%, var(--parchment-edge), var(--brass));
+  border: 4px solid var(--night);
+  box-shadow: 6px 6px 0 var(--black);
+}
+.grid {
+  position: absolute;
+  inset: 0 calc(100% / 8);
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  z-index: 2;
+}
+.cell {
+  display: block;
+}
+.prism {
+  position: relative;
+  margin: 12%;
+  padding: 0;
+  background: radial-gradient(circle, var(--parchment) 0 30%, var(--gold) 70%);
+  border: 3px solid var(--night);
+  border-radius: 50%;
+  box-shadow: 2px 2px 0 var(--black);
+  cursor: pointer;
+}
+.prism:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.prism:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.prism:disabled {
+  cursor: default;
+}
+.mirror {
+  position: absolute;
+  inset: 12% 46%;
+  background: var(--glow);
+  box-shadow: 0 0 0 2px var(--night);
+  transform: rotate(45deg);
+  transition: transform var(--dur-fast) steps(3);
+}
+:is(.prism)[data-tilt="b"] .mirror {
+  transform: rotate(-45deg);
+}
+.emitter,
+.door {
+  position: absolute;
+  width: calc(100% / 8);
+  height: 25%;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+.emitter {
+  left: 0;
+}
+.door {
+  right: 0;
+}
+.emitter img,
+.door img {
+  width: 92%;
+  height: auto;
+}
+.beam {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.beam polyline {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 0.09;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 0.06px var(--glow-hot));
+}
+:is(.wrap)[data-solved="y"] .beam polyline {
+  stroke: var(--glow-hot);
+  stroke-width: 0.14;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  max-width: 720px;
+}
+.status {
+  margin: 0;
+  font-weight: 700;
+}
+.reset {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  padding: 10px 14px;
+  color: var(--ink);
+  background: var(--gold);
+  border: 3px solid var(--black);
+  box-shadow: 3px 3px 0 var(--black);
+  cursor: pointer;
+}
+.reset:focus-visible {
+  outline: 3px solid var(--glow);
+  outline-offset: 2px;
+}

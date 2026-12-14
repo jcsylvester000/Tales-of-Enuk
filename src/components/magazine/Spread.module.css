@@ -3,7 +3,8 @@
   display: grid;
   grid-template-columns: 1fr 34px 1fr;
   /* leave room in the trim for the crop marks */
-  max-width: calc(var(--page-max) - 2 * var(--space-6));
+  /* QA-05: always keep a trim margin either side, so the printer's marks never push the page wide */
+  max-width: min(calc(var(--page-max) - 2 * var(--space-6)), calc(100% - 2 * var(--space-6)));
   margin: var(--space-7) auto;
   box-shadow:
     var(--shadow-hard-lg),
@@ -92,6 +93,10 @@
 }
 
 @media (max-width: 900px) {
+  /* QA-05: no room for the printer's marks in the trim on phones; they pushed the page 2 px wide */
+  .trim {
+    display: none;
+  }
   .spread {
     grid-template-columns: 1fr;
     margin: var(--space-5) var(--space-3);

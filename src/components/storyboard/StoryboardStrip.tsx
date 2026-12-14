@@ -40,29 +40,32 @@ export function StoryboardStrip() {
               const frame = FRAME_NO.get(p.id) ?? 0;
               return (
                 <li key={p.id} className={styles.frame} style={{ "--n": frame } as CSSProperties} data-panel={p.id}>
-                  <button
-                    type="button"
-                    className={styles.open}
-                    onClick={() => {
-                      playBlip();
-                      setOpen(p);
-                    }}
-                    aria-label={`Enlarge storyboard panel: ${p.caption}`}
-                  >
-                    <Image
-                      src={a.src}
-                      alt=""
-                      width={a.width}
-                      height={a.height}
-                      sizes="(max-width: 700px) 80vw, 300px"
-                    />
+                  <div className={styles.thumb}>
+                    <button
+                      type="button"
+                      className={styles.open}
+                      onClick={() => {
+                        playBlip();
+                        setOpen(p);
+                      }}
+                      aria-label={`Enlarge storyboard panel: ${p.caption}`}
+                    >
+                      <Image
+                        src={a.src}
+                        alt=""
+                        width={a.width}
+                        height={a.height}
+                        sizes="(max-width: 700px) 80vw, 300px"
+                      />
+                    </button>
+                    {/* Outside the button, so the button's name is just the caption (axe: label-content-name-mismatch). */}
                     <span className={styles.stamp} aria-hidden>
                       Concept
                     </span>
                     <span className={styles.no} aria-hidden>
                       {String(frame).padStart(2, "0")}
                     </span>
-                  </button>
+                  </div>
                   <p className={styles.caption}>{p.caption}</p>
                 </li>
               );

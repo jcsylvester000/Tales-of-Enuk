@@ -224,7 +224,7 @@
   --burst-fg: var(--ink);
 }
 .burst_ember {
-  --burst-bg: var(--ember);
+  --burst-bg: var(--ember-deep);
   --burst-fg: var(--white);
 }
 .burst_glow {
@@ -274,7 +274,7 @@ a.burst:focus-visible {
   color: var(--ink);
 }
 .sticker_ember {
-  background: var(--ember);
+  background: var(--ember-deep);
   color: var(--white);
 }
 .sticker_parchment {
@@ -295,7 +295,7 @@ a.burst:focus-visible {
   max-width: 720px;
 }
 .tipEmber {
-  background: var(--ember);
+  background: var(--ember-deep);
   color: var(--white);
   transform: rotate(2deg);
 }
@@ -384,7 +384,7 @@ a.burst:focus-visible {
   line-height: 1;
   padding: 4px 5px;
   color: var(--white);
-  background: var(--ember);
+  background: var(--ember-deep);
   border: 2px solid var(--black);
   vertical-align: middle;
   animation: var(--blink);
@@ -408,7 +408,7 @@ a.burst:focus-visible {
   display: grid;
   place-items: center;
   padding: 0 12px;
-  background: var(--ember);
+  background: var(--ember-deep);
   color: var(--white);
 }
 .marqueeWindow {

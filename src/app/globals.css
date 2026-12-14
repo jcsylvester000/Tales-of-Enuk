@@ -82,14 +82,17 @@
 :root[data-motion="reduced"] *::before,
 :root[data-motion="reduced"] *::after {
   animation-duration: 0.001ms !important;
+  animation-delay: 0s !important; /* QA-02: staggered entrances otherwise stay hidden for their delay */
   animation-iteration-count: 1 !important;
   transition-duration: 0.001ms !important;
+  transition-delay: 0s !important;
   scroll-behavior: auto !important;
 }
 @media (prefers-reduced-motion: reduce) {
   /* Fallback if the inline settings script could not run */
   :root:not([data-motion]) * {
     animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
@@ -143,4 +146,11 @@
   body {
     background: #fff !important;
   }
+}
+
+/* QA-05: sticker slaps, starbursts and other pop-ins briefly scale past the page edge. On the body, "clip" is
+   handed to the viewport and Safari and Chrome both still let the page slide sideways; on <main> it really clips.
+   (main is not a scroll container, so nothing sticky inside it changes.) */
+main {
+  overflow-x: clip;
 }

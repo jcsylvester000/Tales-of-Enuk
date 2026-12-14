@@ -1,4 +1,5 @@
 .wrap {
+  min-width: 0;
   display: grid;
   grid-template-columns: minmax(280px, 440px) minmax(260px, 1fr);
   grid-template-areas:
@@ -204,7 +205,10 @@
 
 /* ---------- damage chart ---------- */
 .chartBox {
+  position: relative; /* QA-05: contains the header's sr-only labels, which otherwise escaped the scroll box on iPhone */
   grid-area: chart;
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
 }
 .chart {
@@ -243,7 +247,7 @@
 }
 .chart td[data-m="2"] {
   color: #fff;
-  background: var(--ember);
+  background: var(--ember-deep);
 }
 .chart td[data-m="0.5"] {
   color: #fff;
@@ -265,7 +269,7 @@
 
 @media (max-width: 900px) {
   .wrap {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr); /* QA-05: the chart scrolls inside its box on 320 px phones */
     grid-template-areas:
       "wheel"
       "side"

@@ -1,5 +1,27 @@
 # Changelog
 
+## Batch 9 — QA & launch prep, plus Side Quests & Mini-Games (2026-12-14)
+
+Checklist tasks QA-01 to QA-10, N-21 and N-22. The full record, with before/after numbers, is in `docs/QA.md`; deploy steps are in `docs/DEPLOY.md`.
+
+- **New page, Side Quests & Mini-Games** (`/quests`, page 30, in the nav as "Side Quests"):
+  - a quest board with three spoiler-free side quests;
+  - the Neo-Luxor arcade: Arcade Tokens, a prize counter of seven décor prizes and a VIP data slate;
+  - the ancient dungeons of the Meridian: three floors, the puzzle pieces you meet, and a playable **solar-prism puzzle** (turn the prisms to route the sun beam into the vault door; mouse, touch and keyboard);
+  - the Hunt (hides and cores, and what they trade for) and Fortification Battles.
+
+  Art is the newest Side Quests set (12-12/12-13) and the Neo-Luxor pixel arcade hall. The older painted arcade building and the September concept sheets are not used. The arcade line-up is marked as still in the works.
+
+- **Nav:** nine tabs now. Between 1181 and 1439 px the rail uses short labels (World, Battle, Quests, Codex); the link names stay the full titles. Pages look their section up by route (`sectionByHref`), not by position.
+- **Accessibility (QA-01, N-22):** axe-core finds 0 WCAG 2.2 AA violations on 14 routes, with CRT and 16-bit on (`tests/a11y.spec.ts`). New token `--ember-deep` for ember fills behind text.
+- **Reduced motion (QA-02):** animation delays are zeroed as well as durations.
+- **Performance (QA-03):** favicon 438 KB → 21 KB; one logo download instead of two; cover art and world map at quality 60; Cinzel no longer preloads. Page weight down by about 400 KB on every page.
+- **Cross-browser (QA-05):** fixed sideways scrolling on iPhone Safari (World, hero pages, Battle Guide on 320 px phones). `<main>` now clips horizontal overflow. New opt-in Firefox/Safari/iPhone smoke test (`PW_ALL_BROWSERS=1`).
+- **SEO (QA-06):** `sitemap.xml`, `robots.txt`, canonicals, VideoGame structured data, share images for Gallery and Side Quests, longer descriptions. `src/lib/site-url.ts` reads `NEXT_PUBLIC_SITE_URL`, then Vercel's production domain.
+- **Spoiler audit (QA-07):** one hero line rewritten; four unused bestiary images removed from `public/`; code comments made generic.
+- **Pipeline:** `keyMagenta` option for the game's magenta-keyed pixel props.
+- **Tests:** 152 checks (143 pass, 9 skipped by design). New: `a11y`, `crossbrowser`, `seo` and `quests` specs. Run `npm install` once: `@axe-core/playwright` is a new dev dependency.
+
 ## Batch 8.2 — Dev diary: storyboards, the Scrap-Forge garage, Neo-Luxor locals (2026-12-14)
 
 New art from two incoming folders (Enuk Image Assets 12-8-2026 and the Main Story storyboards of 12-13-2026). Spoiler policy unchanged: every new manifest entry is labelled "None", nothing past the Chapter IV arrival, no late bosses. All of it is labelled concept art on the page.
@@ -10,7 +32,7 @@ New art from two incoming folders (Enuk Image Assets 12-8-2026 and the Main Stor
 - **Site-wide:** a footer line on every page says most of the art is concept art and the finished game will look different.
 - **NEWS.md:** a new "News Update & Development" bulletin at the repo root. Every push from now on adds an entry and uses the same bulletin style for the commit message.
 - **Pipeline:** `ENUK_ONLY=prefix,…` imports only matching manifest entries and keeps the rest of `assets.generated.json`, for when only part of the game folder is to hand.
-- **Left out on purpose:** the rest of the Prologue, the interludes, the Chapter II vault and summit beats, the Gyver Sentinel, Kael-Tora's throne room, Stonehaven's standoff, the Moving Boulder, everything after the Chapter IV arrival, the boss and siege-enemy sheets, the lore murals, and two Neo-Luxor locals whose lines touch the plot.
+- **Left out on purpose:** every panel that carries a story beat, everything after the Chapter IV arrival, the boss and siege-enemy sheets, the lore murals, and two Neo-Luxor locals whose lines touch the plot. The list of held-back pieces is in the studio's private log, not here.
 - **Tests:** new `devdiary.spec.ts` (panel count and stamps, dialog, garage counts and no stats, five locals, footer notice, no sideways scroll); the alt audit lists the storyboard thumbnails and part icons as named beside the image. Result: 98 passed, 8 skipped by design (desktop + phone).
 
 ## Batch 8.1 — New game art: Meridian towns, side quests, bounty board (2026-12-13)
@@ -118,7 +140,7 @@ Checklist tasks: B-01 to B-07 (B-08 is the owner's review).
 - **Turn ribbon** (`TurnRibbon`, B-02, AN-23): a live CTB demo with the four Chapter II heroes, Malakor, Lyra, Vesper and Kaelen (their Lv 90 SPD; corrected in Batch 7 from Bardock, whose SPD had been copied wrong) against an Ice Behemoth. The foe's SPD is set for the demo, and the page says so. It shows the acting unit, the next 8 turns and a clock bar per unit. Visitors pick the heroes' move weight (Quick / Standard / Heavy / Ultimate) and watch the queue reshuffle. It runs only while on screen and never plays by itself under reduced motion (Next turn button). **Change from the plan:** the plan's "Stun" button was replaced by the move weights, because the battle rules have no stun or delay; recoil is the real mechanic.
 - **Tech cards** (`TechCards`, B-03, AN-24): Chrono Flash (Malakor + Lyra) and Siege Barrage (Bardock + Cera) play their real Tech animations. The import script's `move-reel` kind now also composites a Tech from `data/battle/move_packages.json` `techs` (both heroes, offset by their stage position, plus the effects layer). A holo foil follows the pointer. A locked Triple card shows "? ? ?".
 - **Power Tips** (B-04): five tips, each with a source note in `battle.ts` naming the code or data it restates.
-- **Monster Manual** (`/bestiary`, `src/content/enemies.ts`, B-05, B-06, AN-25): 13 Frostfell foes plus the Glacial Fissure boss (Chapter II), taken from the game's journal (`data/lore/journal.json`, Bestiary entries unlocked at the start or in Chapter II): name, family, habitat, element, weakness, level, rarity, abilities and the opening lines of each entry. Cards start as silhouettes ("? ? ?") and flip with a flash to the art and entry. They work by keyboard and tap, reveals are remembered in this browser (`enuk.bestiary.v1`), and there are Reveal all and Hide all buttons. Left out: foes tied to later story beats, the Iron Vault, later regions and later bosses. Glacial Cinder and Rime Crawler are left out because their art files in the game are almost empty (1.9 % and 0.7 % opaque pixels).
+- **Monster Manual** (`/bestiary`, `src/content/enemies.ts`, B-05, B-06, AN-25): 13 Frostfell foes plus the Glacial Fissure boss (Chapter II), taken from the game's journal (`data/lore/journal.json`, Bestiary entries unlocked at the start or in Chapter II): name, family, habitat, element, weakness, level, rarity, abilities and the opening lines of each entry. Cards start as silhouettes ("? ? ?") and flip with a flash to the art and entry. They work by keyboard and tap, reveals are remembered in this browser (`enuk.bestiary.v1`), and there are Reveal all and Hide all buttons. Left out: foes tied to later story beats, later regions and later bosses. Glacial Cinder and Rime Crawler are left out because their art files in the game are almost empty (1.9 % and 0.7 % opaque pixels).
 - **Phones** (B-07): the wheel and the ribbon re-stack, the ribbon scrolls sideways inside its box, and bestiary cards are 2-up with entry text clamped to five lines. No page-level sideways scroll at 412 px.
 - **Unknown hero pages now return a real 404** (`src/proxy.ts`). With Cache Components the prerendered shell starts a 200 before the page's `notFound()` runs, so under load `/heroes/<wrong>` came back as a soft 404; that was the flaky test from Batch 4. 40 concurrent requests: 40 × 404.
 - Content fix: the Frostfell guide said Blizzard Gorehounds "hunt in pairs"; the journal says no one has seen two together. It now reads "Rare. Seen in the eastern foothills."

@@ -36,7 +36,7 @@
   z-index: 1;
 }
 .primary {
-  background: var(--ember);
+  background: var(--ember-deep);
   color: var(--white);
   border-color: #ffd2c0;
 }

@@ -38,6 +38,24 @@ interface Entry {
   step?: number;
   label?: string;
   layers?: string[]; // "layered": same-size plates drawn over src in order (paths relative to the studio folder)
+  keyMagenta?: boolean; // "image": the source sits on a flat magenta key; make it transparent and trim the edge
+}
+
+/** Turns the flat #ff00ff-ish key of the game's pixel props into alpha (with a soft edge), then trims. */
+async function keyOutMagenta(src: string): Promise<Buffer> {
+  const { data, info } = await sharp(src).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (let i = 0; i < data.length; i += 4) {
+    const r = data[i], g = data[i + 1], b = data[i + 2];
+    // distance from magenta: high red and blue, low green
+    const m = Math.min(r, b) - g;
+    if (m > 150) data[i + 3] = 0;
+    else if (m > 90) {
+      data[i + 3] = Math.round(((150 - m) / 60) * 255);
+      data[i] = Math.min(r, g + 90); // de-fringe: pull the pink out of the edge pixel
+      data[i + 2] = Math.min(b, g + 90);
+    }
+  }
+  return sharp(data, { raw: info }).png().trim().toBuffer();
 }
 interface Output {
   id: string;
@@ -175,7 +193,7 @@ async function run() {
     const url = (p: string) => "/assets/" + path.relative(PUBLIC, p).split(path.sep).join("/");
 
     if (e.kind === "image") {
-      const img = sharp(src);
+      const img = sharp(e.keyMagenta ? await keyOutMagenta(src) : src);
       const meta = await img.metadata();
       const w = Math.min(meta.width ?? 1920, e.maxWidth ?? 1920);
       const file = `${base}.webp`;

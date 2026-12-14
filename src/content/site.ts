@@ -5,6 +5,7 @@
 export interface Section {
   href: string;
   label: string; // nav tab text
+  short?: string; // shorter tab text for narrow desktop widths (must be contained in label: it stays the link's name)
   title: string; // page title in the contents
   page: string; // folio page number as printed
   blurb: string; // one line for the contents page
@@ -15,6 +16,7 @@ export const SECTIONS: Section[] = [
   {
     href: "/world",
     label: "The World",
+    short: "World",
     title: "The Three Rings of Enuk",
     page: "04",
     blurb: "Frostfell, the Heartlands and the Sunken Meridian, charted.",
@@ -29,9 +31,18 @@ export const SECTIONS: Section[] = [
   {
     href: "/battle",
     label: "Battle Guide",
+    short: "Battle",
     title: "Battle Strategy Guide",
     page: "26",
     blurb: "Turn order, Techs and the seven affinities.",
+  },
+  {
+    href: "/quests",
+    label: "Side Quests",
+    short: "Quests",
+    title: "Side Quests & Mini-Games",
+    page: "30",
+    blurb: "Arcade tokens, buried vaults, bounty hunts and a puzzle to try.",
   },
   { href: "/bestiary", label: "Bestiary", title: "Monster Manual", page: "32", blurb: "What waits in the snow." },
   {
@@ -44,6 +55,7 @@ export const SECTIONS: Section[] = [
   {
     href: "/codex",
     label: "Talen Codex",
+    short: "Codex",
     title: "Decode the Talen",
     page: "36",
     blurb: "Can you read the old glyphs?",
@@ -56,6 +68,13 @@ export const SECTIONS: Section[] = [
     blurb: "Watch, listen, and keep the demo disc.",
   },
 ];
+
+/** Look a section up by its exact route, so pages never depend on their position in the list. */
+export function sectionByHref(href: string): Section {
+  const s = SECTIONS.find((x) => x.href === href);
+  if (!s) throw new Error(`No section for ${href}`);
+  return s;
+}
 
 /** The back of the issue: letters, hotline, reviews, contest and printables. Not in the desktop nav rail
  * (it is full); reached from the contents, the phone menu, the footer and the Media page. */

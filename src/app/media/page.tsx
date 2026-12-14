@@ -5,12 +5,13 @@ import { PageHead } from "@/components/magazine/PageHead";
 import { MediaRoom } from "@/components/media/MediaRoom";
 import { AdPage } from "@/components/backpages/AdPage";
 import { adById } from "@/content/ads";
-import { BACK_PAGES, SECTIONS } from "@/content/site";
+import { BACK_PAGES, sectionByHref } from "@/content/site";
 import styles from "../pages.module.css";
 
-const section = SECTIONS[7];
+const section = sectionByHref("/media");
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/media" },
   title: section.title,
   description: "Watch the trailer on a living-room CRT, spin the free demo disc and play the sampler tape.",
 };

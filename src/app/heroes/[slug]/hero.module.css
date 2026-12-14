@@ -132,6 +132,7 @@
 .left,
 .right {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* QA-05: never wider than the page on a 320 px phone */
   gap: var(--space-5);
   align-content: start;
 }
@@ -158,6 +159,8 @@
   border: 3px solid var(--black);
   box-shadow: var(--shadow-hard);
   width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
 }
 .spriteNote {
   font-family: var(--font-pixel);

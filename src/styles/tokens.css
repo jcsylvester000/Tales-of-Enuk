@@ -12,6 +12,7 @@
   --glow: #2fa6b8; /* Methrill Glow (brand secondary) */
   --glow-hot: #bff6ff; /* the bright core of a glow line */
   --ember: #d9542b; /* Fire element colour, primary call to action */
+  --ember-deep: #b8431f; /* QA-01: ember fill behind text (white 5.4:1, parchment 4.6:1, WCAG AA) */
   --violet: #5b4b8a; /* Shadow Violet */
   --parchment: #f4ecd6; /* Parchment surface */
   --parchment-edge: #c9b98d;

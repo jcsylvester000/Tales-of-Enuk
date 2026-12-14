@@ -4,12 +4,13 @@ import { PageTurn } from "@/components/chrome/PageTurn";
 import { MonsterManual } from "@/components/bestiary/MonsterManual";
 import { PowerTip } from "@/components/magazine/PowerTip";
 import { ENEMIES } from "@/content/enemies";
-import { SECTIONS } from "@/content/site";
+import { sectionByHref } from "@/content/site";
 import styles from "./bestiary.module.css";
 
-const section = SECTIONS[4];
+const section = sectionByHref("/bestiary");
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/bestiary" },
   title: section.title,
   description: `${section.blurb} ${ENEMIES.length} foes of Frostfell Rim, from the field guide of the game's own journal.`,
 };

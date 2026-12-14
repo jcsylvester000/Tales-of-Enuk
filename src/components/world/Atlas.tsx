@@ -197,7 +197,8 @@ export function Atlas() {
                 alt="The official map of Enuk: three rings of tundra, forest and desert around a central crater"
                 width={map.width}
                 height={map.height}
-                sizes="(max-width: 900px) 100vw, 860px"
+                sizes="(max-width: 900px) 96vw, 860px"
+                quality={60} // QA-03: the LCP image on /world; 60 keeps the coastlines and labels clean at half the bytes
                 className={styles.map}
                 priority
               />

@@ -12,7 +12,11 @@ import { asset } from "@/lib/assets";
 import pages from "../pages.module.css";
 import styles from "./back.module.css";
 
-export const metadata: Metadata = { title: BACK_PAGES.title, description: BACK_PAGES.blurb };
+export const metadata: Metadata = {
+  title: BACK_PAGES.title,
+  description: `${BACK_PAGES.blurb} Plus printable hero cards and stickers, all from inside the world of ENUK – Tales of Luna.`,
+  alternates: { canonical: BACK_PAGES.href },
+};
 
 export default function BackPages() {
   return (

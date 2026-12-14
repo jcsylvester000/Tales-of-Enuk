@@ -276,7 +276,7 @@
   content: "";
   position: absolute;
   inset: 1px;
-  background: var(--ember);
+  background: var(--ember-deep);
   clip-path: polygon(10% 50%, 25% 35%, 42% 52%, 78% 12%, 92% 27%, 42% 82%);
   animation: tick 240ms steps(3);
 }

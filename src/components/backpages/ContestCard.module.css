@@ -20,7 +20,7 @@
   font-family: var(--font-display);
   font-size: 24px;
   color: #fff;
-  background: var(--ember);
+  background: var(--ember-deep);
   clip-path: polygon(
     50% 0,
     61% 18%,

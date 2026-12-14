@@ -1,5 +1,6 @@
 .box {
   display: grid;
+  overflow-x: clip; /* QA-05: the slide-in starts 70 px to the right; keep it inside the box on small phones */
   gap: var(--space-4);
   padding: var(--space-5);
   color: var(--text-on-night);
@@ -57,7 +58,7 @@
 /* ---------- stage ---------- */
 .stage {
   display: grid;
-  grid-template-columns: 150px 1fr;
+  grid-template-columns: 150px minmax(0, 1fr); /* QA-05: the ribbon scrolls inside itself, never widens the page */
   gap: var(--space-4);
   align-items: center;
 }
@@ -122,8 +123,14 @@
   grid-auto-flow: column;
   grid-auto-columns: minmax(64px, 1fr);
   gap: 6px;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
   animation: slide 420ms steps(5);
+}
+.ribbon:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
 }
 @keyframes slide {
   from {
@@ -212,7 +219,7 @@
 
 @media (max-width: 700px) {
   .stage {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .now {
     grid-template-columns: auto 1fr;

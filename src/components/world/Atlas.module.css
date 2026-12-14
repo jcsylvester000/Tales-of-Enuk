@@ -65,7 +65,7 @@
   font-family: var(--font-brand);
   font-weight: 700;
   font-size: 26px;
-  color: var(--ink);
+  color: var(--black); /* QA-01: AA on every ring colour at the phone size too */
   background: var(--rc);
   border: 3px solid var(--black);
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);

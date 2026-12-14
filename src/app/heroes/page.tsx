@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { PageTurn } from "@/components/chrome/PageTurn";
 import { HeroSelect } from "@/components/heroes/HeroSelect";
-import { SECTIONS } from "@/content/site";
+import { sectionByHref } from "@/content/site";
 
-const section = SECTIONS[2];
+const section = sectionByHref("/heroes");
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/heroes" },
   title: section.title,
   description: "Seven strangers, one failing world. Meet Malakor, Lyra, Vesper, Kaelen, Bardock, Cera and Syd.",
 };

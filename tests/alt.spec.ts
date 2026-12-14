@@ -14,6 +14,11 @@ const DECORATIVE = [
   "title-bg", // title gate backdrop behind the logo
   "storyboard%2F", // thumbnails inside a button named after the panel, caption printed below (Batch 8.2)
   "garage%2Fparts%2F", // buggy parts with the part name printed underneath (Batch 8.2)
+  "quests%2Fprizes%2F", // prize décor with the prize name printed underneath (Batch 9)
+  "quests%2Fpuzzle%2F", // vault props with their name printed underneath, and the puzzle's emitter and door
+  "quests%2Fdata-slate", // the VIP slate, named underneath
+  "%2Fsq-", // quest-board card art, the quest title is printed under it
+  "quests%2Fjournal-scrap", // the Torn Journal Scraps card art, titled underneath
 ];
 
 const ROUTES = [
@@ -24,6 +29,7 @@ const ROUTES = [
   "/battle",
   "/bestiary",
   "/gallery",
+  "/quests",
   "/codex",
   "/media",
   "/subscribe",

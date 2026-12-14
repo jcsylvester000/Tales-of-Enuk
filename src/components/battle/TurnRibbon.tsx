@@ -110,7 +110,13 @@ export function TurnRibbon() {
             <span className={styles.nowName}>Ready…</span>
           )}
         </div>
-        <ol className={styles.ribbon} key={last?.n ?? 0} aria-label="Upcoming turns" data-testid="ribbon">
+        <ol
+          className={styles.ribbon}
+          key={last?.n ?? 0}
+          aria-label="Upcoming turns"
+          data-testid="ribbon"
+          tabIndex={0} // scrolls sideways on phones; keyboard users can reach it (axe scrollable-region-focusable)
+        >
           {queue.map((u, i) => (
             <li key={`${u.id}-${i}`} data-foe={u.foe ? "y" : "n"} data-first={i === 0 ? "y" : "n"}>
               <span className={styles.face}>

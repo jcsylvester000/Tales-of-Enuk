@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { SITE_URL } from "@/lib/site-url";
 import { fontVariables } from "./fonts";
 import { SettingsProvider, SETTINGS_BOOT_SCRIPT } from "@/lib/settings";
 import { NavRail } from "@/components/chrome/NavRail";
@@ -11,7 +12,6 @@ import { SoundDirector } from "@/components/sound/SoundDirector";
 import { Konami } from "@/components/eggs/Konami";
 import "./globals.css";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 const TAGLINE = "A world of golden light, and the shadow that pays for it.";
 
 export const metadata: Metadata = {
