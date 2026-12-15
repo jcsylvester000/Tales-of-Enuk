@@ -24,6 +24,8 @@ export const metadata: Metadata = {
 
 export default function GalleryGaragePage() {
   const road = asset("sbq-q10-b");
+  const convoy = asset("lv-fortress-07");
+  const mekka = asset("lv-fortress-06");
   return (
     <PageTurn>
       <div>
@@ -64,6 +66,32 @@ export default function GalleryGaragePage() {
               />
               <figcaption>From the storyboard · concept art, the finished game will look different</figcaption>
             </figure>
+            <ul className={styles.strip} aria-label="More from the motor pool">
+              <li>
+                <figure className={styles.figure}>
+                  <Image
+                    src={convoy.src}
+                    alt="Storyboard: a huge armoured land-train leads a convoy of trucks, walkers and troops across the desert."
+                    width={convoy.width}
+                    height={convoy.height}
+                    sizes="(max-width: 900px) 94vw, 560px"
+                  />
+                  <figcaption>The mobile base convoy. Your house, on wheels, with cannons.</figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure className={styles.figure}>
+                  <Image
+                    src={mekka.src}
+                    alt="Storyboard: three brass walking machines being repaired in a workshop bay by mechanics."
+                    width={mekka.width}
+                    height={mekka.height}
+                    sizes="(max-width: 900px) 94vw, 560px"
+                  />
+                  <figcaption>The Mekka bay. Somebody left a wrench in the left knee again.</figcaption>
+                </figure>
+              </li>
+            </ul>
           </div>
         </section>
         <section className={`${styles.block} ${styles.paper} tex-paper`} aria-label="Advertisements">

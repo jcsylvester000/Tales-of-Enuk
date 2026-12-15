@@ -94,3 +94,21 @@
   font-size: 8px;
   line-height: 1.6;
 }
+
+/* Batch 12 A row of storyboard figures (two across, one on phones) */
+.strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  gap: var(--space-5);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.strip strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 18px;
+}
+.stripHead {
+  margin-top: var(--space-7);
+}

@@ -6,6 +6,25 @@ Dispatches from the ENUK – Tales of Luna studio, one per push. Newest first.
 
 ---
 
+## 16 December 2026 — Wish you were here!
+
+**Story development.** The studio has finished painting Enuk's places: every town, dungeon and battlefield in the game now has an official establishing shot, and those pictures are the look the levels are being built to. From the frozen square of Frostfell Post to a whole town living inside a fallen giant, it's starting to feel like somewhere you could visit.
+
+**New on the site**
+
+- **Destinations**, a new travel guide in The World (page 09). Every one of the eleven places on the map now has its own page: a postcard, a _What to expect when you get here_ checklist, a danger meter, a packing tip, and the sights: dungeons, save points and the battlefields where you'll fight. Frostfell Post and Kael-Tora even switch between day and night.
+- Can't choose? Hit **Surprise trip!** and the travel desk will pick for you.
+- Every place on the map and on the ring pages now links to its travel page.
+- **More art around the issue:** four frontier forts on the Fortification Battles page, how you break into a desert vault (step one: quicksand, at speed), and the mobile base convoy and Mekka bay in the garage.
+
+**Changes under the hood.** Deeper pages keep their chapter tab lit, unknown destinations are proper 404s, and the new pages pass the accessibility, phone and browser checks.
+
+**Coming up.** More postcards as more places are painted, and the site's launch.
+
+_Concept art and work in progress throughout: these are storyboard paintings, and the finished game will look different._
+
+---
+
 ## 15 December 2026 — Solve, teli! (Hello, friend!)
 
 **Story development.** Enuk has found its voice. The writers have finished the first guide to **Enukar**, the old tongue of Enuk's peoples, and its alphabet, **Talri**: twenty-four letters that hang from a line of light like lanterns on a string. It's in the names you already know (Malakor means "Heart of the Land"), on the gates you'll walk under, and in the lullaby every Frostfell child falls asleep to.

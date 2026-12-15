@@ -10,6 +10,7 @@ const DECORATIVE = [
   "crests%2F", // crests next to the town or shop name
   "parallax%2F", // depth layers; the base layer carries the alt
   "-portrait.webp", // faces next to printed hero names (select tiles, partners, turn ribbon, reviews)
+  "lyra-bust.webp", // Lyra's face, cut from her painted art (same uses as the portraits above)
   "bestiary%2F", // silhouettes ("? ? ?") and ad art; revealed cards carry the name
   "vehicles%2F", // ad art beside the ad copy
   "title-bg", // title gate backdrop behind the logo
@@ -20,9 +21,10 @@ const DECORATIVE = [
   "quests%2Fdata-slate", // the VIP slate, named underneath
   "%2Fsq-", // quest-board card art, the quest title is printed under it
   "quests%2Fjournal-scrap", // the Torn Journal Scraps card art, titled underneath
+  "places%2F", // destination postcards in the rack, the place name printed underneath (Batch 12)
 ];
 
-const ROUTES = [...allPages().map((p) => p.href), "/heroes/cera"];
+const ROUTES = [...allPages().map((p) => p.href), "/heroes/cera", "/world/frostfell/frostfell-post"];
 
 test("every image has alt text, and empty alt only on audited decorative images", async ({ page }) => {
   test.slow();

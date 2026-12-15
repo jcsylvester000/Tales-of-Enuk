@@ -2228,6 +2228,348 @@
       "spoiler": "None (Meridian townsfolk bust)",
       "use": "World: Meridian locals",
       "maxWidth": 320
+    },
+    {
+      "id": "lv-towns-01",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_towns_01.png.png",
+      "kind": "image",
+      "out": "places/towns-01",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-towns-02",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_towns_02.png.png",
+      "kind": "image",
+      "out": "places/towns-02",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-towns-04",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_towns_04.png.png",
+      "kind": "image",
+      "out": "places/towns-04",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-towns-09",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_towns_09.png.png",
+      "kind": "image",
+      "out": "places/towns-09",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-towns-10",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_towns_10.png.png",
+      "kind": "image",
+      "out": "places/towns-10",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-towns-11",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_towns_11.png.png",
+      "kind": "image",
+      "out": "places/towns-11",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-towns-13",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_towns_13.png.png",
+      "kind": "image",
+      "out": "places/towns-13",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-towns-15",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_towns_15.png.png",
+      "kind": "image",
+      "out": "places/towns-15",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-towns-21",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_towns_21.png.png",
+      "kind": "image",
+      "out": "places/towns-21",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-dungeons-01",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_dungeons_01.png.png",
+      "kind": "image",
+      "out": "places/dungeons-01",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-dungeons-02",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_dungeons_02.png.png",
+      "kind": "image",
+      "out": "places/dungeons-02",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-dungeons-03",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_dungeons_03.png.png",
+      "kind": "image",
+      "out": "places/dungeons-03",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-dungeons-04",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_dungeons_04.png.png",
+      "kind": "image",
+      "out": "places/dungeons-04",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-dungeons-10",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_dungeons_10.png.png",
+      "kind": "image",
+      "out": "places/dungeons-10",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-dungeons-11",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_dungeons_11.png.png",
+      "kind": "image",
+      "out": "places/dungeons-11",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-battle-01",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_battle_01.png.png",
+      "kind": "image",
+      "out": "places/battle-01",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-battle-02",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_battle_02.png.png",
+      "kind": "image",
+      "out": "places/battle-02",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-battle-04",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_battle_04.png.png",
+      "kind": "image",
+      "out": "places/battle-04",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-battle-05",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_battle_05.png.png",
+      "kind": "image",
+      "out": "places/battle-05",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-battle-07",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_battle_07.png.png",
+      "kind": "image",
+      "out": "places/battle-07",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-battle-08",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_battle_08.png.png",
+      "kind": "image",
+      "out": "places/battle-08",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-battle-09",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_battle_09.png.png",
+      "kind": "image",
+      "out": "places/battle-09",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-battle-11",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_battle_11.png.png",
+      "kind": "image",
+      "out": "places/battle-11",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-battle-13",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_battle_13.png.png",
+      "kind": "image",
+      "out": "places/battle-13",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-battle-14",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_battle_14.png.png",
+      "kind": "image",
+      "out": "places/battle-14",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-battle-15",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_battle_15.png.png",
+      "kind": "image",
+      "out": "places/battle-15",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-world-01",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_world_01.png.png",
+      "kind": "image",
+      "out": "places/world-01",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-world-02",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_world_02.png.png",
+      "kind": "image",
+      "out": "places/world-02",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-world-03",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_world_03.png.png",
+      "kind": "image",
+      "out": "places/world-03",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-world-04",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_world_04.png.png",
+      "kind": "image",
+      "out": "places/world-04",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-fortress-01",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_fortress_01.png.png",
+      "kind": "image",
+      "out": "places/fortress-01",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-fortress-02",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_fortress_02.png.png",
+      "kind": "image",
+      "out": "places/fortress-02",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-fortress-03",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_fortress_03.png.png",
+      "kind": "image",
+      "out": "places/fortress-03",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-fortress-04",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_fortress_04.png.png",
+      "kind": "image",
+      "out": "places/fortress-04",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-fortress-06",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_fortress_06.png.png",
+      "kind": "image",
+      "out": "places/fortress-06",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-fortress-07",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_fortress_07.png.png",
+      "kind": "image",
+      "out": "places/fortress-07",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-fortress-08",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_fortress_08.png.png",
+      "kind": "image",
+      "out": "places/fortress-08",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
+    },
+    {
+      "id": "lv-fortress-09",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Locations and Levels/lv_fortress_09.png.png",
+      "kind": "image",
+      "out": "places/fortress-09",
+      "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
+      "use": "World destinations, quests, garage (Batch 12)",
+      "maxWidth": 1280
     }
-  ]
+]
 }

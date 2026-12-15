@@ -311,3 +311,18 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Batch 12 link from a place entry to its travel page */
+.visit {
+  margin-top: 4px;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  line-height: 1.6;
+  color: var(--ember-deep);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.visit:focus-visible {
+  outline: 3px solid var(--glow);
+  outline-offset: 3px;
+}

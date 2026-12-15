@@ -67,7 +67,8 @@
   outline: 3px solid var(--glow);
   outline-offset: -6px;
 }
-.tab[aria-current="page"] {
+.tab[aria-current="page"],
+.tab[aria-current="true"] {
   color: var(--ink);
   background: var(--gold);
   transform: none;

@@ -1,0 +1,15 @@
+.meter {
+  display: inline-flex;
+  gap: 4px;
+}
+.pip {
+  width: 16px;
+  height: 16px;
+  background: var(--parchment-edge);
+  border: 2px solid var(--black);
+  transform: rotate(45deg);
+}
+.pip[data-on] {
+  background: var(--ember);
+  box-shadow: inset -3px -3px 0 var(--ember-deep);
+}

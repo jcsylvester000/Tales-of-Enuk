@@ -1,5 +1,15 @@
 # Changelog
 
+## Batch 12 — Destinations: what to expect when you get there (2026-12-16)
+
+- **New page: Destinations** (`/world/destinations`, page 09 of The World): the Enuk travel guide. The whole world from above, one ring map per ring, a postcard rack of all 11 places with their kind and a danger meter, and a **Surprise trip!** button that picks one.
+- **A travel page for every place on the map** (`/world/<ring>/<place>`, 11 pages): a postcard of the place ("Greetings from…", stamp, postmark; day/night switch for Frostfell Post and Kael-Tora), a short welcome, _What to expect when you get here_, danger 1–5, what to pack, and the sights (dungeon areas, the save point, battle arenas, the road). Breadcrumbs and previous/next destination links. Content: `src/content/destinations.ts`; shop and building names come from the game's town data.
+- Ring pages: every place entry links to its travel page ("What to expect"). The map's readout has a **Travel guide** link next to "Read the entry".
+- **Side Quests → Fortification Battles:** four frontier forts (Timberline Keep, Mistveil Bastion, Sunken Watch, Canopy Citadel). **Ancient Vaults:** "Getting in", the buggy breach and the ruin inside. **Gallery → Garage:** the mobile base convoy and the Mekka bay.
+- Art: 38 panels from the studio's Locations and Levels storyboard (now canon art for places), spoiler-checked; the rest stay off the site.
+- Under the hood: `pageFor()` and the index tabs treat a deeper route as part of its parent tab (`parentTab()`; the ring tab stays lit with `aria-current="true"`); the proxy gives a real 404 for an unknown or mismatched `/world/<ring>/<place>`.
+- Tests: new `tests/destinations.spec.ts`; the axe and alt-text checks cover the new pages.
+
 ## Batch 11 — The Language of Enuk, and the heroes' official look (2026-12-15)
 
 - **New section: The Language of Enuk** (`/language`, pages 42–47; it replaces the Talen Codex tab in the menu). Content comes from the studio's Enukar Language Bible v1.0, with the self-hosted Talri font.

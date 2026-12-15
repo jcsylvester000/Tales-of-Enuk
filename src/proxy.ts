@@ -4,8 +4,11 @@ import { RINGS } from "@/content/regions";
 
 const KNOWN: Record<string, Set<string>> = {
   heroes: new Set(HEROES.map((h) => h.slug)),
-  world: new Set([...RINGS.map((r) => r.id), "guide"]), // Batch 10: /world/<ring> and /world/guide
+  world: new Set([...RINGS.map((r) => r.id), "guide", "destinations"]), // Batch 10: /world/<ring> and /world/guide
 };
+
+/** Batch 12: destination pages /world/<ring>/<place>; only a place that belongs to that ring exists. */
+const PLACES = new Set(RINGS.flatMap((r) => r.places.map((p) => `${r.id}/${p.id}`)));
 
 /**
  * Real 404s for unknown hero and ring pages. With Cache Components the prerendered shell starts a 200 response
@@ -15,12 +18,13 @@ const KNOWN: Record<string, Set<string>> = {
  * and a 404.
  */
 export function proxy(request: NextRequest) {
-  const [, section = "", slug = ""] = request.nextUrl.pathname.split("/");
-  if (!KNOWN[section]?.has(slug)) {
+  const [, section = "", slug = "", sub] = request.nextUrl.pathname.replace(/\/$/, "").split("/");
+  const ok = sub === undefined ? KNOWN[section]?.has(slug) : section === "world" && PLACES.has(`${slug}/${sub}`);
+  if (!ok) {
     return NextResponse.rewrite(new URL("/__no-such-page", request.url));
   }
 }
 
 export const config = {
-  matcher: ["/heroes/:slug", "/world/:slug"],
+  matcher: ["/heroes/:slug", "/world/:slug", "/world/:slug/:place"],
 };

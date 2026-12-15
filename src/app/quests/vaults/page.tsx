@@ -54,6 +54,28 @@ export default function QuestVaultsPage() {
               />
             </figure>
           </div>
+          <ul className={pages.strip} aria-label="Getting in">
+            <li>
+              <figure className={pages.figure}>
+                <Pic
+                  id="lv-fortress-09"
+                  alt="Storyboard: heroes ram a six-wheeled buggy through collapsing sand, revealing a golden domed vault below."
+                  sizes="(max-width: 900px) 90vw, 560px"
+                />
+                <figcaption>Step one: hit the quicksand hard enough. Storyboard concept.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure className={pages.figure}>
+                <Pic
+                  id="lv-dungeons-11"
+                  alt="Storyboard: four heroes on a sandy ledge inside a ruin of arches, aqueducts and a brass astrolabe."
+                  sizes="(max-width: 900px) 90vw, 560px"
+                />
+                <figcaption>Step two: you&apos;re in. The aqueducts go down a long way. Storyboard concept.</figcaption>
+              </figure>
+            </li>
+          </ul>
           <ol className={styles.tiers}>
             {DUNGEON_TIERS.map((t, i) => (
               <li key={t.id}>

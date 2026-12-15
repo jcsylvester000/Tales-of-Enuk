@@ -179,6 +179,13 @@ export function Atlas() {
             >
               Read the entry
             </Link>
+            <Link
+              className={styles.more}
+              href={`/world/${selRing.id}/${selected.id}`}
+              transitionTypes={["page-forward"]}
+            >
+              Travel guide
+            </Link>
           </div>
         </DialogFrame>
       </div>

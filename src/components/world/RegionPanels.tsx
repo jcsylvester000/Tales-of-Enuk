@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Parallax } from "@/components/fx/Parallax";
 import { Particles } from "@/components/fx/Particles";
@@ -83,6 +84,9 @@ export function RegionPanels({ only }: { only?: RingId } = {}) {
                       <span className={styles.kind}>{p.kind}</span>
                       <h3 className={styles.placeName}>{p.name}</h3>
                       <p className={styles.hook}>{p.hook}</p>
+                      <Link href={`/world/${ring.id}/${p.id}`} className={styles.visit}>
+                        What to expect<span className="sr-only"> at {p.name}</span> →
+                      </Link>
                     </li>
                   );
                 })}

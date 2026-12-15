@@ -1503,5 +1503,233 @@
     "src": "/assets/world/locals/scrapforge-tobin.webp",
     "width": 320,
     "height": 384
+  },
+  "lv-towns-01": {
+    "id": "lv-towns-01",
+    "src": "/assets/places/towns-01.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-towns-02": {
+    "id": "lv-towns-02",
+    "src": "/assets/places/towns-02.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-towns-04": {
+    "id": "lv-towns-04",
+    "src": "/assets/places/towns-04.webp",
+    "width": 1280,
+    "height": 721
+  },
+  "lv-towns-09": {
+    "id": "lv-towns-09",
+    "src": "/assets/places/towns-09.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-towns-10": {
+    "id": "lv-towns-10",
+    "src": "/assets/places/towns-10.webp",
+    "width": 1280,
+    "height": 721
+  },
+  "lv-towns-11": {
+    "id": "lv-towns-11",
+    "src": "/assets/places/towns-11.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-towns-13": {
+    "id": "lv-towns-13",
+    "src": "/assets/places/towns-13.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-towns-15": {
+    "id": "lv-towns-15",
+    "src": "/assets/places/towns-15.webp",
+    "width": 1280,
+    "height": 721
+  },
+  "lv-towns-21": {
+    "id": "lv-towns-21",
+    "src": "/assets/places/towns-21.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-dungeons-01": {
+    "id": "lv-dungeons-01",
+    "src": "/assets/places/dungeons-01.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-dungeons-02": {
+    "id": "lv-dungeons-02",
+    "src": "/assets/places/dungeons-02.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-dungeons-03": {
+    "id": "lv-dungeons-03",
+    "src": "/assets/places/dungeons-03.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-dungeons-04": {
+    "id": "lv-dungeons-04",
+    "src": "/assets/places/dungeons-04.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-dungeons-10": {
+    "id": "lv-dungeons-10",
+    "src": "/assets/places/dungeons-10.webp",
+    "width": 1280,
+    "height": 721
+  },
+  "lv-dungeons-11": {
+    "id": "lv-dungeons-11",
+    "src": "/assets/places/dungeons-11.webp",
+    "width": 1280,
+    "height": 721
+  },
+  "lv-battle-01": {
+    "id": "lv-battle-01",
+    "src": "/assets/places/battle-01.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-battle-02": {
+    "id": "lv-battle-02",
+    "src": "/assets/places/battle-02.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-battle-04": {
+    "id": "lv-battle-04",
+    "src": "/assets/places/battle-04.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-battle-05": {
+    "id": "lv-battle-05",
+    "src": "/assets/places/battle-05.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-battle-07": {
+    "id": "lv-battle-07",
+    "src": "/assets/places/battle-07.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-battle-08": {
+    "id": "lv-battle-08",
+    "src": "/assets/places/battle-08.webp",
+    "width": 1280,
+    "height": 721
+  },
+  "lv-battle-09": {
+    "id": "lv-battle-09",
+    "src": "/assets/places/battle-09.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-battle-11": {
+    "id": "lv-battle-11",
+    "src": "/assets/places/battle-11.webp",
+    "width": 1280,
+    "height": 721
+  },
+  "lv-battle-13": {
+    "id": "lv-battle-13",
+    "src": "/assets/places/battle-13.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-battle-14": {
+    "id": "lv-battle-14",
+    "src": "/assets/places/battle-14.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-battle-15": {
+    "id": "lv-battle-15",
+    "src": "/assets/places/battle-15.webp",
+    "width": 1280,
+    "height": 721
+  },
+  "lv-world-01": {
+    "id": "lv-world-01",
+    "src": "/assets/places/world-01.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-world-02": {
+    "id": "lv-world-02",
+    "src": "/assets/places/world-02.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-world-03": {
+    "id": "lv-world-03",
+    "src": "/assets/places/world-03.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-world-04": {
+    "id": "lv-world-04",
+    "src": "/assets/places/world-04.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-fortress-01": {
+    "id": "lv-fortress-01",
+    "src": "/assets/places/fortress-01.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-fortress-02": {
+    "id": "lv-fortress-02",
+    "src": "/assets/places/fortress-02.webp",
+    "width": 1280,
+    "height": 721
+  },
+  "lv-fortress-03": {
+    "id": "lv-fortress-03",
+    "src": "/assets/places/fortress-03.webp",
+    "width": 1280,
+    "height": 721
+  },
+  "lv-fortress-04": {
+    "id": "lv-fortress-04",
+    "src": "/assets/places/fortress-04.webp",
+    "width": 1280,
+    "height": 721
+  },
+  "lv-fortress-06": {
+    "id": "lv-fortress-06",
+    "src": "/assets/places/fortress-06.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-fortress-07": {
+    "id": "lv-fortress-07",
+    "src": "/assets/places/fortress-07.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "lv-fortress-08": {
+    "id": "lv-fortress-08",
+    "src": "/assets/places/fortress-08.webp",
+    "width": 1280,
+    "height": 721
+  },
+  "lv-fortress-09": {
+    "id": "lv-fortress-09",
+    "src": "/assets/places/fortress-09.webp",
+    "width": 1280,
+    "height": 721
   }
 }

@@ -62,6 +62,14 @@ export const SECTIONS: Section[] = [
         blurb: "Ring III, the desert: Aethel-Sol, Mirage Oasis, Scrap-Forge, Neo-Luxor and the people who live there.",
       },
       {
+        href: "/world/destinations",
+        label: "Destinations",
+        title: "Destinations: the Enuk travel guide",
+        page: "09",
+        blurb:
+          "Eleven places to visit in Enuk, from snowy Frostfell Post to neon Neo-Luxor. Pick a postcard and see what's waiting when you get there.",
+      },
+      {
         href: "/world/guide",
         label: "Strategy Guide",
         title: "Frostfell strategy guide",
@@ -301,8 +309,22 @@ export function allPages(): Tab[] {
 export function pageFor(pathname: string): Tab | null {
   const exact = allPages().find((t) => t.href === pathname);
   if (exact) return exact;
+  const parent = parentTab(pathname, allPages());
+  if (parent) return parent;
   const s = sectionFor(pathname);
   return s ? { href: s.href, label: s.label, title: s.title, page: s.page, blurb: s.blurb } : null;
+}
+
+/**
+ * Batch 12: the page a deeper route belongs to, e.g. /world/frostfell/frostfell-post → the Frostfell Rim tab
+ * (the longest tab route that is a folder of the path; a section's root tab only counts when nothing longer does).
+ */
+export function parentTab(pathname: string, tabs: Tab[]): Tab | null {
+  return (
+    tabs
+      .filter((t) => t.href !== "/" && pathname.startsWith(t.href + "/"))
+      .sort((a, b) => b.href.length - a.href.length)[0] ?? null
+  );
 }
 
 /** A tab by its exact route (for a sub-page's metadata). */

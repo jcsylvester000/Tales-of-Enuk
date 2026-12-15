@@ -29,6 +29,34 @@ function Pic({ id, alt, sizes }: { id: string; alt: string; sizes: string }) {
   return <Image src={a.src} alt={alt} width={a.width} height={a.height} sizes={sizes} />;
 }
 
+/** Batch 12 The four Chapter III fort sites from the Locations and Levels storyboard. */
+const FORTS = [
+  {
+    id: "lv-fortress-01",
+    name: "Timberline Keep",
+    note: "where the forest meets the snow",
+    alt: "Storyboard: a stone keep among pines on the snow line, with an army marching up the road towards it.",
+  },
+  {
+    id: "lv-fortress-02",
+    name: "Mistveil Bastion",
+    note: "a castle above a river gorge, wrapped in mist",
+    alt: "Storyboard: a walled castle over a misty river gorge with waterfalls and bridges, enemies closing in.",
+  },
+  {
+    id: "lv-fortress-03",
+    name: "Sunken Watch",
+    note: "a fort between glowing chasms",
+    alt: "Storyboard: a fort on a rock island between canyons of glowing blue water, troops crossing the bridges.",
+  },
+  {
+    id: "lv-fortress-04",
+    name: "Canopy Citadel",
+    note: "a gold-domed citadel high in the trees",
+    alt: "Storyboard: a gold-domed citadel on a cliff of giant trees, with an army climbing the switchback road.",
+  },
+];
+
 export default function QuestSiegesPage() {
   return (
     <PageTurn>
@@ -55,6 +83,27 @@ export default function QuestSiegesPage() {
               <li>Turrets and traps take their own turns, right alongside your heroes.</li>
             </ul>
           </div>
+        </div>
+        <div>
+          <h3 className={`${pages.h2} ${pages.stripHead}`} id="forts-h">
+            Four forts on the frontier
+          </h3>
+          <p className={pages.lede}>
+            In the Heartlands the walls you defend are real places on the map. Here are four of them, armies already on
+            the road.
+          </p>
+          <ul className={pages.strip} aria-labelledby="forts-h" data-testid="forts">
+            {FORTS.map((f) => (
+              <li key={f.id}>
+                <figure className={pages.figure}>
+                  <Pic id={f.id} alt={f.alt} sizes="(max-width: 900px) 90vw, 560px" />
+                  <figcaption>
+                    <strong>{f.name}</strong> · {f.note}
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </PageTurn>

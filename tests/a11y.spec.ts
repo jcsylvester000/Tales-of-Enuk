@@ -7,7 +7,14 @@ import { allPages } from "../src/content/site";
  * switched on, because the busy spreads must stay readable with every effect on. Manual screen-reader passes
  * (NVDA, VoiceOver) are still owner tasks; this catches regressions between them.
  */
-const ROUTES = [...allPages().map((p) => p.href), "/heroes/cera", "/editors-desk", "/fan/frostfell-shrine"];
+const ROUTES = [
+  ...allPages().map((p) => p.href),
+  "/heroes/cera",
+  "/editors-desk",
+  "/fan/frostfell-shrine",
+  "/world/frostfell/frostfell-post",
+  "/world/meridian/scrap-forge",
+];
 
 for (const r of ROUTES) {
   test(`axe: no WCAG A/AA violations on ${r}`, async ({ page }) => {

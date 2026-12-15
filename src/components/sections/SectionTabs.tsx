@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type CSSProperties } from "react";
-import type { Tab } from "@/content/site";
+import { parentTab, type Tab } from "@/content/site";
 import styles from "./SectionTabs.module.css";
 
 /**
@@ -13,7 +13,10 @@ import styles from "./SectionTabs.module.css";
  */
 export function SectionTabs({ label, tabs, tone = "paper" }: { label: string; tabs: Tab[]; tone?: "paper" | "night" }) {
   const path = usePathname();
-  const current = tabs.findIndex((t) => t.href === path);
+  const exact = tabs.findIndex((t) => t.href === path);
+  // Batch 12: on a deeper page (a destination under a ring) the ring's tab stays lit.
+  const parent = exact < 0 ? parentTab(path, tabs) : null;
+  const current = exact >= 0 ? exact : parent ? tabs.indexOf(parent) : -1;
   const row = useRef<HTMLOListElement>(null);
   // On a phone the row scrolls sideways: bring the current tab into view (sideways only, never the page).
   useEffect(() => {
@@ -33,7 +36,7 @@ export function SectionTabs({ label, tabs, tone = "paper" }: { label: string; ta
               <Link
                 href={t.href}
                 className={styles.tab}
-                aria-current={on ? "page" : undefined}
+                aria-current={on ? (exact >= 0 ? "page" : "true") : undefined}
                 transitionTypes={[current < 0 || i >= current ? "page-forward" : "page-back"]}
                 scroll={false}
               >
