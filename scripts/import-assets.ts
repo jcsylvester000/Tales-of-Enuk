@@ -193,7 +193,21 @@ async function run() {
     const url = (p: string) => "/assets/" + path.relative(PUBLIC, p).split(path.sep).join("/");
 
     if (e.kind === "image") {
-      const img = sharp(e.keyMagenta ? await keyOutMagenta(src) : src);
+      let input: string | Buffer = e.keyMagenta ? await keyOutMagenta(src) : src;
+      if (e.crop) {
+        // Reframe a picture (e.g. a bust whose source framing is off-centre) before scaling.
+        input = await sharp(input).extract(e.crop).ensureAlpha().png().toBuffer();
+        if (e.fadeBottom) {
+          const { width, height } = e.crop;
+          const fade = Buffer.from(
+            `<svg width="${width}" height="${height}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">` +
+              `<stop offset="${(1 - e.fadeBottom / height).toFixed(3)}" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>` +
+              `</linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`,
+          );
+          input = await sharp(input).composite([{ input: fade, blend: "dest-in" }]).png().toBuffer();
+        }
+      }
+      const img = sharp(input);
       const meta = await img.metadata();
       const w = Math.min(meta.width ?? 1920, e.maxWidth ?? 1920);
       const file = `${base}.webp`;

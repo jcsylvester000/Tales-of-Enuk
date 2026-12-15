@@ -14,6 +14,7 @@ Dispatches from the ENUK – Tales of Luna studio, one per push. Newest first.
 
 - **The Language of Enuk**, a whole new section: learn your first words with flip cards, browse an 85-phrase phrasebook, take the pop quiz (can you earn _Talen Scholar_?), **write your own name in Talri** and save it as a picture, count to 1,728 the Enukar way (they count in twelves, like a clock), and forge yourself an Enukar name.
 - **The heroes' official look.** The seven heroes now wear their final character-sheet art across the whole site, and every hero page has a model sheet showing them front, side, back and mid-stride.
+- **Lyra, front and centre.** Her hero tile was showing more hair than Time Mage; her portrait is now properly framed.
 - **More of the desert.** Fifteen new faces around the Sunken Meridian, storyboard stills on the quest board, and a buggy chase in the garage.
 
 **Changes under the hood.** The Talen Codex moved into the Language section, and the old link still works. Every new page passes the accessibility, phone and search checks.

@@ -13,6 +13,7 @@
 - **The heroes' official look (owner, 2026-12-15: the Character Sheets are canon).** Every hero's main art (hero select, hero pages, attract mode, print cards) is now the painted figure from their character sheet. Their busts (tiles, turn ribbon, Tech cards, reviews, stickers) are cut from that same art, and their pixel sprite is the sheet's front view.
   - New **model sheet** on every hero page: front, side, back and walk.
   - New share cards for all seven heroes.
+  - Lyra's bust is cut from her painted art on the site (the game's bust file is framed off-centre), so her face sits in the frame on the hero tiles, turn ribbon, cards and stickers.
   - Still on the older art until the new animation sets exist: the walking Malakor in the nav bar, the Arts reels and the gallery posters.
 - **Side Quests:** each quest on the board now carries its storyboard still.
 - **Gallery → Garage:** a "Road test" storyboard of a buggy chase.

@@ -188,9 +188,12 @@
     },
     {
       "id": "lyra-portrait",
-      "src": "5 - Final Application/Enuk - Tales/art/ui/portraits/hero_lyra.png",
+      "src": "5 - Final Application/Enuk - Tales/art/characters/lyra/lyra_art.png",
       "kind": "image",
-      "out": "heroes/lyra-portrait",
+      "crop": { "left": 140, "top": 62, "width": 330, "height": 387 },
+      "fadeBottom": 70,
+      "note": "The game's bust hero_lyra.png is framed off-centre (face at the left edge), so the website cuts its own bust from the canon painted art.",
+      "out": "heroes/lyra-bust",
       "spoiler": "None (canon bust from the character sheet, DEC-138)",
       "use": "Tiles, turn ribbon",
       "maxWidth": 512

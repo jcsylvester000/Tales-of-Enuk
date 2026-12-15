@@ -134,9 +134,9 @@
   },
   "lyra-portrait": {
     "id": "lyra-portrait",
-    "src": "/assets/heroes/lyra-portrait.webp",
-    "width": 512,
-    "height": 600
+    "src": "/assets/heroes/lyra-bust.webp",
+    "width": 330,
+    "height": 387
   },
   "lyra-px-idle": {
     "id": "lyra-px-idle",
