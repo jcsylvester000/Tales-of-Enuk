@@ -52,3 +52,6 @@ next-env.d.ts
 
 # ad-hoc audit and screenshot scripts (cloud only; the spoiler audit list must never be pushed)
 /.shots/
+
+# Python bytecode from scripts/workbench-cut.py (Batch 13)
+__pycache__/

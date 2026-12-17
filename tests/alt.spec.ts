@@ -22,6 +22,7 @@ const DECORATIVE = [
   "%2Fsq-", // quest-board card art, the quest title is printed under it
   "quests%2Fjournal-scrap", // the Torn Journal Scraps card art, titled underneath
   "places%2F", // destination postcards in the rack, the place name printed underneath (Batch 12)
+  "workbench%2F", // turntable piece thumbnails, each named on its button (Batch 13)
 ];
 
 const ROUTES = [...allPages().map((p) => p.href), "/heroes/cera", "/world/frostfell/frostfell-post"];

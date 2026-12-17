@@ -1,0 +1,318 @@
+/* Batch 13 The Workbench: turntable, tile painter and stage builder. Paper page, brass trim. */
+
+/* ---------- Turntable ---------- */
+.turntable {
+  display: grid;
+  gap: var(--space-4);
+}
+.shelves,
+.sides {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.shelfBtn,
+.sideBtn,
+.actionBtn {
+  min-height: 44px;
+  padding: 10px 14px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--parchment);
+  border: 3px solid var(--black);
+  box-shadow: 3px 3px 0 var(--black);
+  cursor: pointer;
+}
+.shelfBtn[aria-pressed="true"],
+.sideBtn[aria-pressed="true"],
+.actionBtn[aria-pressed="true"] {
+  color: var(--white);
+  background: var(--night);
+  box-shadow: 3px 3px 0 var(--brass);
+}
+.actionBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.shelfBtn:focus-visible,
+.sideBtn:focus-visible,
+.actionBtn:focus-visible,
+.pieceBtn:focus-visible,
+.swatch:focus-visible,
+.cell:focus-visible {
+  outline: 3px solid var(--glow);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+.bench {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+.pieces {
+  display: grid;
+  gap: 6px;
+  max-height: 560px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+}
+.pieceBtn {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  color: var(--night);
+  background: var(--white);
+  border: 2px solid var(--black);
+  cursor: pointer;
+}
+.pieceBtn img {
+  width: 52px;
+  height: 46px;
+  object-fit: contain;
+}
+.pieceBtn[aria-pressed="true"] {
+  background: var(--gold);
+  box-shadow: inset 4px 0 0 var(--ember-deep);
+}
+
+.stage {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+.plinth {
+  display: grid;
+  place-items: center;
+  min-height: clamp(280px, 42vw, 520px);
+  padding: var(--space-5);
+  background:
+    radial-gradient(ellipse 60% 14% at 50% 88%, color-mix(in srgb, var(--black) 35%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--night) 0%, color-mix(in srgb, var(--night) 70%, var(--violet)) 100%);
+  border: 4px solid var(--black);
+  box-shadow: var(--shadow-hard);
+}
+.model {
+  max-width: 100%;
+  max-height: clamp(240px, 38vw, 480px);
+  width: auto;
+  height: auto;
+  filter: drop-shadow(0 6px 0 color-mix(in srgb, var(--black) 45%, transparent));
+}
+.stage[data-apart] .model {
+  max-height: none;
+}
+.stage figcaption {
+  font-size: 16px;
+  line-height: 1.4;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+
+/* ---------- Tile painter ---------- */
+.painter {
+  display: grid;
+  grid-template-columns: minmax(200px, 280px) 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+.palette {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.swatch {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  background-size: cover;
+  background-position: center;
+  border: 3px solid var(--black);
+  cursor: pointer;
+}
+.swatch span {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 3px 2px;
+  font-family: var(--font-pixel);
+  font-size: 6px;
+  line-height: 1.4;
+  color: var(--white);
+  background: color-mix(in srgb, var(--black) 72%, transparent);
+}
+.swatch[aria-pressed="true"] {
+  outline: 4px solid var(--ember);
+  outline-offset: 1px;
+}
+.paintBox {
+  display: grid;
+  gap: var(--space-3);
+}
+.grid {
+  display: grid;
+  border: 4px solid var(--black);
+  box-shadow: var(--shadow-hard);
+  background: var(--night);
+}
+.cell {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  background-size: cover;
+  background-position: center;
+  border: 0;
+  cursor: crosshair;
+  image-rendering: pixelated;
+}
+.cell:hover {
+  filter: brightness(1.15);
+}
+.paintActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- Stage builder ---------- */
+.stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stageCard {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 10px;
+  background: var(--white);
+  border: 3px solid var(--black);
+  box-shadow: var(--shadow-hard);
+}
+.stageCard figcaption {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.wipe {
+  position: relative;
+  aspect-ratio: 1672 / 941;
+  overflow: hidden;
+  border: 2px solid var(--black);
+  background: var(--night);
+}
+.wipe img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wipeTop {
+  clip-path: inset(0 calc(100% - var(--cut, 50%)) 0 0);
+}
+.wipeLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--cut, 50%);
+  width: 3px;
+  margin-left: -1px;
+  background: var(--gold);
+  box-shadow: 0 0 0 1px var(--black);
+}
+.wipeLabel {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--slate);
+}
+.wipeLabel input {
+  width: 100%;
+  min-height: 32px;
+  accent-color: var(--ember-deep);
+}
+
+/* ---------- shelves of extras and cutaways ---------- */
+.cutaways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.blueprint {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  padding: var(--space-4);
+  color: var(--white);
+  background:
+    linear-gradient(color-mix(in srgb, var(--white) 8%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, color-mix(in srgb, var(--white) 8%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--night);
+  border: 3px solid var(--black);
+  box-shadow: var(--shadow-hard);
+}
+.blueprint img {
+  width: 100%;
+  height: auto;
+}
+.blueprint figcaption {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.blueprint strong {
+  color: var(--gold);
+}
+
+@media (max-width: 900px) {
+  .bench,
+  .painter {
+    grid-template-columns: 1fr;
+  }
+  .pieces {
+    display: flex;
+    max-height: none;
+    overflow-x: auto;
+  }
+  .pieces li {
+    flex: 0 0 170px;
+  }
+  .palette {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .palette {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stickerRow {
+  margin: var(--space-2) 0 var(--space-5);
+}
+.after {
+  margin-top: var(--space-5);
+}

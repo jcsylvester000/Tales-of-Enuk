@@ -29,6 +29,8 @@ export interface Destination {
   danger: 1 | 2 | 3 | 4 | 5;
   pack: string;
   shots: Shot[];
+  /** Batch 13: a link to more about this place elsewhere in the issue. */
+  more?: { href: string; label: string };
 }
 
 export const DESTINATIONS: Destination[] = [
@@ -52,6 +54,7 @@ export const DESTINATIONS: Destination[] = [
     ],
     danger: 1,
     pack: "A thick cloak. Everything else you can buy in the square.",
+    more: { href: "/gallery/workbench", label: "Turn the town's buildings round on the Workbench" },
     shots: [
       {
         id: "lv-towns-21",
@@ -86,6 +89,7 @@ export const DESTINATIONS: Destination[] = [
     ],
     danger: 3,
     pack: "Something warm to drink, and a healthy fear of icicles.",
+    more: { href: "/gallery/workbench", label: "See the Fissure being built on the Workbench" },
     shots: [
       {
         id: "lv-dungeons-02",

@@ -6,6 +6,26 @@ Dispatches from the ENUK – Tales of Luna studio, one per push. Newest first.
 
 ---
 
+## 18 December 2026 — Pick it up and turn it round
+
+**Story development.** Frostfell is being rebuilt in 3D. The art team has finished the first full set of reference sheets for Chapter II: every building in town, the walls, the road north, the Glacial Fissure and its battle stages, each painted from four sides and from above, then taken apart piece by piece so the 3D builders can put it back together.
+
+**New on the site**
+
+- **The Workbench**, a new page in the Gallery (page 41). Pick up any of 37 pieces, from Bram's Hearthlight to an ice bridge, look at it from the front, sides, back and top, hit **Spin**, or **Take it apart** to see every roof, door and chimney laid out.
+- **Paint a patch of the Rim**: twelve real ground tiles from the game and an 8 × 5 grid. Make a path, a pond or a plaza.
+- **Build a battle stage**: drag a slider from a bare floor plate to the finished stage, for four of Chapter II's fights.
+- **Cutaways**: the town island, the buildings, the road and the Fissure, sliced open to show how high everything sits.
+- Frostfell Post and the Glacial Fissure's travel pages now link to the Workbench.
+
+**Changes under the hood.** A new cutting script turns the artists' sheets into the site's pictures, and the new page passes the accessibility, phone and browser checks.
+
+**Coming up.** More of the Rim as it's built, and the site's launch.
+
+_Concept art and work in progress throughout: these are reference sheets for the 3D build, and the finished game will look different._
+
+---
+
 ## 16 December 2026 — Wish you were here!
 
 **Story development.** The studio has finished painting Enuk's places: every town, dungeon and battlefield in the game now has an official establishing shot, and those pictures are the look the levels are being built to. From the frozen square of Frostfell Post to a whole town living inside a fallen giant, it's starting to feel like somewhere you could visit.

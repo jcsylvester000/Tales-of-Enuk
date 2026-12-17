@@ -205,6 +205,14 @@ export const SECTIONS: Section[] = [
         blurb:
           "A buyer's guide to the fortress buggies: three chassis, bolt-on parts and the other machines in the garage.",
       },
+      {
+        href: "/gallery/workbench",
+        label: "Workbench",
+        title: "The Workbench: building Frostfell in 3D",
+        page: "41",
+        blurb:
+          "Spin Frostfell's buildings round from every side, take them apart, paint your own patch of ground and see how a battle stage is built.",
+      },
     ],
   },
   {

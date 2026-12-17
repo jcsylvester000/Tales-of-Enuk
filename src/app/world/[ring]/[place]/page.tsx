@@ -99,6 +99,11 @@ export default async function DestinationPage({ params }: PageProps<"/world/[rin
               <span className={styles.label}>Pack</span>
               <span>{d.pack}</span>
             </div>
+            {d.more && (
+              <Link href={d.more.href} className={styles.more}>
+                {d.more.label} <span aria-hidden>→</span>
+              </Link>
+            )}
           </aside>
         </div>
 

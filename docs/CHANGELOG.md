@@ -1,5 +1,17 @@
 # Changelog
 
+## Batch 13 — The Workbench: Frostfell in 3D (2026-12-18)
+
+- **New page: Gallery → Workbench** (`/gallery/workbench`, page 41), from the studio's Frostfell Region – Chapter 2 3D reference sheets.
+  - **Turntable:** 37 pieces on five shelves (Frostfell Post, walls and edges, the Northern Wilds, the Glacial Fissure, world-map pieces). Front, right, back, left, top and 3D views; **Spin** (off with reduced motion); **Take it apart** shows the exploded parts sheet for the 10 town buildings.
+  - **Tile painter:** 12 ground tiles from the Terrain Kit on an 8 × 5 grid; fill and start again.
+  - **Battle stages:** four stages with a range-slider wipe from floor plate to finished set.
+  - **Cutaways:** four elevation sheets, plus the chest and ice-spike sheets.
+- Frostfell Post and Glacial Fissure travel pages link to the Workbench (`Destination.more`).
+- New `scripts/workbench-cut.py` (Python 3 + Pillow, numpy, scipy): keys out the magenta, finds each view on a sheet and writes `public/assets/workbench/*.webp` (238 pictures, 14 MB) and `src/content/workbench.generated.json`. Content and names in `src/content/workbench.ts`; components in `src/components/workbench/`.
+- Some sheets stay off the site for spoilers; some pieces carry the site's own names.
+- Tests: new `tests/workbench.spec.ts`; full run 272 (262 pass, 10 skipped by design); cross-browser 6/6.
+
 ## Batch 12 — Destinations: what to expect when you get there (2026-12-16)
 
 - **New page: Destinations** (`/world/destinations`, page 09 of The World): the Enuk travel guide. The whole world from above, one ring map per ring, a postcard rack of all 11 places with their kind and a danger meter, and a **Surprise trip!** button that picks one.
