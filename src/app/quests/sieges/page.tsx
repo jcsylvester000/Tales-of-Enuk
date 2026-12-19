@@ -5,6 +5,8 @@ import pages from "../../pages.module.css";
 import styles from "../quests.module.css";
 import { PageTurn } from "@/components/chrome/PageTurn";
 import { tabByHref } from "@/content/site";
+import { SIEGE_FOES } from "@/content/quests";
+import { DangerMeter } from "@/components/world/DangerMeter";
 
 const tab = tabByHref("/quests/sieges");
 
@@ -104,6 +106,38 @@ export default function QuestSiegesPage() {
               </li>
             ))}
           </ul>
+        </div>
+        <div>
+          <h3 className={`${pages.h2} ${pages.stripHead}`} id="foes-h">
+            Know your siege foes
+          </h3>
+          <p className={pages.lede}>
+            Cut out and keep on the battlements. Six of the things that come over the hill when the drums start, and our
+            advice on each.
+          </p>
+          <ul className={styles.foes} aria-labelledby="foes-h" data-testid="siege-foes">
+            {SIEGE_FOES.map((f) => (
+              <li key={f.id} className={styles.foe}>
+                <div className={styles.foeArt}>
+                  <Pic id={f.id} alt={f.alt} sizes="(max-width: 700px) 70vw, 280px" />
+                </div>
+                <h4 className={styles.foeName}>{f.name}</h4>
+                <dl className={styles.foeFacts}>
+                  <dt>Spot it</dt>
+                  <dd>{f.spot}</dd>
+                  <dt>What it does</dt>
+                  <dd>{f.job}</dd>
+                  <dt>Our tip</dt>
+                  <dd>{f.tip}</dd>
+                  <dt>Threat</dt>
+                  <dd>
+                    <DangerMeter level={f.threat} label="Threat" />
+                  </dd>
+                </dl>
+              </li>
+            ))}
+          </ul>
+          <p className={pages.note}>Concept art: the finished enemies will look different.</p>
         </div>
       </section>
     </PageTurn>

@@ -6,6 +6,20 @@ Dispatches from the ENUK – Tales of Luna studio, one per push. Newest first.
 
 ---
 
+## 20 December 2026 — Here they come
+
+**Story development.** The art team has been painting the armies of the Heartlands sieges: walking catapults, wall-climbing wraiths and beasts built to eat gates. They're the ones you'll be holding the forts against in the Fortification Battles.
+
+**New on the site**
+
+- **Know your siege foes** on the Fortification Battles page (Side Quests, page 34): six spotter's cards, each with what to look for, what it does, our advice and a threat meter. Cut out and keep on the battlements.
+
+**Coming up.** More of the siege army as it's painted, and the site's launch.
+
+_Concept art and work in progress throughout: the finished enemies will look different._
+
+---
+
 ## 18 December 2026 — Pick it up and turn it round
 
 **Story development.** Frostfell is being rebuilt in 3D. The art team has finished the first full set of reference sheets for Chapter II: every building in town, the walls, the road north, the Glacial Fissure and its battle stages, each painted from four sides and from above, then taken apart piece by piece so the 3D builders can put it back together.

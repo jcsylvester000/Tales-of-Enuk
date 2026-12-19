@@ -1731,5 +1731,41 @@
     "src": "/assets/places/fortress-09.webp",
     "width": 1280,
     "height": 721
+  },
+  "siege-battering-ram-golem": {
+    "id": "siege-battering-ram-golem",
+    "src": "/assets/quests/siege/battering-ram-golem.webp",
+    "width": 640,
+    "height": 640
+  },
+  "siege-onager-trebuchet-frame": {
+    "id": "siege-onager-trebuchet-frame",
+    "src": "/assets/quests/siege/onager-trebuchet-frame.webp",
+    "width": 640,
+    "height": 640
+  },
+  "siege-rampart-siege-wraith": {
+    "id": "siege-rampart-siege-wraith",
+    "src": "/assets/quests/siege/rampart-siege-wraith.webp",
+    "width": 640,
+    "height": 640
+  },
+  "siege-trench-breach-maw": {
+    "id": "siege-trench-breach-maw",
+    "src": "/assets/quests/siege/trench-breach-maw.webp",
+    "width": 640,
+    "height": 640
+  },
+  "siege-wallbreaker-mortar-colossus": {
+    "id": "siege-wallbreaker-mortar-colossus",
+    "src": "/assets/quests/siege/wallbreaker-mortar-colossus.webp",
+    "width": 640,
+    "height": 640
+  },
+  "siege-warhost-breach-maw": {
+    "id": "siege-warhost-breach-maw",
+    "src": "/assets/quests/siege/warhost-breach-maw.webp",
+    "width": 640,
+    "height": 640
   }
 }

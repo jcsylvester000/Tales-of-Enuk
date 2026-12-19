@@ -2570,6 +2570,60 @@
       "spoiler": "None (Locations and Levels storyboard, canon; spoiler-checked 2026-12-16)",
       "use": "World destinations, quests, garage (Batch 12)",
       "maxWidth": 1280
+    },
+    {
+      "id": "siege-battering-ram-golem",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_battering_ram_golem.png.png",
+      "kind": "image",
+      "out": "quests/siege/battering-ram-golem",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-20)",
+      "use": "Side Quests → Fortification Battles, siege foes (Batch 14)",
+      "maxWidth": 640
+    },
+    {
+      "id": "siege-onager-trebuchet-frame",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_onager_trebuchet_frame.png.png",
+      "kind": "image",
+      "out": "quests/siege/onager-trebuchet-frame",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-20)",
+      "use": "Side Quests → Fortification Battles, siege foes (Batch 14)",
+      "maxWidth": 640
+    },
+    {
+      "id": "siege-rampart-siege-wraith",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_rampart_siege_wraith.png.png",
+      "kind": "image",
+      "out": "quests/siege/rampart-siege-wraith",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-20)",
+      "use": "Side Quests → Fortification Battles, siege foes (Batch 14)",
+      "maxWidth": 640
+    },
+    {
+      "id": "siege-trench-breach-maw",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_trench_breach_maw.png.png",
+      "kind": "image",
+      "out": "quests/siege/trench-breach-maw",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-20)",
+      "use": "Side Quests → Fortification Battles, siege foes (Batch 14)",
+      "maxWidth": 640
+    },
+    {
+      "id": "siege-wallbreaker-mortar-colossus",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_wallbreaker_mortar_colossus.png.png",
+      "kind": "image",
+      "out": "quests/siege/wallbreaker-mortar-colossus",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-20)",
+      "use": "Side Quests → Fortification Battles, siege foes (Batch 14)",
+      "maxWidth": 640
+    },
+    {
+      "id": "siege-warhost-breach-maw",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_warhost_breach_maw.png.png",
+      "kind": "image",
+      "out": "quests/siege/warhost-breach-maw",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-20)",
+      "use": "Side Quests → Fortification Battles, siege foes (Batch 14)",
+      "maxWidth": 640
     }
 ]
 }

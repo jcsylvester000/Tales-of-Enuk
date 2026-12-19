@@ -1,5 +1,12 @@
 # Changelog
 
+## Batch 14 — Know your siege foes (2026-12-20)
+
+- **Side Quests → Fortification Battles** (`/quests/sieges`): new "Know your siege foes" spotter's cards for six siege units from the studio's Bestiary – Fortress art (Battering-Ram Golem, Onager Trebuchet-Frame, Rampart Siege-Wraith, Trench Breach-Maw, Wallbreaker Mortar Colossus, Warhost Breach-Maw). Each card: spot it, what it does, our tip, threat 1–5. The jobs, tips and threat levels are the magazine's own, not game stats. Data: `SIEGE_FOES` in `src/content/quests.ts`.
+- `DangerMeter` takes an optional `label` (the cards say "Threat").
+- One piece of the same set stays off the site for now.
+- Tests: `tests/destinations.spec.ts` checks the six cards; a11y, alt and SEO checks pass.
+
 ## Batch 13 — The Workbench: Frostfell in 3D (2026-12-18)
 
 - **New page: Gallery → Workbench** (`/gallery/workbench`, page 41), from the studio's Frostfell Region – Chapter 2 3D reference sheets.

@@ -78,3 +78,76 @@ export const VAULT_PIECES = [
   { id: "q-pz-laser-gate", name: "Laser gate", note: "Cut the beam to get past." },
   { id: "q-pz-relic-chest", name: "Relic chest", note: "Worth the trip." },
 ];
+
+/**
+ * Batch 14 Siege foes for the Fortification Battles page: the studio's Bestiary – Fortress art
+ * (art/incoming/Enuk Image Assets - 12-8-2026/Bestiary – Fortress). Names come from the art files; the
+ * "spot it" lines describe the pictures; jobs and tips are the magazine's own advice, not game stats.
+ * Threat is editorial (1–5). Who sends them stays a secret.
+ */
+export interface SiegeFoe {
+  id: string; // asset id
+  name: string;
+  spot: string;
+  job: string;
+  tip: string;
+  threat: 1 | 2 | 3 | 4 | 5;
+  alt: string;
+}
+
+export const SIEGE_FOES: SiegeFoe[] = [
+  {
+    id: "siege-battering-ram-golem",
+    name: "Battering-Ram Golem",
+    spot: "A mossy stone hulk with a whole tree-trunk ram on its shoulder and a door for a shield.",
+    job: "Walks up to your gate and knocks. Hard.",
+    tip: "Stop it before it reaches the gate. It does not knock politely twice.",
+    threat: 3,
+    alt: "A hulking stone golem covered in moss and spikes, a log battering ram on its shoulder and a wooden shield.",
+  },
+  {
+    id: "siege-onager-trebuchet-frame",
+    name: "Onager Trebuchet-Frame",
+    spot: "A catapult that walks, on four jointed brass legs, with a boulder in its sling.",
+    job: "Throws rocks over your walls from far away.",
+    tip: "When the arm cocks back, it's time to move.",
+    threat: 3,
+    alt: "A brass and stone siege engine on four mechanical legs, its throwing arm holding a netted boulder.",
+  },
+  {
+    id: "siege-rampart-siege-wraith",
+    name: "Rampart Siege-Wraith",
+    spot: "Floating armour shaped like a castle tower, trailing ladders, grappling hooks and a smoking lantern.",
+    job: "Brings its own ladders, so your walls are more of a suggestion.",
+    tip: "Keep an eye on the battlements, not just the gate.",
+    threat: 4,
+    alt: "A floating armoured spirit built like a castle tower, with ladders, hooks, torn banners and a burning censer.",
+  },
+  {
+    id: "siege-trench-breach-maw",
+    name: "Trench Breach-Maw",
+    spot: "A horned, mud-caked beast with a cannon strapped to its back.",
+    job: "Digs in and pushes the front line closer, a trench at a time.",
+    tip: "The longer you leave it, the closer the fight gets.",
+    threat: 3,
+    alt: "A shaggy horned beast with a gaping toothy maw, moss on its back and a cannon strapped on with rope.",
+  },
+  {
+    id: "siege-wallbreaker-mortar-colossus",
+    name: "Wallbreaker Mortar Colossus",
+    spot: "A brass walker with a huge mortar on its back and a plough-blade for a nose.",
+    job: "Shells your walls from range, then ploughs through what's left.",
+    tip: "Armour like that wants breaking, not tickling.",
+    threat: 5,
+    alt: "A heavy armoured brass walker with a big mortar barrel, gears, a spiked halo and a plough-blade at the front.",
+  },
+  {
+    id: "siege-warhost-breach-maw",
+    name: "Warhost Breach-Maw",
+    spot: "The bigger, angrier Breach-Maw, flying war banners and a war-horn.",
+    job: "Chews through gates and brings friends.",
+    tip: "If you hear the horn, get ready for more.",
+    threat: 4,
+    alt: "A huge horned beast with a fanged skull-like head, war banners and a curved horn mounted on its back.",
+  },
+];

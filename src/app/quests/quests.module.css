@@ -317,3 +317,64 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Batch 14 Know your siege foes: spotter's cards */
+.foes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-5);
+  margin: var(--space-5) 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+.foe {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 8px;
+  padding: 12px 14px 16px;
+  color: var(--night);
+  background: var(--parchment);
+  border: 3px solid var(--black);
+  box-shadow: var(--shadow-hard);
+  outline: 2px dashed var(--parchment-edge);
+  outline-offset: -10px;
+}
+.foeArt {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle at 50% 60%,
+    var(--night) 0 55%,
+    color-mix(in srgb, var(--night) 80%, var(--black)) 100%
+  );
+  border: 2px solid var(--black);
+}
+.foeArt img {
+  width: 92%;
+  height: auto;
+}
+.foeName {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.05;
+}
+.foeFacts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 10px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.foeFacts dt {
+  padding-top: 3px;
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  color: var(--ember-deep);
+}
+.foeFacts dd {
+  margin: 0;
+}
