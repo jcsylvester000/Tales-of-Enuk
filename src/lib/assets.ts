@@ -1,4 +1,5 @@
 import generated from "@/content/assets.generated.json";
+import canonMoves from "@/content/canon-moves.generated.json";
 
 /**
  * Typed access to the art imported by scripts/import-assets.ts.
@@ -16,9 +17,21 @@ export interface Asset {
   frameH?: number;
   cols?: number;
   rows?: number;
+  fps?: number;
 }
 
-const table = generated as Record<string, Asset>;
+/**
+ * Batch 15: canon battle moves composited by scripts/canon-moves.py (Malakor, DEC-156), as `malakor-canon-<move>`
+ * (idle, regular-attack, vagris-slash). Each carries its own fps.
+ */
+const canonTable: Record<string, Asset> = Object.fromEntries(
+  Object.entries(canonMoves as Record<string, Omit<Asset, "id"> & { fps: number }>).map(([move, m]) => {
+    const id = `malakor-canon-${move.replace(/_/g, "-")}`;
+    return [id, { ...m, id }];
+  }),
+);
+
+const table = { ...(generated as Record<string, Asset>), ...canonTable };
 
 export function asset(id: string): Asset {
   const a = table[id];

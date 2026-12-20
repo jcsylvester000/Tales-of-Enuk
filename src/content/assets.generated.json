@@ -264,28 +264,6 @@
     "cols": 1,
     "rows": 1
   },
-  "malakor-px-walk": {
-    "id": "malakor-px-walk",
-    "src": "/assets/pixel/malakor-walk.png",
-    "width": 256,
-    "height": 256,
-    "cols": 4,
-    "rows": 4,
-    "frameW": 64,
-    "frameH": 64,
-    "frames": 16
-  },
-  "malakor-px-side": {
-    "id": "malakor-px-side",
-    "src": "/assets/pixel/malakor-side.png",
-    "width": 384,
-    "height": 64,
-    "cols": 6,
-    "rows": 1,
-    "frameW": 64,
-    "frameH": 64,
-    "frames": 6
-  },
   "lyra-px": {
     "id": "lyra-px",
     "src": "/assets/pixel/lyra.png",
@@ -1767,5 +1745,60 @@
     "src": "/assets/quests/siege/warhost-breach-maw.webp",
     "width": 640,
     "height": 640
+  },
+  "malakor-cn-idle": {
+    "id": "malakor-cn-idle",
+    "src": "/assets/pixel/malakor-canon-idle.webp",
+    "width": 1376,
+    "height": 1456,
+    "cols": 8,
+    "rows": 8,
+    "frameW": 172,
+    "frameH": 182,
+    "frames": 64
+  },
+  "malakor-cn-walk": {
+    "id": "malakor-cn-walk",
+    "src": "/assets/pixel/malakor-canon-walk.webp",
+    "width": 1376,
+    "height": 1456,
+    "cols": 8,
+    "rows": 8,
+    "frameW": 172,
+    "frameH": 182,
+    "frames": 64
+  },
+  "malakor-cn-run": {
+    "id": "malakor-cn-run",
+    "src": "/assets/pixel/malakor-canon-run.webp",
+    "width": 1376,
+    "height": 1456,
+    "cols": 8,
+    "rows": 8,
+    "frameW": 172,
+    "frameH": 182,
+    "frames": 64
+  },
+  "malakor-cn-jump": {
+    "id": "malakor-cn-jump",
+    "src": "/assets/pixel/malakor-canon-jump.webp",
+    "width": 1376,
+    "height": 1456,
+    "cols": 8,
+    "rows": 8,
+    "frameW": 172,
+    "frameH": 182,
+    "frames": 64
+  },
+  "malakor-cn-nav": {
+    "id": "malakor-cn-nav",
+    "src": "/assets/pixel/malakor-canon-nav.webp",
+    "width": 552,
+    "height": 292,
+    "cols": 8,
+    "rows": 4,
+    "frameW": 69,
+    "frameH": 73,
+    "frames": 32
   }
 }

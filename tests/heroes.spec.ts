@@ -34,7 +34,7 @@ test("every hero page renders with stats, Arts and team-ups", async ({ page }) =
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.getByRole("meter")).toHaveCount(6);
     await expect(page.getByRole("heading", { name: "Signature Arts" })).toBeVisible();
-    await expect(page.getByRole("button", { name: /^Play / })).toBeVisible();
+    await expect(page.getByRole("button", { name: /^Play / }).first()).toBeVisible();
     await expect(page.getByText("DOUBLE TECH").first()).toBeVisible();
   }
 });

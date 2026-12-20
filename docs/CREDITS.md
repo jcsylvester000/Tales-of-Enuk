@@ -6,7 +6,11 @@ All characters, art, names, logos and world content of **ENUK – Tales of Luna*
 
 ## Music and sound
 
-The sampler-tape tunes (Frostfell Lullaby, Turn Clock Shuffle, Neon Dome Nights) and every UI cue are original, written for this site and synthesised in the browser (`src/lib/chiptune.ts`, `src/lib/sound.ts`). No audio files are used. The game's own soundtrack is not on the site yet: it has no licence entry in the game's ASSETS_AND_CREDITS.md.
+The sampler-tape tunes (Frostfell Lullaby, Turn Clock Shuffle, Neon Dome Nights) and every UI cue are original, written for this site and synthesised in the browser (`src/lib/chiptune.ts`, `src/lib/sound.ts`). Since Batch 15 the site also carries two tracks from the game's own soundtrack, on the From the Game page (`/media/footage`): The Last Snow Light (`public/media/music/the-last-snow-light.mp3`, the World Map and town theme) and the battle theme (`public/media/music/enuk-battle.mp3`). They are copied unchanged from the game's `audio/music/` folder at the studio's request and belong to the Enuk studio. The game's ASSETS_AND_CREDITS.md does not yet record their licence; the studio is to add it.
+
+## Game footage
+
+The two clips on the From the Game page (`public/media/dev/`) were captured from the game in development by the studio. The site crops the debug window frame and blurs one on-screen panel.
 
 ## Fonts
 

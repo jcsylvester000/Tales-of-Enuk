@@ -80,7 +80,7 @@ export function Konami() {
         <div className={styles.troop} aria-hidden data-testid="konami-troop">
           {[0, 1, 2].map((i) => (
             <span key={i} className={styles.walker} style={{ animationDelay: `${-i * 4}s` }}>
-              <PixelSprite id="malakor-px-walk" row={2} scale={1} fps={8} />
+              <PixelSprite id="malakor-cn-nav" row={3} scale={1} fps={15} />
             </span>
           ))}
         </div>

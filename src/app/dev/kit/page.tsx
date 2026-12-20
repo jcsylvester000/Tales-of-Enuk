@@ -320,7 +320,7 @@ export default function KitPage() {
               </li>
             ))}
             <li>
-              <PixelSprite id="malakor-px-walk" row={2} scale={2} fps={8} label="Malakor walking right" />
+              <PixelSprite id="malakor-cn-nav" row={0} scale={2} fps={11} label="Malakor walking right" />
               <span>walk</span>
             </li>
           </ul>

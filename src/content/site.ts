@@ -302,6 +302,14 @@ export const SECTIONS: Section[] = [
         blurb:
           "Three chiptunes written for this issue and played live by your browser, on a tape deck with turning reels.",
       },
+      {
+        href: "/media/footage",
+        label: "From the Game",
+        title: "Straight from the game",
+        page: "51",
+        blurb:
+          "Real footage captured from the game in development: a battle and a walk through Frostfell, plus two tracks from the game's soundtrack.",
+      },
     ],
   },
 ];

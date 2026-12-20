@@ -12,7 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import sharp, { type OverlayOptions } from "sharp";
 
-type Kind = "image" | "crop" | "pixel" | "pixelate" | "og" | "move-reel" | "layered";
+type Kind = "image" | "crop" | "pixel" | "pixelate" | "og" | "move-reel" | "layered" | "sheet";
 interface Entry {
   id: string;
   src: string;
@@ -39,6 +39,7 @@ interface Entry {
   label?: string;
   layers?: string[]; // "layered": same-size plates drawn over src in order (paths relative to the studio folder)
   keyMagenta?: boolean; // "image": the source sits on a flat magenta key; make it transparent and trim the edge
+  rows?: string[]; // "sheet": one strip per row (paths relative to the studio folder), all cut on frameW x frameH
 }
 
 /** Turns the flat #ff00ff-ish key of the game's pixel props into alpha (with a soft edge), then trims. */
@@ -284,6 +285,43 @@ async function run() {
               frames: e.grid.cols * e.grid.rows,
             }
           : {}),
+      });
+    } else if (e.kind === "sheet" && e.rows && e.frameW && e.frameH && e.scale) {
+      // Batch 15 Canon sprite strips (one animation per direction) -> one grid sheet, rows in the given order,
+      // every cell scaled by the same factor so the feet line stays put. Small sheets are lossless WebP; big ones q90.
+      const fw = Math.round(e.frameW * e.scale);
+      const fh = Math.round(e.frameH * e.scale);
+      const meta = await sharp(path.join(GAME_ROOT, e.rows[0])).metadata();
+      const cols = Math.max(1, Math.round((meta.width ?? e.frameW) / e.frameW));
+      const tiles: OverlayOptions[] = [];
+      for (let r = 0; r < e.rows.length; r++) {
+        const rowSrc = path.join(GAME_ROOT, e.rows[r]);
+        for (let c = 0; c < cols; c++) {
+          const tile = await sharp(rowSrc)
+            .extract({ left: c * e.frameW, top: 0, width: e.frameW, height: e.frameH })
+            .resize(fw, fh, { kernel: "lanczos3" })
+            .png()
+            .toBuffer();
+          tiles.push({ input: tile, left: c * fw, top: r * fh });
+        }
+      }
+      const file = `${base}.webp`;
+      const info = await sharp({
+        create: { width: fw * cols, height: fh * e.rows.length, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
+      })
+        .composite(tiles)
+        .webp(e.scale >= 0.4 ? { quality: 90, alphaQuality: 100, effort: 6 } : { lossless: true, effort: 6 })
+        .toFile(file);
+      results.push({
+        id: e.id,
+        src: url(file),
+        width: info.width,
+        height: info.height,
+        cols,
+        rows: e.rows.length,
+        frameW: fw,
+        frameH: fh,
+        frames: cols * e.rows.length,
       });
     } else if (e.kind === "pixelate" && e.frameW && e.frameH && e.scale) {
       // Painterly 8-frame battle idle -> pixel idle: downscale each frame, then cut to a small palette.

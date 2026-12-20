@@ -11,6 +11,7 @@ import { DialogFrame } from "@/components/game/DialogFrame";
 import { ElementChip, TagChip } from "@/components/game/ElementChip";
 import { StatBar } from "@/components/game/StatBar";
 import { ArtsReel } from "@/components/game/ArtsReel";
+import { Playground } from "@/components/heroes/Playground";
 import { Particles } from "@/components/fx/Particles";
 import { DOUBLE_TECHS, HEROES, STAT_KEYS, TRIPLE_COUNTS, gradeFor, heroBySlug } from "@/content/heroes";
 import { asset } from "@/lib/assets";
@@ -43,6 +44,9 @@ export async function generateMetadata({ params }: PageProps<"/heroes/[slug]">):
   };
 }
 
+/** Batch 15: canon battle reels (scripts/canon-moves.py) that replace a hero's older Signature Art reel. */
+const CANON_REEL: Record<string, string> = { malakor: "malakor-canon-vagris-slash" };
+
 export default async function HeroPage({ params }: PageProps<"/heroes/[slug]">) {
   const { slug } = await params;
   const hero = heroBySlug(slug);
@@ -54,6 +58,8 @@ export default async function HeroPage({ params }: PageProps<"/heroes/[slug]">) 
   const full = asset(`${hero.slug}-full`);
   const doubles = DOUBLE_TECHS.filter((t) => t.heroes.includes(hero.slug));
   const reel = asset(`${hero.slug}-reel`);
+  // Batch 15: heroes whose canon battle animation exists (DEC-156) show it in place of the older reel.
+  const canonReel = CANON_REEL[hero.slug];
 
   return (
     <PageTurn>
@@ -153,7 +159,11 @@ export default async function HeroPage({ params }: PageProps<"/heroes/[slug]">) 
           right={
             <div className={styles.right}>
               <h2 className={`${styles.h2} ink-bleed`}>Signature Arts</h2>
-              <ArtsReel id={`${hero.slug}-reel`} label={reel.title ?? "Signature Art"} />
+              <ArtsReel
+                id={canonReel ?? `${hero.slug}-reel`}
+                label={reel.title ?? "Signature Art"}
+                fps={canonReel ? undefined : 12}
+              />
               <ul className={styles.arts}>
                 {hero.arts.map((a) => (
                   <li key={a.name}>
@@ -165,6 +175,30 @@ export default async function HeroPage({ params }: PageProps<"/heroes/[slug]">) 
             </div>
           }
         />
+
+        {/* ---------- Batch 15: canon animation (Malakor first; the other heroes follow as their sheets land) ---------- */}
+        {hero.slug === "malakor" && (
+          <section className={styles.motion} aria-labelledby="motion-h" data-testid="motion">
+            <h2 id="motion-h" className={`${styles.h2} ink-bleed`}>
+              Take {hero.name} for a walk
+            </h2>
+            <p className={styles.motionLede}>
+              This is the new {hero.name}, straight from the game: walking, running and jumping in all eight directions,
+              with the same keys you&apos;ll use on the World Map.
+            </p>
+            <div className={styles.motionGrid}>
+              <Playground />
+              <div className={styles.motionSide}>
+                <h3 className={styles.motionH3}>Basic attack</h3>
+                <ArtsReel id="malakor-canon-regular-attack" label="Basic attack" />
+                <p className={styles.motionNote}>
+                  Click to play. His Signature Art above is the new Vagris Slash: charge, leap, cleave.
+                </p>
+              </div>
+            </div>
+            <p className={styles.motionNote}>Work in progress: the finished game may look different.</p>
+          </section>
+        )}
 
         {/* ---------- Team-ups ---------- */}
         <section className={styles.techs} aria-labelledby="techs-heading">

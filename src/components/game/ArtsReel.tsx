@@ -12,8 +12,9 @@ import styles from "./game.module.css";
  * every click or Enter. 12 fps for the stepped 90s feel. Under reduced motion it shows the
  * strongest frame still, and the button steps through frames one by one.
  */
-export function ArtsReel({ id, label, fps = 12 }: { id: string; label: string; fps?: number }) {
+export function ArtsReel({ id, label, fps }: { id: string; label: string; fps?: number }) {
   const a = asset(id);
+  const rate = fps ?? a.fps ?? 12; // Batch 15: canon moves carry their own clock (24 fps)
   const frames = a.frames ?? 1;
   const cols = a.cols ?? frames;
   const fw = a.frameW ?? a.width;
@@ -43,7 +44,7 @@ export function ArtsReel({ id, label, fps = 12 }: { id: string; label: string; f
         return;
       }
       setFrame(f);
-    }, 1000 / fps);
+    }, 1000 / rate);
   };
 
   useEffect(() => {

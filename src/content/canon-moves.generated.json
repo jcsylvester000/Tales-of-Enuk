@@ -1,0 +1,41 @@
+{
+  "idle": {
+    "src": "/assets/heroes/canon/malakor-idle.webp",
+    "width": 1216,
+    "height": 160,
+    "cols": 8,
+    "rows": 1,
+    "frameW": 152,
+    "frameH": 160,
+    "frames": 8,
+    "fps": 8,
+    "feetX": 72,
+    "feetY": 154
+  },
+  "regular_attack": {
+    "src": "/assets/heroes/canon/malakor-regular-attack.webp",
+    "width": 2620,
+    "height": 513,
+    "cols": 10,
+    "rows": 3,
+    "frameW": 262,
+    "frameH": 171,
+    "frames": 29,
+    "fps": 24,
+    "feetX": 112,
+    "feetY": 159
+  },
+  "vagris_slash": {
+    "src": "/assets/heroes/canon/malakor-vagris-slash.webp",
+    "width": 3540,
+    "height": 2794,
+    "cols": 10,
+    "rows": 11,
+    "frameW": 354,
+    "frameH": 254,
+    "frames": 102,
+    "fps": 24,
+    "feetX": 110,
+    "feetY": 236
+  }
+}

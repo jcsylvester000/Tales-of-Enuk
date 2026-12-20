@@ -1,0 +1,123 @@
+/* Batch 15 Take Malakor for a walk: a patch of Frostfell snow and the canon sprite. */
+.wrap {
+  display: grid;
+  gap: var(--space-3);
+}
+.field {
+  position: relative;
+  height: clamp(300px, 38vw, 420px);
+  overflow: hidden;
+  /* Packed snow: two scatters of blue-grey flecks over a cold white, drawn in CSS so no tile seams show. */
+  background:
+    radial-gradient(circle at 30% 40%, rgb(120 140 190 / 0.35) 0 1.5px, transparent 2px) 0 0 / 46px 38px,
+    radial-gradient(circle at 70% 70%, rgb(150 170 210 / 0.3) 0 2px, transparent 2.5px) 11px 17px / 71px 59px,
+    linear-gradient(180deg, #dfe8f6 0%, #f3f7fd 45%, #e6eef9 100%);
+  border: 4px solid var(--black);
+  box-shadow: var(--shadow-hard);
+  cursor: pointer;
+  touch-action: none;
+}
+.field:focus-visible {
+  outline: 4px solid var(--glow);
+  outline-offset: 3px;
+}
+.hint {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 6px 8px;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  line-height: 1.5;
+  color: var(--white);
+  background: color-mix(in srgb, var(--night) 82%, transparent);
+  border: 2px solid var(--black);
+}
+.field:focus .hint {
+  opacity: 0;
+}
+/* The hero's feet sit on (left, top); the sprite stands on them. */
+.hero {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.sprite {
+  position: absolute;
+  left: calc(var(--fw) / -2);
+  top: calc(var(--fh) * -0.96);
+  width: var(--fw);
+  height: var(--fh);
+  background: var(--sheet) var(--bx) var(--by) / var(--sw) var(--sh) no-repeat;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.25));
+}
+.shadow {
+  position: absolute;
+  left: -34px;
+  top: -10px;
+  width: 68px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgb(20 30 60 / 0.28);
+}
+.status {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  line-height: 1.6;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  grid-template-rows: repeat(3, 44px);
+  gap: 4px;
+}
+.padBtn,
+.actBtn {
+  min-width: 44px;
+  min-height: 44px;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  color: var(--ink);
+  background: var(--parchment);
+  border: 3px solid var(--black);
+  box-shadow: 2px 2px 0 var(--black);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+.padBtn {
+  /* The pixel face has no diagonal arrows: use the system face for the glyphs. */
+  font-family: system-ui, sans-serif;
+  font-size: 20px;
+  line-height: 1;
+}
+.padBtn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+}
+.actBtn {
+  padding: 10px 16px;
+  font-size: 10px;
+}
+.actBtn[aria-pressed="true"] {
+  color: var(--white);
+  background: var(--night);
+  box-shadow: 2px 2px 0 var(--brass);
+}
+.padBtn:focus-visible,
+.actBtn:focus-visible {
+  outline: 3px solid var(--glow);
+  outline-offset: 2px;
+}

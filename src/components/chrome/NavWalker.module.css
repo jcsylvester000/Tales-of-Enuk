@@ -7,28 +7,87 @@
   container-type: inline-size;
   pointer-events: none;
 }
+/* One lap every 50 s: walk right, stop and face the reader, walk back left, stop again.
+   Stepped so he moves in ~2 px pixel jumps. The three layers share the clock. */
 .walker {
   position: absolute;
   bottom: -2px;
   left: 0;
-  width: 64px;
-  height: 64px;
-  /* one full lap (there and back) every 46 s; stepped so it moves in 2 px pixel jumps */
-  animation: patrol 46s steps(920) infinite;
+  width: 69px;
+  height: 73px;
+  animation: patrol 50s steps(1000) infinite;
   filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.6));
+}
+.right,
+.idle,
+.left {
+  position: absolute;
+  inset: 0;
+}
+.right {
+  animation: showRight 50s linear infinite;
+}
+.idle {
+  opacity: 0;
+  animation: showIdle 50s linear infinite;
+}
+.left {
+  opacity: 0;
+  animation: showLeft 50s linear infinite;
 }
 @keyframes patrol {
   0% {
-    transform: translateX(0) scaleX(1);
+    transform: translateX(0);
   }
-  49.99% {
-    transform: translateX(calc(100cqw - 64px)) scaleX(1);
-  }
+  44%,
   50% {
-    transform: translateX(calc(100cqw - 64px)) scaleX(-1);
+    transform: translateX(calc(100cqw - 69px));
   }
+  94%,
   100% {
-    transform: translateX(0) scaleX(-1);
+    transform: translateX(0);
+  }
+}
+@keyframes showRight {
+  0%,
+  43.99% {
+    opacity: 1;
+  }
+  44%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes showIdle {
+  0%,
+  43.99% {
+    opacity: 0;
+  }
+  44%,
+  49.99% {
+    opacity: 1;
+  }
+  50%,
+  93.99% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes showLeft {
+  0%,
+  49.99% {
+    opacity: 0;
+  }
+  50%,
+  93.99% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
   }
 }
 @media (max-width: 900px) {

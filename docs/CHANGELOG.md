@@ -1,5 +1,14 @@
 # Changelog
 
+## Batch 15 — The new Malakor, and the game itself (2026-12-20)
+
+- **Canon Malakor sprite** (DEC-156 sheets, "Character Sheets – In progress / Character Sprite Animation Sheet / 01 Malakor", processed by the game's importer): the nav-bar walker now patrols with the canon field sprite (walk right, stand, walk left), replacing the old 4 × 4 pixel sheet (`malakor-walk.png` and `malakor-side.png` removed). The Konami toast and the dev kit use it too.
+- New import kind `sheet` in `scripts/import-assets.ts`: stacks a hero's 8-direction field strips into one grid (`malakor-cn-idle|walk|run|jump`, cells 172 × 182; `malakor-cn-nav`, cells 69 × 73).
+- **Malakor's page** (`/heroes/malakor`): his Signature Art reel is now the canon **Vagris Slash** (102 frames at 24 fps), and a new **Take Malakor for a walk** card: WASD / arrows in 8 directions, Shift to run, Space or J to jump, an on-screen pad with Run and Jump for touch, a live status line; plus his canon basic attack. New `src/components/heroes/Playground.tsx`. `ArtsReel` now takes the reel's own fps when it has one.
+- New `scripts/canon-moves.py` (Python 3 + Pillow): composites the game's canon battle layers (character + effects, the game's own placement offsets) into `public/assets/heroes/canon/malakor-*.webp` and `src/content/canon-moves.generated.json`.
+- **New page: Media → From the Game** (`/media/footage`, page 51): two clips captured from the game in development (the new battle engine, 0:21, 8 MB; a walk through Frostfell, 1:19, 16 MB) and two soundtrack tracks (The Last Snow Light; the battle theme). Nothing loads until pressed; starting one pauses the others. Clips: window frame cropped, one on-screen panel blurred (H.264, CRF 26–27, veryfast, faststart).
+- Tests: new `tests/canon.spec.ts`; `tests/heroes.spec.ts` allows two reels on a page; a11y, tabs, SEO and cross-browser pass.
+
 ## Batch 14 — Know your siege foes (2026-12-20)
 
 - **Side Quests → Fortification Battles** (`/quests/sieges`): new "Know your siege foes" spotter's cards for six siege units from the studio's Bestiary – Fortress art (Battering-Ram Golem, Onager Trebuchet-Frame, Rampart Siege-Wraith, Trench Breach-Maw, Wallbreaker Mortar Colossus, Warhost Breach-Maw). Each card: spot it, what it does, our tip, threat 1–5. The jobs, tips and threat levels are the magazine's own, not game stats. Data: `SIEGE_FOES` in `src/content/quests.ts`.

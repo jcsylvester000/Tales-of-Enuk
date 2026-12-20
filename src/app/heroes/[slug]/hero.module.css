@@ -370,3 +370,53 @@
     text-align: center;
   }
 }
+
+/* Batch 15 Canon animation: playground + basic attack, on a paper card */
+.motion {
+  max-width: var(--page-max);
+  margin: var(--space-7) auto;
+  padding: var(--space-5) var(--space-5) var(--space-6);
+  color: var(--night);
+  background: var(--parchment);
+  border: 4px solid var(--black);
+  box-shadow: var(--shadow-hard-lg);
+}
+.motionLede {
+  max-width: 62ch;
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-lore);
+  font-size: 20px;
+  line-height: 1.45;
+}
+.motionGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+.motionSide {
+  display: grid;
+  gap: var(--space-3);
+}
+.motionH3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+}
+.motionNote {
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  line-height: 1.7;
+  color: var(--slate);
+}
+@media (max-width: 900px) {
+  .motionGrid {
+    grid-template-columns: 1fr;
+  }
+  .motion {
+    margin-inline: var(--space-3);
+    padding-inline: var(--space-4);
+  }
+}

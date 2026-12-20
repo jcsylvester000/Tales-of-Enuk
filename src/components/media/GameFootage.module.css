@@ -1,0 +1,123 @@
+/* Batch 15 Straight from the game: two captures in bezel frames, then the soundtrack on a cassette J-card. */
+.wrap {
+  display: grid;
+  gap: var(--space-7);
+}
+.clips {
+  display: grid;
+  gap: var(--space-6);
+}
+.clip {
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+.screen {
+  padding: 10px;
+  background: var(--black);
+  border: 4px solid var(--black);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 3px #2b2f3a,
+    6px 6px 0 var(--brass);
+}
+.screen video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--black);
+  border-radius: 4px;
+}
+.clip figcaption {
+  max-width: 70ch;
+  font-family: var(--font-lore);
+  font-size: 18px;
+  line-height: 1.45;
+}
+.clipTitle {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 var(--black);
+}
+.len {
+  margin-left: 8px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--text-on-night-muted);
+  text-shadow: none;
+}
+.music {
+  padding: var(--space-5);
+  color: var(--night);
+  background: var(--parchment);
+  border: 4px solid var(--black);
+  box-shadow: 6px 6px 0 var(--black);
+}
+.musicH {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(26px, 3vw, 36px);
+  color: var(--night);
+  text-shadow: 3px 3px 0 var(--brass);
+}
+.musicLede {
+  max-width: 60ch;
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-lore);
+  font-size: 18px;
+  line-height: 1.45;
+}
+.tracks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+.track {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: var(--space-4);
+  align-items: start;
+  padding-top: var(--space-4);
+  border-top: 3px dashed var(--night);
+}
+.track:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.side {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  color: var(--parchment);
+  background: var(--night);
+  border: 3px solid var(--black);
+}
+.trackBody {
+  display: grid;
+  gap: 6px;
+}
+.trackTitle {
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+.trackTitle .len {
+  color: var(--slate);
+}
+.where {
+  font-family: var(--font-lore);
+  font-size: 17px;
+}
+.trackBody audio {
+  width: 100%;
+  max-width: 520px;
+  margin-top: 4px;
+}

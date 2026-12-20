@@ -360,34 +360,8 @@
       "scale": 0.2418,
       "colours": 48
     },
-    {
-      "id": "malakor-px-walk",
-      "src": "5 - Final Application/Enuk - Tales/entities/characters/malakor/malakor_pixel_walk.png",
-      "kind": "pixel",
-      "out": "pixel/malakor-walk",
-      "spoiler": "None",
-      "use": "Nav walker (4x4 @64px; row 3 = walk right)",
-      "grid": {
-        "cols": 4,
-        "rows": 4,
-        "frameW": 64,
-        "frameH": 64
-      }
-    },
-    {
-      "id": "malakor-px-side",
-      "src": "5 - Final Application/Enuk - Tales/entities/characters/malakor/malakor_pixel_side.png",
-      "kind": "pixel",
-      "out": "pixel/malakor-side",
-      "spoiler": "None",
-      "use": "Side walk strip (6 @64px)",
-      "grid": {
-        "cols": 6,
-        "rows": 1,
-        "frameW": 64,
-        "frameH": 64
-      }
-    },
+    
+    
     {
       "id": "lyra-px",
       "src": "5 - Final Application/Enuk - Tales/entities/characters/lyra/lyra_pixel.png",
@@ -2624,6 +2598,107 @@
       "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-20)",
       "use": "Side Quests → Fortification Battles, siege foes (Batch 14)",
       "maxWidth": 640
+    },
+    {
+      "id": "malakor-cn-idle",
+      "src": "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/idle_down.png",
+      "kind": "sheet",
+      "out": "pixel/malakor-canon-idle",
+      "spoiler": "None (canon field sprite, DEC-156)",
+      "use": "Malakor playground: idle, 8 rows in field.json order (down, down_right, right, up_right, up, up_left, left, down_left)",
+      "rows": [
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/idle_down.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/idle_down_right.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/idle_right.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/idle_up_right.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/idle_up.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/idle_up_left.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/idle_left.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/idle_down_left.png"
+      ],
+      "frameW": 344,
+      "frameH": 364,
+      "scale": 0.5
+    },
+    {
+      "id": "malakor-cn-walk",
+      "src": "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/walk_down.png",
+      "kind": "sheet",
+      "out": "pixel/malakor-canon-walk",
+      "spoiler": "None (canon field sprite, DEC-156)",
+      "use": "Malakor playground: walk, 8 rows in field.json order (down, down_right, right, up_right, up, up_left, left, down_left)",
+      "rows": [
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/walk_down.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/walk_down_right.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/walk_right.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/walk_up_right.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/walk_up.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/walk_up_left.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/walk_left.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/walk_down_left.png"
+      ],
+      "frameW": 344,
+      "frameH": 364,
+      "scale": 0.5
+    },
+    {
+      "id": "malakor-cn-run",
+      "src": "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/run_down.png",
+      "kind": "sheet",
+      "out": "pixel/malakor-canon-run",
+      "spoiler": "None (canon field sprite, DEC-156)",
+      "use": "Malakor playground: run, 8 rows in field.json order (down, down_right, right, up_right, up, up_left, left, down_left)",
+      "rows": [
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/run_down.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/run_down_right.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/run_right.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/run_up_right.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/run_up.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/run_up_left.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/run_left.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/run_down_left.png"
+      ],
+      "frameW": 344,
+      "frameH": 364,
+      "scale": 0.5
+    },
+    {
+      "id": "malakor-cn-jump",
+      "src": "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/jump_down.png",
+      "kind": "sheet",
+      "out": "pixel/malakor-canon-jump",
+      "spoiler": "None (canon field sprite, DEC-156)",
+      "use": "Malakor playground: jump, 8 rows in field.json order (down, down_right, right, up_right, up, up_left, left, down_left)",
+      "rows": [
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/jump_down.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/jump_down_right.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/jump_right.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/jump_up_right.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/jump_up.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/jump_up_left.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/jump_left.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/jump_down_left.png"
+      ],
+      "frameW": 344,
+      "frameH": 364,
+      "scale": 0.5
+    },
+    {
+      "id": "malakor-cn-nav",
+      "src": "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/walk_right.png",
+      "kind": "sheet",
+      "out": "pixel/malakor-canon-nav",
+      "spoiler": "None (canon field sprite, DEC-156)",
+      "use": "Nav walker + Konami toast: rows walk right, walk left, idle down, run right",
+      "rows": [
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/walk_right.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/walk_left.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/idle_down.png",
+        "5 - Final Application/Enuk - Tales/entities/characters/malakor/field/run_right.png"
+      ],
+      "frameW": 344,
+      "frameH": 364,
+      "scale": 0.2
     }
 ]
 }

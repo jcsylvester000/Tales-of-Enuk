@@ -6,6 +6,22 @@ Dispatches from the ENUK – Tales of Luna studio, one per push. Newest first.
 
 ---
 
+## 20 December 2026 — The new Malakor, and the game itself
+
+**Game development.** Malakor has a brand-new sprite. The art team has finished his animation sheets: walking, running and jumping in eight directions, a battle stance, his basic attack and the full Vagris Slash. They're already running in the game's new battle engine, and the towns of Frostfell have new sprites too.
+
+**New on the site**
+
+- **The new Malakor patrols the top of every page**, walking the nav bar with his new sprite.
+- **Take Malakor for a walk** on his hero page: arrow keys or WASD to walk, Shift to run, Space to jump, or use the on-screen pad. His Signature Art is now the new Vagris Slash.
+- **From the Game**, a new page in Media (page 51): real footage of the new battle engine and a walk through Frostfell, plus two tracks from the soundtrack, The Last Snow Light and the battle theme.
+
+**Coming up.** The other heroes get their new sprites as the sheets are finished.
+
+_Concept art and work in progress throughout: the footage, sprites and music come from a game still being made, and the finished game will look and sound different._
+
+---
+
 ## 20 December 2026 — Here they come
 
 **Story development.** The art team has been painting the armies of the Heartlands sieges: walking catapults, wall-climbing wraiths and beasts built to eat gates. They're the ones you'll be holding the forts against in the Fortification Battles.

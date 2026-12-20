@@ -42,6 +42,7 @@ export function PixelSprite({ id, scale = 2, row = 0, fps = 8, label, className 
       role={label ? "img" : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
+      data-sprite={id}
     />
   );
 }
