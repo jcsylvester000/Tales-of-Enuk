@@ -14,6 +14,21 @@ export interface Clip {
   caption: string;
 }
 
+/** Batch 16: intro films. The first one also plays full screen on every arrival (src/lib/intro.ts). */
+export const INTROS: Clip[] = [
+  {
+    id: "intro-20",
+    title: "ENUK – Tales of Luna: the intro",
+    src: "/media/intro/enuk-intro.mp4",
+    poster: "/media/intro/enuk-intro.jpg",
+    width: 1280,
+    height: 720,
+    length: "0:20",
+    caption:
+      "The film that opens the site: Frostfell at nightfall, Malakor's first swing, a few friends, and something big in the snow.",
+  },
+];
+
 export const CLIPS: Clip[] = [
   {
     id: "battle-engine",

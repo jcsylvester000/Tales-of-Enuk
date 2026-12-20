@@ -1,5 +1,17 @@
 # Changelog
 
+## Batch 16 — The intro film (2026-12-20)
+
+- **Intro film on every arrival:** the 20-second ENUK – Tales of Luna intro plays full screen before anything else (before the title screen on the cover), every time someone arrives at the site, on any page. Moving between pages inside the site does not replay it. Print pages and the dev kit never show it.
+  - Plays at 25 % volume. Browsers usually refuse sound before the first click; then it plays muted with a **Sound on** button.
+  - **Skip intro** button; **Enter** (always), Esc, or a click on the film skips. While it plays, no key reaches the page, so the title screen behind it is not dismissed too.
+  - Reduced motion: the film does not start by itself; Play intro and Skip wait on the poster.
+  - New `src/lib/intro.ts` (boot decision before first paint: `<html data-intro>`), `src/components/chrome/IntroFilm.tsx`. The cover's load sequence waits while it plays.
+  - Files `public/media/intro/` (1280 × 720, 7.1 MB; phones get a 640 × 360 copy, 2.7 MB).
+- **Media → From the Game** now opens with **Intro videos**, with a button to watch it full screen again.
+- **Fix:** the settings boot script (motion, CRT, 16-bit, title gate before first paint) was imported into the root layout from a client module, so the inlined script was broken and never ran; pages relied on React to apply the settings after load. It now lives in `src/lib/settings-boot.ts`.
+- Tests: the test fixture turns the intro off (`window.__ENUK_NO_INTRO__`); new intro tests in `tests/canon.spec.ts`.
+
 ## Batch 15 — The new Malakor, and the game itself (2026-12-20)
 
 - **Canon Malakor sprite** (DEC-156 sheets, "Character Sheets – In progress / Character Sprite Animation Sheet / 01 Malakor", processed by the game's importer): the nav-bar walker now patrols with the canon field sprite (walk right, stand, walk left), replacing the old 4 × 4 pixel sheet (`malakor-walk.png` and `malakor-side.png` removed). The Konami toast and the dev kit use it too.

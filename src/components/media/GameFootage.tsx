@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, type SyntheticEvent } from "react";
-import { CLIPS, TRACKS } from "@/content/footage";
+import { CLIPS, INTROS, TRACKS, type Clip } from "@/content/footage";
+import { INTRO, INTRO_REPLAY_EVENT } from "@/lib/intro";
 import styles from "./GameFootage.module.css";
 
 /**
@@ -16,34 +17,56 @@ export function GameFootage() {
     });
   };
 
+  const clip = (c: Clip, kind: string) => (
+    <figure key={c.id} className={styles.clip} data-testid={`clip-${c.id}`}>
+      <div className={styles.screen}>
+        <video
+          controls
+          preload="none"
+          playsInline
+          poster={c.poster}
+          width={c.width}
+          height={c.height}
+          onPlay={solo}
+          onLoadedMetadata={kind === "intro film" ? (e) => (e.currentTarget.volume = INTRO.volume) : undefined}
+          aria-label={`${c.title}, ${c.length}, ${kind}`}
+        >
+          <source src={c.src} type="video/mp4" />
+        </video>
+      </div>
+      <figcaption>
+        <span className={styles.clipTitle}>
+          {c.title} <span className={styles.len}>{c.length}</span>
+        </span>
+        {c.caption}
+      </figcaption>
+    </figure>
+  );
+
   return (
     <div ref={box} className={styles.wrap}>
-      <div className={styles.clips}>
-        {CLIPS.map((c) => (
-          <figure key={c.id} className={styles.clip} data-testid={`clip-${c.id}`}>
-            <div className={styles.screen}>
-              <video
-                controls
-                preload="none"
-                playsInline
-                poster={c.poster}
-                width={c.width}
-                height={c.height}
-                onPlay={solo}
-                aria-label={`${c.title}, ${c.length}, video captured from the game in development`}
-              >
-                <source src={c.src} type="video/mp4" />
-              </video>
-            </div>
-            <figcaption>
-              <span className={styles.clipTitle}>
-                {c.title} <span className={styles.len}>{c.length}</span>
-              </span>
-              {c.caption}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
+      <section className={styles.clips} aria-labelledby="intros-h">
+        <h2 id="intros-h" className={styles.groupH}>
+          Intro videos
+        </h2>
+        {INTROS.map((c) => clip(c, "intro film"))}
+        <p>
+          <button
+            type="button"
+            className={styles.replay}
+            onClick={() => window.dispatchEvent(new Event(INTRO_REPLAY_EVENT))}
+            data-testid="intro-replay"
+          >
+            Watch it full screen, like when you arrive
+          </button>
+        </p>
+      </section>
+      <section className={styles.clips} aria-labelledby="clips-h">
+        <h2 id="clips-h" className={styles.groupH}>
+          Captured in the game
+        </h2>
+        {CLIPS.map((c) => clip(c, "video captured from the game in development"))}
+      </section>
 
       <section className={styles.music} aria-labelledby="ost-h">
         <h2 id="ost-h" className={styles.musicH}>

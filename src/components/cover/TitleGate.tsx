@@ -36,7 +36,8 @@ export function TitleGate() {
   // Any key continues (except Tab, so keyboard users can reach the sound switch).
   useEffect(() => {
     if (!open) return;
-    startRef.current?.focus({ preventScroll: true });
+    // Batch 16: while the intro film plays it keeps focus, and hands it here when it ends.
+    if (document.documentElement.dataset.intro !== "show") startRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Tab" || e.key === "Shift" || e.altKey || e.ctrlKey || e.metaKey) return;
       if ((e.target as HTMLElement)?.dataset?.gateControl === "sound") return;
@@ -84,7 +85,7 @@ export function TitleGate() {
           sizes="(max-width: 760px) 86vw, 640px" // QA-03: same as the cover logo, so one file serves both
           className={styles.logo}
         />
-        <button ref={startRef} type="button" className={styles.press} onClick={start}>
+        <button ref={startRef} type="button" className={styles.press} onClick={start} data-gate-start>
           Press Start
         </button>
         <p className={styles.hint}>Press any key, click or tap</p>

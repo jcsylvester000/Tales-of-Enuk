@@ -1,4 +1,4 @@
-import { skipGate, test, expect } from "./helpers";
+import { skipGate, test, expect, noIntro } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
   await skipGate(page);
@@ -61,6 +61,7 @@ test("hidden pages are not indexed and not linked from the menus", async ({ page
 
 test("attract mode never runs under reduced motion", async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
+  await noIntro(ctx);
   await ctx.addInitScript(() => localStorage.setItem("enuk.settings.v1", JSON.stringify({ seenGate: true })));
   const page = await ctx.newPage();
   await page.clock.install();
@@ -73,6 +74,7 @@ test("attract mode never runs under reduced motion", async ({ browser }) => {
 test("attract mode starts after 30 s idle on the cover and any input stops it", async ({ browser, isMobile }) => {
   test.skip(isMobile, "desktop-only feature; covered by the desktop project");
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await noIntro(ctx);
   await ctx.addInitScript(() => localStorage.setItem("enuk.settings.v1", JSON.stringify({ seenGate: true })));
   const page = await ctx.newPage();
   await page.clock.install();

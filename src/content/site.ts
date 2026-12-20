@@ -308,7 +308,7 @@ export const SECTIONS: Section[] = [
         title: "Straight from the game",
         page: "51",
         blurb:
-          "Real footage captured from the game in development: a battle and a walk through Frostfell, plus two tracks from the game's soundtrack.",
+          "The intro film, real footage captured from the game in development (a battle and a walk through Frostfell) and two tracks from the soundtrack.",
       },
     ],
   },

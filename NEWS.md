@@ -6,6 +6,21 @@ Dispatches from the ENUK – Tales of Luna studio, one per push. Newest first.
 
 ---
 
+## 20 December 2026 — Roll the film
+
+**Game development.** The studio has cut a 20-second intro film for ENUK – Tales of Luna: Frostfell at nightfall, Malakor's first swing, a few friends, and something very big in the snow.
+
+**New on the site**
+
+- **The intro now opens the site.** Every time you arrive, the film plays first. In a hurry? Press **Enter** or **Skip intro**.
+- **Intro videos** at the top of the From the Game page (Media, page 51), with a button to watch it full screen again.
+
+**Coming up.** More footage as the game takes shape.
+
+_Concept art and work in progress throughout: the film is made from art for a game still in development, and the finished game will look different._
+
+---
+
 ## 20 December 2026 — The new Malakor, and the game itself
 
 **Game development.** Malakor has a brand-new sprite. The art team has finished his animation sheets: walking, running and jumping in eight directions, a battle stance, his basic attack and the full Vagris Slash. They're already running in the game's new battle engine, and the towns of Frostfell have new sprites too.

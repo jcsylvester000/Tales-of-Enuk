@@ -1,4 +1,4 @@
-import { skipGate, test, expect } from "./helpers";
+import { skipGate, test, expect, noIntro } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
   await skipGate(page);
@@ -115,6 +115,7 @@ test("guide callouts carry grid references that match the map", async ({ page })
 
 test("reduced motion: flat map, no weather", async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
+  await noIntro(ctx);
   const page = await ctx.newPage();
   await skipGate(page);
   await page.goto("/world");

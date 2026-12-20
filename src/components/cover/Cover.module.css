@@ -7,11 +7,15 @@
   display: flex;
   flex-direction: column;
 }
-/* G-04: the whole load sequence waits while the title gate is up */
+/* G-04: the whole load sequence waits while the title gate (or, Batch 16, the intro film) is up */
 :global(:root[data-gate="show"]) .cover,
 :global(:root[data-gate="show"]) .cover :global(*),
 :global(:root[data-gate="show"]) .cover :global(*::before),
-:global(:root[data-gate="show"]) .cover :global(*::after) {
+:global(:root[data-gate="show"]) .cover :global(*::after),
+:global(:root[data-intro="show"]) .cover,
+:global(:root[data-intro="show"]) .cover :global(*),
+:global(:root[data-intro="show"]) .cover :global(*::before),
+:global(:root[data-intro="show"]) .cover :global(*::after) {
   animation-play-state: paused !important;
 }
 

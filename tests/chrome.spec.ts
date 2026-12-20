@@ -1,4 +1,4 @@
-import { skipGate, test, expect } from "./helpers";
+import { skipGate, test, expect, noIntro } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
   await skipGate(page);
@@ -48,6 +48,7 @@ test("Cancel discards Memory Card changes", async ({ page }) => {
 
 test("reduced motion removes particles and the nav walker", async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
+  await noIntro(ctx);
   const page = await ctx.newPage();
   await skipGate(page);
   await page.goto("/dev/kit");

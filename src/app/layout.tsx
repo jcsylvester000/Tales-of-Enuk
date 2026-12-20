@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { SITE_URL } from "@/lib/site-url";
 import { fontVariables } from "./fonts";
-import { SettingsProvider, SETTINGS_BOOT_SCRIPT } from "@/lib/settings";
+import { SettingsProvider } from "@/lib/settings";
+import { SETTINGS_BOOT_SCRIPT } from "@/lib/settings-boot";
 import { NavRail } from "@/components/chrome/NavRail";
 import { Folio } from "@/components/chrome/Folio";
 import { Footer } from "@/components/chrome/Footer";
@@ -10,6 +11,8 @@ import { CursorTrail } from "@/components/fx/CursorTrail";
 import { Bit16Filter } from "@/components/fx/Bit16Filter";
 import { SoundDirector } from "@/components/sound/SoundDirector";
 import { Konami } from "@/components/eggs/Konami";
+import { IntroFilm } from "@/components/chrome/IntroFilm";
+import { INTRO_BOOT_SCRIPT } from "@/lib/intro";
 import "./globals.css";
 
 const TAGLINE = "A world of golden light, and the shadow that pays for it.";
@@ -42,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // data-* attributes are set by the boot script before React hydrates.
     <html lang="en" className={fontVariables} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: SETTINGS_BOOT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: SETTINGS_BOOT_SCRIPT + INTRO_BOOT_SCRIPT }} />
       </head>
       <body>
         <a className="skip-link" href="#main">
@@ -56,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <CursorTrail />
           <SoundDirector />
           <Konami />
+          <IntroFilm />
         </SettingsProvider>
         <CrtOverlay />
         <Bit16Filter />

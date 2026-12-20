@@ -1,4 +1,4 @@
-import { skipGate, test, expect } from "./helpers";
+import { skipGate, test, expect, noIntro } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
   await skipGate(page);
@@ -49,6 +49,7 @@ test("turn ribbon: next turn steps the clock and move weight reshuffles the queu
 
 test("reduced motion: the ribbon never plays by itself", async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
+  await noIntro(ctx);
   const page = await ctx.newPage();
   await skipGate(page);
   await page.goto("/battle/turns");

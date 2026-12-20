@@ -10,6 +10,8 @@ The sampler-tape tunes (Frostfell Lullaby, Turn Clock Shuffle, Neon Dome Nights)
 
 ## Game footage
 
+The intro film (`public/media/intro/`) was made by the studio for the game and the site; the site only re-encodes it for the web.
+
 The two clips on the From the Game page (`public/media/dev/`) were captured from the game in development by the studio. The site crops the debug window frame and blurs one on-screen panel.
 
 ## Fonts

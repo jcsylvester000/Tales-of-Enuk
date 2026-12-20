@@ -1,4 +1,4 @@
-import { skipGate, test, expect } from "./helpers";
+import { skipGate, test, expect, noIntro } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
   await skipGate(page);
@@ -15,6 +15,7 @@ test("home renders the logo with no console errors", async ({ page }) => {
 
 test("settings boot script honours reduced motion before hydration", async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: "reduce" });
+  await noIntro(ctx);
   const page = await ctx.newPage();
   await skipGate(page);
   await page.goto("/");

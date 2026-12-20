@@ -42,7 +42,7 @@ test("codex: place glyphs by keyboard; right lights up, wrong bounces; progress 
 
 test("media: no trailer until cleared; the tape deck plays and pauses", async ({ page }) => {
   await page.goto("/media");
-  await expect(page.locator("video")).toHaveCount(0);
+  await expect(page.locator("main video")).toHaveCount(0);
   await expect(page.getByText("NO TAPE")).toBeVisible();
   await page.goto("/media/tape");
   const deck = page.getByRole("group", { name: "Tape deck" });

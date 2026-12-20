@@ -14,6 +14,13 @@ export async function skipGate(page: Page) {
   });
 }
 
+/** Batch 16: contexts made with browser.newContext() skip the intro film the same way the fixture does. */
+export async function noIntro(ctx: { addInitScript: Page["addInitScript"] }) {
+  await ctx.addInitScript(() => {
+    (window as unknown as { __ENUK_NO_INTRO__?: boolean }).__ENUK_NO_INTRO__ = true;
+  });
+}
+
 /**
  * Every test gets a page whose goto() also waits for React's streamed boundaries to be revealed. With
  * Cache Components + View Transitions, React can reveal streamed content a frame or two after "load";
@@ -22,6 +29,10 @@ export async function skipGate(page: Page) {
  */
 export const test = base.extend({
   page: async ({ page }, provide) => {
+    // Batch 16: the intro film plays on every arrival; tests that are not about it run without it.
+    await page.addInitScript(() => {
+      (window as unknown as { __ENUK_NO_INTRO__?: boolean }).__ENUK_NO_INTRO__ = true;
+    });
     const goto = page.goto.bind(page);
     page.goto = async (url, options) => {
       const res = await goto(url, options);

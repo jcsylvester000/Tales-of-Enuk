@@ -1,3 +1,4 @@
+import { test as raw } from "@playwright/test";
 import { test, expect } from "./helpers";
 
 // Batch 15: canon Malakor (nav walker, hero-page playground), game footage and soundtrack.
@@ -40,9 +41,9 @@ test("only Malakor has the canon playground", async ({ page }) => {
 
 test("game footage and soundtrack are served and load on demand", async ({ page, request }) => {
   await page.goto("/media/footage");
-  await expect(page.locator("video")).toHaveCount(2);
+  await expect(page.locator("main video")).toHaveCount(3);
   await expect(page.locator("audio")).toHaveCount(2);
-  for (const m of await page.locator("video, audio").all()) {
+  for (const m of await page.locator("main video, main audio").all()) {
     await expect(m).toHaveAttribute("preload", "none");
   }
   for (const u of [
@@ -55,4 +56,59 @@ test("game footage and soundtrack are served and load on demand", async ({ page,
     expect(r.status(), u).toBe(200);
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});
+
+// Batch 16: the intro film. These tests use Playwright's own page, without the helpers' no-intro flag.
+
+raw("the intro film covers the page on every arrival, and Skip reveals the site", async ({ page }) => {
+  for (const url of ["/", "/heroes/malakor"]) {
+    await page.goto(url);
+    expect(await page.evaluate(() => document.documentElement.dataset.intro)).toBe("show");
+    const intro = page.getByRole("dialog", { name: "ENUK – Tales of Luna intro film" });
+    await expect(intro).toBeVisible();
+    await expect(page.getByTestId("intro-skip")).toBeFocused();
+    await page.getByTestId("intro-skip").click();
+    await expect(intro).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.dataset.intro)).toBe("done");
+  }
+});
+
+raw("Enter skips the intro without also dismissing the title screen behind it", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("intro")).toBeVisible();
+  expect(await page.locator("[data-testid=intro] video").evaluate((v: HTMLVideoElement) => v.volume)).toBe(0.25);
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("intro")).toBeHidden();
+  await expect(page.getByRole("dialog", { name: "ENUK – Tales of Luna title screen" })).toBeVisible();
+  await expect(page.locator("[data-gate-start]")).toBeFocused();
+});
+
+raw("moving between pages does not replay the intro; the print pages never show it", async ({ page, isMobile }) => {
+  raw.skip(isMobile, "uses the desktop nav bar; the arrival behaviour is the same on phones");
+  await page.goto("/heroes");
+  await page.getByTestId("intro-skip").click();
+  await expect(page.getByTestId("intro")).toBeHidden();
+  await page
+    .locator("header")
+    .getByRole("link", { name: /Battle/ })
+    .first()
+    .click();
+  await page.waitForURL("**/battle**");
+  await expect(page.getByTestId("intro")).toBeHidden();
+  expect(await page.evaluate(() => document.documentElement.dataset.intro)).toBe("done");
+  await page.goto("/print/cards");
+  expect(await page.evaluate(() => document.documentElement.dataset.intro)).toBe("off");
+});
+
+test("the From the Game page lists the intro and can replay it full screen", async ({ page }) => {
+  await page.goto("/media/footage");
+  await expect(page.getByRole("heading", { name: "Intro videos" })).toBeVisible();
+  await expect(page.getByTestId("clip-intro-20").locator("video")).toHaveAttribute("preload", "none");
+  await page.getByTestId("intro-replay").click();
+  await expect(page.getByTestId("intro")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("intro")).toBeHidden();
+  for (const u of ["/media/intro/enuk-intro.mp4", "/media/intro/enuk-intro-360.mp4"]) {
+    expect((await page.request.head(u)).status(), u).toBe(200);
+  }
 });
