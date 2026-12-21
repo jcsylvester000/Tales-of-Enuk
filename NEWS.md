@@ -6,6 +6,24 @@ Dispatches from the ENUK – Tales of Luna studio, one per push. Newest first.
 
 ---
 
+## 21 December 2026 — Start your engines
+
+**Game development.** Big week in the studio. Malakor's eight Single Techs are now fully animated in the battle test room, with layered effects that swirl round him. Three rally buggies have been built as smooth 3D models and turned into sprite stacks, and they have a race to run: the Glass-Dust Rally, round the Mirage Oasis. The siege army has grown too, with a whole new set of beasts for the fortress battles.
+
+**New on the site**
+
+- **Play the Glass-Dust Rally** right here (Side Quests, page 35): pick a buggy, pick a cup, three laps against five rivals. Drift through the bends and let go for a turbo.
+- **The rally garage:** spin the three new buggies round with your mouse, finger or arrow keys, on the rally page and in the Scrap-Forge garage.
+- **Malakor's Single Techs, in the game:** all eight, filmed in the battle test room, on his hero page.
+- **The siege bestiary** on the Fortification Battles page: 22 siege beasts now, sorted into families.
+- **The real race:** a full three laps from the game, on the rally page.
+
+**Coming up.** More heroes' Techs as their sheets are finished.
+
+_Concept art and work in progress throughout: the footage, sprites, buggies and beasts come from a game still being made, and the finished game will look and play differently._
+
+---
+
 ## 20 December 2026 — Roll the film
 
 **Game development.** The studio has cut a 20-second intro film for ENUK – Tales of Luna: Frostfell at nightfall, Malakor's first swing, a few friends, and something very big in the snow.

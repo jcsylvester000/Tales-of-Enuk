@@ -1,0 +1,55 @@
+/* Batch 17 The siege bestiary's family chips */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: var(--space-3) 0 0;
+}
+.chip {
+  min-height: 40px;
+  padding: 8px 12px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--parchment);
+  background: var(--night);
+  border: 2px solid var(--black);
+  box-shadow: 2px 2px 0 var(--black);
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] {
+  color: var(--night);
+  background: var(--gold);
+}
+.chip:focus-visible {
+  outline: 3px solid var(--glow);
+  outline-offset: 2px;
+}
+.count {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+}
+:is(.wrap)[data-filter="brutes"] :global(li[data-family]:not([data-family="brutes"])) {
+  display: none;
+}
+:is(.wrap)[data-filter="engines"] :global(li[data-family]:not([data-family="engines"])) {
+  display: none;
+}
+:is(.wrap)[data-filter="colossi"] :global(li[data-family]:not([data-family="colossi"])) {
+  display: none;
+}
+:is(.wrap)[data-filter="behemoths"] :global(li[data-family]:not([data-family="behemoths"])) {
+  display: none;
+}
+:is(.wrap)[data-filter="maws"] :global(li[data-family]:not([data-family="maws"])) {
+  display: none;
+}
+:is(.wrap)[data-filter="wraiths"] :global(li[data-family]:not([data-family="wraiths"])) {
+  display: none;
+}
+:is(.wrap)[data-filter="serpents"] :global(li[data-family]:not([data-family="serpents"])) {
+  display: none;
+}
+:is(.wrap)[data-filter="swarms"] :global(li[data-family]:not([data-family="swarms"])) {
+  display: none;
+}

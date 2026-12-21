@@ -1,0 +1,551 @@
+{
+  "_doc": "Batch 17: the web Glass-Dust Rally, from the game's data/minigames/rally/rally.json, track_glass_dunes.json and data/vehicles/*.json (baked sprite stacks). Metres; x right, y down.",
+  "name": "Glass-Dust Dunes",
+  "subtitle": "Meridian Sands \u00b7 near the Mirage Oasis",
+  "points": [
+    [0.0, 0.0],
+    [31.2, 0.0],
+    [49.4, 4.16],
+    [58.24, 16.64],
+    [54.08, 30.16],
+    [41.6, 34.32],
+    [32.24, 41.6],
+    [34.32, 54.08],
+    [47.84, 60.32],
+    [61.36, 66.56],
+    [63.44, 81.12],
+    [52.0, 90.48],
+    [33.28, 89.44],
+    [20.8, 79.04],
+    [11.44, 66.56],
+    [-4.16, 62.4],
+    [-17.68, 68.64],
+    [-30.16, 66.56],
+    [-36.4, 52.0],
+    [-30.16, 37.44],
+    [-15.6, 31.2],
+    [-17.68, 18.72],
+    [-20.8, 6.24],
+    [-12.48, 0.0]
+  ],
+  "width": 9.0,
+  "start_at": [8.0, 0.0],
+  "laps": 3,
+  "boost_pads": [
+    {
+      "at": 0.165,
+      "lane": 0.35
+    },
+    {
+      "at": 0.335,
+      "lane": -0.3
+    },
+    {
+      "at": 0.505,
+      "lane": 0.0
+    },
+    {
+      "at": 0.655,
+      "lane": 0.4
+    },
+    {
+      "at": 0.84,
+      "lane": -0.35
+    }
+  ],
+  "scenery": [
+    {
+      "kind": "oasis",
+      "p": [75.0, 93.0],
+      "r": 8.5
+    },
+    {
+      "kind": "palm",
+      "p": [85.35, 91.15],
+      "s": 1.12
+    },
+    {
+      "kind": "palm",
+      "p": [83.42, 98.2],
+      "s": 0.97
+    },
+    {
+      "kind": "palm",
+      "p": [77.94, 102.65],
+      "s": 1.04
+    },
+    {
+      "kind": "palm",
+      "p": [69.74, 102.63],
+      "s": 1.06
+    },
+    {
+      "kind": "palm",
+      "p": [64.87, 95.68],
+      "s": 1.09
+    },
+    {
+      "kind": "palm",
+      "p": [71.19, 84.01],
+      "s": 0.88
+    },
+    {
+      "kind": "palm",
+      "p": [75.35, 81.52],
+      "s": 0.96
+    },
+    {
+      "kind": "palm",
+      "p": [83.01, 85.36],
+      "s": 0.89
+    },
+    {
+      "kind": "pillar",
+      "p": [-24.01, 59.65],
+      "h": 4.87,
+      "solid": true
+    },
+    {
+      "kind": "pillar",
+      "p": [-31.05, 23.74],
+      "h": 4.66,
+      "solid": true
+    },
+    {
+      "kind": "pillar",
+      "p": [-45.2, 38.47],
+      "h": 2.57,
+      "solid": true
+    },
+    {
+      "kind": "pillar",
+      "p": [41.27, 46.45],
+      "h": 2.86,
+      "solid": true
+    },
+    {
+      "kind": "pillar",
+      "p": [30.07, 98.14],
+      "h": 3.88,
+      "solid": true
+    },
+    {
+      "kind": "pillar",
+      "p": [28.37, 60.65],
+      "h": 3.15,
+      "solid": true
+    },
+    {
+      "kind": "pillar",
+      "p": [-3.34, -10.01],
+      "h": 3.92,
+      "solid": true
+    },
+    {
+      "kind": "pillar",
+      "p": [-2.0, 74.49],
+      "h": 3.41,
+      "solid": true
+    },
+    {
+      "kind": "pillar",
+      "p": [43.83, 22.41],
+      "h": 4.96,
+      "solid": true
+    },
+    {
+      "kind": "pillar",
+      "p": [35.62, 27.45],
+      "h": 3.28,
+      "solid": true
+    },
+    {
+      "kind": "pillar",
+      "p": [47.46, 102.93],
+      "h": 4.05,
+      "solid": true
+    },
+    {
+      "kind": "pillar",
+      "p": [21.54, 92.79],
+      "h": 5.29,
+      "solid": true
+    },
+    {
+      "kind": "pillar",
+      "p": [37.25, 66.1],
+      "h": 3.27,
+      "solid": true
+    },
+    {
+      "kind": "pillar",
+      "p": [30.38, 10.21],
+      "h": 3.68,
+      "solid": true
+    },
+    {
+      "kind": "pillar",
+      "p": [-8.3, 8.33],
+      "h": 4.71,
+      "solid": true
+    },
+    {
+      "kind": "pillar",
+      "p": [65.05, 34.64],
+      "h": 5.42,
+      "solid": true
+    },
+    {
+      "kind": "pillar",
+      "p": [25.06, 68.84],
+      "h": 3.78,
+      "solid": true
+    },
+    {
+      "kind": "pillar",
+      "p": [-45.42, 47.94],
+      "h": 4.52,
+      "solid": true
+    },
+    {
+      "kind": "pillar",
+      "p": [23.59, 44.01],
+      "h": 2.81,
+      "solid": true
+    },
+    {
+      "kind": "pillar",
+      "p": [57.74, 99.42],
+      "h": 2.65,
+      "solid": true
+    },
+    {
+      "kind": "pillar",
+      "p": [36.97, 77.58],
+      "h": 4.13,
+      "solid": true
+    },
+    {
+      "kind": "pillar",
+      "p": [-47.83, 56.64],
+      "h": 3.56,
+      "solid": true
+    },
+    {
+      "kind": "crystal",
+      "p": [-20.31, 82.19],
+      "s": 1.32,
+      "hue": "violet"
+    },
+    {
+      "kind": "crystal",
+      "p": [-25.9, -3.81],
+      "s": 1.03,
+      "hue": "violet"
+    },
+    {
+      "kind": "crystal",
+      "p": [-3.33, 97.38],
+      "s": 1.34,
+      "hue": "teal"
+    },
+    {
+      "kind": "crystal",
+      "p": [-27.6, 1.62],
+      "s": 1.08,
+      "hue": "violet"
+    },
+    {
+      "kind": "crystal",
+      "p": [-8.61, 97.97],
+      "s": 0.7,
+      "hue": "amber"
+    },
+    {
+      "kind": "crystal",
+      "p": [17.59, 17.64],
+      "s": 0.83,
+      "hue": "violet"
+    },
+    {
+      "kind": "crystal",
+      "p": [4.95, 97.46],
+      "s": 0.83,
+      "hue": "teal"
+    },
+    {
+      "kind": "crystal",
+      "p": [-40.98, 37.22],
+      "s": 1.18,
+      "hue": "violet"
+    },
+    {
+      "kind": "crystal",
+      "p": [45.61, 18.77],
+      "s": 1.37,
+      "hue": "teal"
+    },
+    {
+      "kind": "crystal",
+      "p": [16.07, 8.64],
+      "s": 0.7,
+      "hue": "amber"
+    },
+    {
+      "kind": "crystal",
+      "p": [0.52, 12.11],
+      "s": 1.39,
+      "hue": "amber"
+    },
+    {
+      "kind": "crystal",
+      "p": [67.18, 21.05],
+      "s": 0.87,
+      "hue": "violet"
+    },
+    {
+      "kind": "crystal",
+      "p": [27.17, 74.41],
+      "s": 1.12,
+      "hue": "amber"
+    },
+    {
+      "kind": "crystal",
+      "p": [-14.92, 90.56],
+      "s": 0.67,
+      "hue": "teal"
+    },
+    {
+      "kind": "crystal",
+      "p": [-42.14, 26.72],
+      "s": 0.62,
+      "hue": "violet"
+    },
+    {
+      "kind": "crystal",
+      "p": [50.16, 46.81],
+      "s": 0.87,
+      "hue": "amber"
+    },
+    {
+      "kind": "crystal",
+      "p": [24.5, 9.18],
+      "s": 1.38,
+      "hue": "amber"
+    },
+    {
+      "kind": "crystal",
+      "p": [-11.47, 46.65],
+      "s": 0.93,
+      "hue": "teal"
+    },
+    {
+      "kind": "crystal",
+      "p": [72.27, 5.84],
+      "s": 0.69,
+      "hue": "violet"
+    },
+    {
+      "kind": "crystal",
+      "p": [15.1, 41.73],
+      "s": 0.71,
+      "hue": "violet"
+    },
+    {
+      "kind": "crystal",
+      "p": [66.95, 90.6],
+      "s": 0.75,
+      "hue": "violet"
+    },
+    {
+      "kind": "crystal",
+      "p": [-46.06, 96.77],
+      "s": 0.73,
+      "hue": "teal"
+    },
+    {
+      "kind": "crystal",
+      "p": [-14.47, 94.85],
+      "s": 1.01,
+      "hue": "teal"
+    },
+    {
+      "kind": "crystal",
+      "p": [22.78, 22.42],
+      "s": 0.82,
+      "hue": "amber"
+    },
+    {
+      "kind": "crystal",
+      "p": [29.08, -9.07],
+      "s": 0.68,
+      "hue": "amber"
+    },
+    {
+      "kind": "crystal",
+      "p": [23.88, 32.03],
+      "s": 1.29,
+      "hue": "amber"
+    },
+    {
+      "kind": "crystal",
+      "p": [9.4, 39.22],
+      "s": 1.25,
+      "hue": "amber"
+    },
+    {
+      "kind": "crystal",
+      "p": [23.35, 99.42],
+      "s": 1.35,
+      "hue": "teal"
+    },
+    {
+      "kind": "crystal",
+      "p": [25.13, 58.17],
+      "s": 1.2,
+      "hue": "violet"
+    },
+    {
+      "kind": "crystal",
+      "p": [-35.71, 23.01],
+      "s": 1.38,
+      "hue": "amber"
+    }
+  ],
+  "vehicles": {
+    "veh_buggy_light_interceptor": {
+      "name": "Light Interceptor",
+      "element": "ICE",
+      "blurb": "A sail-rigged sand racer off the Scrap-Forge benches. Quick off the line, turns on a coin, floats over soft sand. Gets knocked about.",
+      "stats": {
+        "speed": 3,
+        "accel": 5,
+        "handling": 5,
+        "weight": 1,
+        "offroad": 5
+      },
+      "physics": {
+        "top": 560,
+        "accel": 760,
+        "steer": 3.0,
+        "grip": 8.5,
+        "mass": 0.8,
+        "offroad": 0.74,
+        "radius": 0.85
+      },
+      "sheet": "/assets/vehicles/light-interceptor.webp",
+      "cell": [169, 193],
+      "cols": 8,
+      "angles": 32,
+      "pivot": [84.5, 132.72]
+    },
+    "veh_buggy_standard_vanguard": {
+      "name": "Standard Vanguard",
+      "element": "EARTH",
+      "blurb": "The convoy's workhorse with a roof turret and a bag on the rack. Balanced in everything, at home on the dunes.",
+      "stats": {
+        "speed": 4,
+        "accel": 4,
+        "handling": 4,
+        "weight": 3,
+        "offroad": 3
+      },
+      "physics": {
+        "top": 585,
+        "accel": 640,
+        "steer": 2.7,
+        "grip": 7.5,
+        "mass": 1.0,
+        "offroad": 0.62,
+        "radius": 0.9
+      },
+      "sheet": "/assets/vehicles/standard-vanguard.webp",
+      "cell": [185, 208],
+      "cols": 8,
+      "angles": 32,
+      "pivot": [92.5, 142.11]
+    },
+    "veh_buggy_heavy_crawler": {
+      "name": "Heavy Crawler",
+      "element": "FIRE",
+      "blurb": "Six wheels, a crane and a banner. Slow to wind up, the fastest flat out, and it shoves lighter buggies out of the way.",
+      "stats": {
+        "speed": 5,
+        "accel": 2,
+        "handling": 2,
+        "weight": 5,
+        "offroad": 2
+      },
+      "physics": {
+        "top": 612,
+        "accel": 470,
+        "steer": 2.25,
+        "grip": 8.8,
+        "mass": 1.7,
+        "offroad": 0.57,
+        "radius": 1.1
+      },
+      "sheet": "/assets/vehicles/heavy-crawler.webp",
+      "cell": [233, 268],
+      "cols": 8,
+      "angles": 32,
+      "pivot": [116.5, 185.36]
+    }
+  },
+  "order": ["veh_buggy_light_interceptor", "veh_buggy_standard_vanguard", "veh_buggy_heavy_crawler"],
+  "rivals": [
+    {
+      "name": "Zahra",
+      "vehicle": "veh_buggy_light_interceptor",
+      "color": "#4fd0d8"
+    },
+    {
+      "name": "Faisal",
+      "vehicle": "veh_buggy_heavy_crawler",
+      "color": "#e8452c"
+    },
+    {
+      "name": "Rashid",
+      "vehicle": "veh_buggy_standard_vanguard",
+      "color": "#a8d84f"
+    },
+    {
+      "name": "Kip",
+      "vehicle": "veh_buggy_light_interceptor",
+      "color": "#c77dff"
+    },
+    {
+      "name": "Nomad Idris",
+      "vehicle": "veh_buggy_heavy_crawler",
+      "color": "#f0c24a"
+    }
+  ],
+  "cups": [
+    {
+      "name": "Dune Cup",
+      "note": "Easy",
+      "ai": 0.86,
+      "rubber": 0.1
+    },
+    {
+      "name": "Glass Cup",
+      "note": "Normal",
+      "ai": 0.95,
+      "rubber": 0.12
+    },
+    {
+      "name": "Sun Cup",
+      "note": "Hard",
+      "ai": 1.03,
+      "rubber": 0.14
+    }
+  ],
+  "driver": "Malakor",
+  "handling": {
+    "boost_mult": 1.42,
+    "pad_boost": 1.1,
+    "drift_min_speed": 230,
+    "drift_tiers": [0.7, 1.45, 2.4],
+    "drift_boost": [0.45, 0.85, 1.25]
+  }
+}

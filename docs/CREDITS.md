@@ -10,6 +10,8 @@ The sampler-tape tunes (Frostfell Lullaby, Turn Clock Shuffle, Neon Dome Nights)
 
 ## Game footage
 
+Batch 17 adds the owner's captures of Malakor's Single Techs (cut into one clip per Tech, `public/media/techs/malakor/`) and of the Glass-Dust Rally (`public/media/dev/glass-dust-rally.mp4`), cropped to the game view. The rally buggies (`public/assets/vehicles/`) are the game's baked sprite stacks, and the web race uses the game's track and handling data.
+
 The intro film (`public/media/intro/`) was made by the studio for the game and the site; the site only re-encodes it for the web.
 
 The two clips on the From the Game page (`public/media/dev/`) were captured from the game in development by the studio. The site crops the debug window frame and blurs one on-screen panel.

@@ -112,3 +112,45 @@ test("the From the Game page lists the intro and can replay it full screen", asy
     expect((await page.request.head(u)).status(), u).toBe(200);
   }
 });
+
+// Batch 17: siege bestiary, Single Tech clips, rally garage and the web race.
+test("the siege bestiary filters by family", async ({ page }) => {
+  await page.goto("/quests/sieges");
+  const cards = page.getByTestId("siege-foes").locator("li");
+  await expect(cards).toHaveCount(22);
+  await page.getByRole("button", { name: "Wall-serpents" }).click();
+  await expect(page.getByTestId("siege-count")).toHaveText("Showing 2 of 22");
+  await expect(page.getByTestId("siege-foes").locator("li:visible")).toHaveCount(2);
+  await page.getByRole("button", { name: "All", exact: true }).click();
+  await expect(page.getByTestId("siege-foes").locator("li:visible")).toHaveCount(22);
+});
+
+test("Malakor's page has his eight Single Tech clips, loaded on demand", async ({ page }) => {
+  await page.goto("/heroes/malakor");
+  const clips = page.getByTestId("tech-clips").locator("video");
+  await expect(clips).toHaveCount(8);
+  for (const v of await clips.all()) await expect(v).toHaveAttribute("preload", "none");
+  expect((await page.request.head("/media/techs/malakor/sovereign-horizon.mp4")).status()).toBe(200);
+});
+
+test("the rally buggies turn with the arrow keys", async ({ page }) => {
+  await page.goto("/gallery/garage");
+  const stage = page.getByRole("slider", { name: /Standard Vanguard/ });
+  await stage.focus();
+  const before = await stage.getAttribute("aria-valuenow");
+  await page.keyboard.press("ArrowLeft");
+  await expect(stage).not.toHaveAttribute("aria-valuenow", before!);
+});
+
+test("the web rally starts, counts down and drives", async ({ page, isMobile }) => {
+  test.skip(isMobile, "keyboard driving; the touch pad is covered by the a11y run");
+  await page.goto("/quests/rally");
+  await page.getByTestId("rally-start").click();
+  await expect(page.getByTestId("rally-status")).toContainText("Go!", { timeout: 8000 });
+  await page.getByRole("application", { name: /Glass-Dust Rally/ }).focus();
+  await page.keyboard.down("ArrowUp");
+  await page.waitForTimeout(1500);
+  await page.keyboard.up("ArrowUp");
+  await expect(page.getByTestId("rally")).toHaveAttribute("data-phase", "race");
+  expect((await page.request.head("/media/dev/glass-dust-rally.mp4")).status()).toBe(200);
+});

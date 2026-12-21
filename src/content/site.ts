@@ -171,6 +171,14 @@ export const SECTIONS: Section[] = [
         page: "34",
         blurb: "Plan the walls, place the turrets and traps, then hold the line, round after round.",
       },
+      {
+        href: "/quests/rally",
+        label: "Glass-Dust Rally",
+        title: "Glass-Dust Rally",
+        page: "35",
+        blurb:
+          "Race the Scrap-Forge buggies round the Mirage Oasis in your browser, meet the three new rally buggies, and watch the real thing.",
+      },
     ],
   },
   { href: "/bestiary", label: "Bestiary", title: "Monster Manual", page: "36", blurb: "What waits in the snow." },

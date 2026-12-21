@@ -12,6 +12,8 @@ import { ElementChip, TagChip } from "@/components/game/ElementChip";
 import { StatBar } from "@/components/game/StatBar";
 import { ArtsReel } from "@/components/game/ArtsReel";
 import { Playground } from "@/components/heroes/Playground";
+import { TechClips } from "@/components/heroes/TechClips";
+import { MALAKOR_TECHS, type TechClip } from "@/content/techclips";
 import { Particles } from "@/components/fx/Particles";
 import { DOUBLE_TECHS, HEROES, STAT_KEYS, TRIPLE_COUNTS, gradeFor, heroBySlug } from "@/content/heroes";
 import { asset } from "@/lib/assets";
@@ -46,6 +48,9 @@ export async function generateMetadata({ params }: PageProps<"/heroes/[slug]">):
 
 /** Batch 15: canon battle reels (scripts/canon-moves.py) that replace a hero's older Signature Art reel. */
 const CANON_REEL: Record<string, string> = { malakor: "malakor-canon-vagris-slash" };
+
+/** Batch 17: heroes whose Single Techs have been filmed in the game. */
+const TECH_CLIPS: Record<string, TechClip[]> = { malakor: MALAKOR_TECHS };
 
 export default async function HeroPage({ params }: PageProps<"/heroes/[slug]">) {
   const { slug } = await params;
@@ -197,6 +202,21 @@ export default async function HeroPage({ params }: PageProps<"/heroes/[slug]">) 
               </div>
             </div>
             <p className={styles.motionNote}>Work in progress: the finished game may look different.</p>
+          </section>
+        )}
+
+        {/* ---------- Batch 17: Single Techs filmed in the game ---------- */}
+        {TECH_CLIPS[hero.slug] && (
+          <section className={styles.techs} aria-labelledby="single-techs-h" data-testid="single-techs">
+            <h2 id="single-techs-h" className={styles.h2Night}>
+              Single Techs, in the game
+            </h2>
+            <p className={styles.techsLede}>
+              Every one of {hero.name}&apos;s new Single Tech animations, filmed in the battle test room. Press play on
+              any of them. The diamonds show the Gauge each one costs. Work in progress: the finished game will look
+              different.
+            </p>
+            <TechClips hero={hero.slug} techs={TECH_CLIPS[hero.slug]} />
           </section>
         )}
 

@@ -1,0 +1,108 @@
+/* Batch 17 The rally garage: three buggies on turntables, stat bars like the game's select screen */
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 14px;
+  color: var(--parchment);
+  background: var(--night);
+  border: 3px solid var(--black);
+  box-shadow: 5px 5px 0 var(--brass);
+}
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 250px;
+  background:
+    radial-gradient(ellipse 60% 22% at 50% 78%, rgb(0 0 0 / 0.18) 0 60%, transparent 62%),
+    linear-gradient(180deg, #e9d3a3 0%, #d8b97e 100%);
+  border: 2px solid var(--black);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.stage:active {
+  cursor: grabbing;
+}
+.stage:focus-visible {
+  outline: 3px solid var(--glow);
+  outline-offset: 2px;
+}
+.sprite {
+  width: var(--cw);
+  height: var(--ch);
+  background: var(--sheet) var(--bx) var(--by) no-repeat;
+}
+.shadow {
+  display: none;
+}
+.name {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  color: var(--gold);
+}
+.card[data-element="ice"] .name {
+  color: color-mix(in srgb, var(--el-ice) 70%, white);
+}
+.card[data-element="fire"] .name {
+  color: color-mix(in srgb, var(--el-fire) 70%, white);
+}
+.card[data-element="earth"] .name {
+  color: color-mix(in srgb, var(--el-earth) 70%, white);
+}
+.blurb {
+  margin: 0;
+  font-family: var(--font-lore);
+  font-size: 17px;
+  line-height: 1.4;
+}
+.stats {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 0;
+}
+.stat {
+  display: grid;
+  grid-template-columns: 9ch 1fr;
+  align-items: center;
+  gap: 8px;
+}
+.stat dt {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+}
+.stat dd {
+  margin: 0;
+}
+.bar {
+  display: inline-flex;
+  gap: 3px;
+}
+.bar i {
+  width: 18px;
+  height: 10px;
+  background: color-mix(in srgb, var(--parchment) 18%, transparent);
+  border: 1px solid var(--black);
+}
+.bar i[data-on] {
+  background: var(--gold);
+}
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

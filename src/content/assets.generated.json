@@ -1800,5 +1800,101 @@
     "frameW": 69,
     "frameH": 73,
     "frames": 32
+  },
+  "siege-battering-gate-thrall": {
+    "id": "siege-battering-gate-thrall",
+    "src": "/assets/quests/siege/battering-gate-thrall.webp",
+    "width": 640,
+    "height": 640
+  },
+  "siege-bombard-siege-wraith": {
+    "id": "siege-bombard-siege-wraith",
+    "src": "/assets/quests/siege/bombard-siege-wraith.webp",
+    "width": 640,
+    "height": 640
+  },
+  "siege-breach-mortar-colossus": {
+    "id": "siege-breach-mortar-colossus",
+    "src": "/assets/quests/siege/breach-mortar-colossus.webp",
+    "width": 640,
+    "height": 640
+  },
+  "siege-gatecrash-behemoth": {
+    "id": "siege-gatecrash-behemoth",
+    "src": "/assets/quests/siege/gatecrash-behemoth.webp",
+    "width": 640,
+    "height": 640
+  },
+  "siege-onager-onager-construct": {
+    "id": "siege-onager-onager-construct",
+    "src": "/assets/quests/siege/onager-onager-construct.webp",
+    "width": 640,
+    "height": 640
+  },
+  "siege-rampart-mortar-colossus": {
+    "id": "siege-rampart-mortar-colossus",
+    "src": "/assets/quests/siege/rampart-mortar-colossus.webp",
+    "width": 640,
+    "height": 640
+  },
+  "siege-rampart-sapper-swarm": {
+    "id": "siege-rampart-sapper-swarm",
+    "src": "/assets/quests/siege/rampart-sapper-swarm.webp",
+    "width": 640,
+    "height": 640
+  },
+  "siege-siege-wraith": {
+    "id": "siege-siege-wraith",
+    "src": "/assets/quests/siege/siege-wraith.webp",
+    "width": 640,
+    "height": 640
+  },
+  "siege-trench-mortar-colossus": {
+    "id": "siege-trench-mortar-colossus",
+    "src": "/assets/quests/siege/trench-mortar-colossus.webp",
+    "width": 640,
+    "height": 640
+  },
+  "siege-trench-muster-drone": {
+    "id": "siege-trench-muster-drone",
+    "src": "/assets/quests/siege/trench-muster-drone.webp",
+    "width": 640,
+    "height": 640
+  },
+  "siege-trench-wall-serpent": {
+    "id": "siege-trench-wall-serpent",
+    "src": "/assets/quests/siege/trench-wall-serpent.webp",
+    "width": 640,
+    "height": 640
+  },
+  "siege-vanguard-behemoth": {
+    "id": "siege-vanguard-behemoth",
+    "src": "/assets/quests/siege/vanguard-behemoth.webp",
+    "width": 640,
+    "height": 640
+  },
+  "siege-wallbreaker-behemoth": {
+    "id": "siege-wallbreaker-behemoth",
+    "src": "/assets/quests/siege/wallbreaker-behemoth.webp",
+    "width": 640,
+    "height": 640
+  },
+  "siege-wallbreaker-breach-maw": {
+    "id": "siege-wallbreaker-breach-maw",
+    "src": "/assets/quests/siege/wallbreaker-breach-maw.webp",
+    "width": 640,
+    "height": 640
+  },
+  "siege-warhost-siege-wraith": {
+    "id": "siege-warhost-siege-wraith",
+    "src": "/assets/quests/siege/warhost-siege-wraith.webp",
+    "width": 640,
+    "height": 640
+  },
+  "siege-warhost-wall-serpent": {
+    "id": "siege-warhost-wall-serpent",
+    "src": "/assets/quests/siege/warhost-wall-serpent.webp",
+    "width": 640,
+    "height": 640
   }
 }

@@ -2699,6 +2699,150 @@
       "frameW": 344,
       "frameH": 364,
       "scale": 0.2
+    },
+    {
+      "id": "siege-battering-gate-thrall",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_battering_gate_thrall.png.png",
+      "kind": "image",
+      "out": "quests/siege/battering-gate-thrall",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-21)",
+      "use": "Side Quests → Fortification Battles, siege bestiary (Batch 17)",
+      "maxWidth": 640
+    },
+    {
+      "id": "siege-bombard-siege-wraith",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_bombard_siege_wraith.png.png",
+      "kind": "image",
+      "out": "quests/siege/bombard-siege-wraith",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-21)",
+      "use": "Side Quests → Fortification Battles, siege bestiary (Batch 17)",
+      "maxWidth": 640
+    },
+    {
+      "id": "siege-breach-mortar-colossus",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_breach_mortar_colossus.png.png",
+      "kind": "image",
+      "out": "quests/siege/breach-mortar-colossus",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-21)",
+      "use": "Side Quests → Fortification Battles, siege bestiary (Batch 17)",
+      "maxWidth": 640
+    },
+    {
+      "id": "siege-gatecrash-behemoth",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_gatecrash_behemoth.png.png",
+      "kind": "image",
+      "out": "quests/siege/gatecrash-behemoth",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-21)",
+      "use": "Side Quests → Fortification Battles, siege bestiary (Batch 17)",
+      "maxWidth": 640
+    },
+    {
+      "id": "siege-onager-onager-construct",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_onager_onager_construct.png.png",
+      "kind": "image",
+      "out": "quests/siege/onager-onager-construct",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-21)",
+      "use": "Side Quests → Fortification Battles, siege bestiary (Batch 17)",
+      "maxWidth": 640
+    },
+    {
+      "id": "siege-rampart-mortar-colossus",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_rampart_mortar_colossus.png.png",
+      "kind": "image",
+      "out": "quests/siege/rampart-mortar-colossus",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-21)",
+      "use": "Side Quests → Fortification Battles, siege bestiary (Batch 17)",
+      "maxWidth": 640
+    },
+    {
+      "id": "siege-rampart-sapper-swarm",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_rampart_sapper_swarm.png.png",
+      "kind": "image",
+      "out": "quests/siege/rampart-sapper-swarm",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-21)",
+      "use": "Side Quests → Fortification Battles, siege bestiary (Batch 17)",
+      "maxWidth": 640
+    },
+    {
+      "id": "siege-siege-wraith",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_siege_siege_wraith.png.png",
+      "kind": "image",
+      "out": "quests/siege/siege-wraith",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-21)",
+      "use": "Side Quests → Fortification Battles, siege bestiary (Batch 17)",
+      "maxWidth": 640
+    },
+    {
+      "id": "siege-trench-mortar-colossus",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_trench_mortar_colossus.png.png",
+      "kind": "image",
+      "out": "quests/siege/trench-mortar-colossus",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-21)",
+      "use": "Side Quests → Fortification Battles, siege bestiary (Batch 17)",
+      "maxWidth": 640
+    },
+    {
+      "id": "siege-trench-muster-drone",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_trench_muster_drone.png.png",
+      "kind": "image",
+      "out": "quests/siege/trench-muster-drone",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-21)",
+      "use": "Side Quests → Fortification Battles, siege bestiary (Batch 17)",
+      "maxWidth": 640
+    },
+    {
+      "id": "siege-trench-wall-serpent",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_trench_wall_serpent.png.png",
+      "kind": "image",
+      "out": "quests/siege/trench-wall-serpent",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-21)",
+      "use": "Side Quests → Fortification Battles, siege bestiary (Batch 17)",
+      "maxWidth": 640
+    },
+    {
+      "id": "siege-vanguard-behemoth",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_vanguard_behemoth.png.png",
+      "kind": "image",
+      "out": "quests/siege/vanguard-behemoth",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-21)",
+      "use": "Side Quests → Fortification Battles, siege bestiary (Batch 17)",
+      "maxWidth": 640
+    },
+    {
+      "id": "siege-wallbreaker-behemoth",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_wallbreaker_behemoth.png.png",
+      "kind": "image",
+      "out": "quests/siege/wallbreaker-behemoth",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-21)",
+      "use": "Side Quests → Fortification Battles, siege bestiary (Batch 17)",
+      "maxWidth": 640
+    },
+    {
+      "id": "siege-wallbreaker-breach-maw",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_wallbreaker_breach_maw.png.png",
+      "kind": "image",
+      "out": "quests/siege/wallbreaker-breach-maw",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-21)",
+      "use": "Side Quests → Fortification Battles, siege bestiary (Batch 17)",
+      "maxWidth": 640
+    },
+    {
+      "id": "siege-warhost-siege-wraith",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_warhost_siege_wraith.png.png",
+      "kind": "image",
+      "out": "quests/siege/warhost-siege-wraith",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-21)",
+      "use": "Side Quests → Fortification Battles, siege bestiary (Batch 17)",
+      "maxWidth": 640
+    },
+    {
+      "id": "siege-warhost-wall-serpent",
+      "src": "5 - Final Application/Enuk - Tales/art/incoming/Enuk Image Assets  - 12-8-2026/Bestiary – Fortress/enemy_warhost_wall_serpent.png.png",
+      "kind": "image",
+      "out": "quests/siege/warhost-wall-serpent",
+      "spoiler": "None (fortress siege units, unnamed faction; spoiler-checked 2026-12-21)",
+      "use": "Side Quests → Fortification Battles, siege bestiary (Batch 17)",
+      "maxWidth": 640
     }
 ]
 }

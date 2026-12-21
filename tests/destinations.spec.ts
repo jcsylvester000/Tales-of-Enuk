@@ -61,10 +61,10 @@ test("unknown or mismatched destinations are real 404s", async ({ page }) => {
 test("the forts, vault dig and motor pool storyboards are on their pages", async ({ page }) => {
   await page.goto("/quests/sieges");
   await expect(page.getByTestId("forts").locator("figure")).toHaveCount(4);
-  // Batch 14: six siege foes, each with a threat meter
+  // Batch 14 / 17: every siege foe has a threat meter (22 since Batch 17)
   const foes = page.getByTestId("siege-foes");
-  await expect(foes.locator("li")).toHaveCount(6);
-  await expect(foes.getByRole("img", { name: /^Threat: [1-5] of 5$/ })).toHaveCount(6);
+  await expect(foes.locator("li")).toHaveCount(22);
+  await expect(foes.getByRole("img", { name: /^Threat: [1-5] of 5$/ })).toHaveCount(22);
   await page.goto("/quests/vaults");
   await expect(page.getByRole("list", { name: "Getting in" }).locator("img")).toHaveCount(2);
   await page.goto("/gallery/garage");

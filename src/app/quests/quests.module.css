@@ -378,3 +378,20 @@
 .foeFacts dd {
   margin: 0;
 }
+
+/* Batch 17 Rally footage: the same bezel as the other game footage */
+.footage {
+  padding: 10px;
+  background: var(--black);
+  border: 4px solid var(--black);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 3px #2b2f3a,
+    6px 6px 0 var(--brass);
+}
+.footage video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}

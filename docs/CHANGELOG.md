@@ -1,5 +1,16 @@
 # Changelog
 
+## Batch 17 — Single Techs, the rally garage, the siege bestiary and a race you can play (2026-12-21)
+
+- **Malakor's Single Techs, in the game:** a new section on `/heroes/malakor` with all eight Single Techs (Aether Surge, Sonic Blade, Biome Tempest, Celestial Aegis, Grand Horizon, Biome Overdrive, Gauntlet of Dawn, Sovereign Horizon), each a clip cut from the owner's battle-sandbox capture (crop to the game view, enemy health panel blurred, 960 × 342, ~1 MB each; `public/media/techs/malakor/`). Gauge costs from the game's `hero_moves.json`. `src/content/techclips.ts`, `src/components/heroes/TechClips.tsx`. His arts list gains the last three Techs.
+- **The rally buggies in 3D:** the game's three sprite-stack buggies (Light Interceptor, Standard Vanguard, Heavy Crawler; DEC-161), baked at 32 angles, on turntables you can drag or turn with the arrow keys, with the game's stat bars (`src/components/rally/BuggyTurntable.tsx`; sheets `public/assets/vehicles/*.webp`). On `/gallery/garage` ("Now in 3D") and the new rally page.
+- **New page: Side Quests → Glass-Dust Rally** (`/quests/rally`, page 35):
+  - **A web race** (`src/components/rally/RallyGame.tsx`, canvas 2D): the game's Glass-Dust Dunes track, 6 racers, 3 laps, the buggies' own handling numbers, boost pads and drift turbos, 3 cups, mini map, keyboard and touch controls. Left out for speed: items, humps, the ramp, wheel spin, dust, shadows, sound. The ground is painted once to an offscreen canvas; the loop pauses when the race is off screen or the tab is hidden. ~58 fps in the cloud's software renderer.
+  - The garage turntables, and the owner's full race capture (2:06, 15 MB, cropped to the game view).
+  - Data `src/content/rally.generated.json` (copied from the game's `rally.json`, `track_glass_dunes.json`, `data/vehicles/*.json`).
+- **Siege bestiary:** "Know your siege foes" on `/quests/sieges` grows from 6 to 22 cards (the rest of the Bestiary – Fortress art), with family filter chips (`src/components/quests/SiegeFilter.tsx`). Still no faction names; the siege-master sheets stay held back.
+- Tests: `tests/canon.spec.ts` (siege filter, Tech clips, turntable keys, rally start and drive); `tests/destinations.spec.ts` now expects 22 foes.
+
 ## Batch 16 — The intro film (2026-12-20)
 
 - **Intro film on every arrival:** the 20-second ENUK – Tales of Luna intro plays full screen before anything else (before the title screen on the cover), every time someone arrives at the site, on any page. Moving between pages inside the site does not replay it. Print pages and the dev kit never show it.

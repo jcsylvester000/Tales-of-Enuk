@@ -420,3 +420,13 @@
     padding-inline: var(--space-4);
   }
 }
+
+/* Batch 17 Single Techs, in the game */
+.techsLede {
+  max-width: 64ch;
+  margin: calc(var(--space-3) * -1) 0 var(--space-5);
+  font-family: var(--font-lore);
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--text-on-night);
+}

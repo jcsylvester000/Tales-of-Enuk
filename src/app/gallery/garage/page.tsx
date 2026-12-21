@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { PageTurn } from "@/components/chrome/PageTurn";
 import { asset } from "@/lib/assets";
 import { ScrapForgeGarage } from "@/components/garage/ScrapForgeGarage";
+import { BuggyTurntable } from "@/components/rally/BuggyTurntable";
 import { Sticker } from "@/components/magazine/Sticker";
 import { AdPage } from "@/components/backpages/AdPage";
 import { adById } from "@/content/ads";
@@ -45,6 +47,19 @@ export default function GalleryGaragePage() {
               Concept art only. No stats yet: the studio is still tuning them.
             </p>
             <ScrapForgeGarage />
+          </div>
+        </section>
+        <section className={`${styles.block} ${styles.night}`} id="in-3d" aria-labelledby="in3d-h">
+          <div>
+            <h2 id="in3d-h" className={styles.h2}>
+              Now in 3D: the rally buggies
+            </h2>
+            <p className={styles.lede}>
+              Three of the garage&apos;s buggies have been built as smooth 3D models and turned into sprite stacks for
+              the game: grab one and spin it. Then take one out on the{" "}
+              <Link href="/quests/rally">Glass-Dust Rally</Link> track.
+            </p>
+            <BuggyTurntable />
           </div>
         </section>
         <section className={`${styles.block} ${styles.paper} tex-paper`} aria-labelledby="roadtest-h">

@@ -7,6 +7,7 @@ import { PageTurn } from "@/components/chrome/PageTurn";
 import { tabByHref } from "@/content/site";
 import { SIEGE_FOES } from "@/content/quests";
 import { DangerMeter } from "@/components/world/DangerMeter";
+import { SiegeFilter } from "@/components/quests/SiegeFilter";
 
 const tab = tabByHref("/quests/sieges");
 
@@ -112,31 +113,33 @@ export default function QuestSiegesPage() {
             Know your siege foes
           </h3>
           <p className={pages.lede}>
-            Cut out and keep on the battlements. Six of the things that come over the hill when the drums start, and our
-            advice on each.
+            Cut out and keep on the battlements. The whole siege bestiary so far: {SIEGE_FOES.length} of the things that
+            come over the hill when the drums start, sorted by family, with our advice on each.
           </p>
-          <ul className={styles.foes} aria-labelledby="foes-h" data-testid="siege-foes">
-            {SIEGE_FOES.map((f) => (
-              <li key={f.id} className={styles.foe}>
-                <div className={styles.foeArt}>
-                  <Pic id={f.id} alt={f.alt} sizes="(max-width: 700px) 70vw, 280px" />
-                </div>
-                <h4 className={styles.foeName}>{f.name}</h4>
-                <dl className={styles.foeFacts}>
-                  <dt>Spot it</dt>
-                  <dd>{f.spot}</dd>
-                  <dt>What it does</dt>
-                  <dd>{f.job}</dd>
-                  <dt>Our tip</dt>
-                  <dd>{f.tip}</dd>
-                  <dt>Threat</dt>
-                  <dd>
-                    <DangerMeter level={f.threat} label="Threat" />
-                  </dd>
-                </dl>
-              </li>
-            ))}
-          </ul>
+          <SiegeFilter>
+            <ul className={styles.foes} aria-labelledby="foes-h" data-testid="siege-foes">
+              {SIEGE_FOES.map((f) => (
+                <li key={f.id} className={styles.foe} data-family={f.family}>
+                  <div className={styles.foeArt}>
+                    <Pic id={f.id} alt={f.alt} sizes="(max-width: 700px) 70vw, 280px" />
+                  </div>
+                  <h4 className={styles.foeName}>{f.name}</h4>
+                  <dl className={styles.foeFacts}>
+                    <dt>Spot it</dt>
+                    <dd>{f.spot}</dd>
+                    <dt>What it does</dt>
+                    <dd>{f.job}</dd>
+                    <dt>Our tip</dt>
+                    <dd>{f.tip}</dd>
+                    <dt>Threat</dt>
+                    <dd>
+                      <DangerMeter level={f.threat} label="Threat" />
+                    </dd>
+                  </dl>
+                </li>
+              ))}
+            </ul>
+          </SiegeFilter>
           <p className={pages.note}>Concept art: the finished enemies will look different.</p>
         </div>
       </section>
