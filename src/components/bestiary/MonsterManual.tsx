@@ -1,5 +1,6 @@
 "use client";
 
+import { earnStamp } from "@/lib/arcade";
 import Image from "next/image";
 import { useEffect, useState, type CSSProperties } from "react";
 import { ElementChip, TagChip } from "@/components/game/ElementChip";
@@ -48,6 +49,7 @@ export function MonsterManual() {
     if (open) next.add(id);
     else next.delete(id);
     save(next);
+    if (open) earnStamp("manual");
     if (open && next.size === IDS.length) playConfirm();
     else playBlip();
   };

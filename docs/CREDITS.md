@@ -10,6 +10,8 @@ The sampler-tape tunes (Frostfell Lullaby, Turn Clock Shuffle, Neon Dome Nights)
 
 ## Game footage
 
+Batch 18: the art and level data of Smash and Clash (`public/assets/arcade/smash/`) and Lyra's sprite sheets (`public/assets/pixel/lyra-canon-*.webp`) come from the game and belong to the Enuk studio. The games' sound effects are made in the browser; Smash and Clash plays the battle theme listed above when sound is on.
+
 Batch 17 adds the owner's captures of Malakor's Single Techs (cut into one clip per Tech, `public/media/techs/malakor/`) and of the Glass-Dust Rally (`public/media/dev/glass-dust-rally.mp4`), cropped to the game view. The rally buggies (`public/assets/vehicles/`) are the game's baked sprite stacks, and the web race uses the game's track and handling data.
 
 The intro film (`public/media/intro/`) was made by the studio for the game and the site; the site only re-encodes it for the web.

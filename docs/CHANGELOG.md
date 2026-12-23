@@ -1,5 +1,20 @@
 # Changelog
 
+## Batch 18 — Smash and Clash, the arcade, and Lyra on her feet (2026-12-23)
+
+- **New page: Side Quests → Smash and Clash** (`/quests/smash-and-clash`, page 36; the Monster Manual moves to 37). Stage 1 of the game's arcade side-scroller (DEC-170) on a 2D canvas: the game's own level grid, movement numbers, damage table, four power-ups and the Ice Behemoth. Run, double jump, wall kick, dash, three-hit combo with Sonic Blades, spin, guard, Aether Burst, checkpoints, five lives, S to C ranks. Keyboard and touch. Left out: stages 2 and 3, wall dash, drop-through ledges.
+  - `src/components/arcade/`: `smash-engine.ts` (rules only, fixed 60 steps a second, no page code), `smash-draw.ts` (canvas), `SmashClash.tsx` (screens, input, sound). Art and data from `scripts/smash-clash-assets.py`. Three foes are swapped for creatures already in the Monster Manual.
+  - Art loads on Start (about 0.75 MB). It pauses when it loses focus, scrolls away or the tab is hidden. Reduced motion: no shake, flash or snow, still backdrop.
+- **The arcade is now a hub** (`/quests/arcade`): four playable cabinets with your best scores, a **stamp card** (13 things to do round the site), a working **prize counter** and your own shelf. The save lives in the browser only (`src/lib/arcade.ts`, key `enuk.arcade.v1`) and shows in **Memory Card slot 2**, which used to say NO DATA. The stamps are earned on the existing toys (prism puzzle, codex, pop quiz, travel desk, Monster Manual, buggies, playground, rally, a secret).
+- **Lyra's new field sprites**: idle, walk, run and jump in eight directions, cut by `scripts/lyra-sheets.py`. "Take Lyra for a walk" on her page; the other hero now tags along and there are six moon shards to find. In the nav bar she walks beside Malakor. Known gap: the source walk sheet for down-right is a copy of the one for down.
+- **Glass-Dust Rally**: best time per cup, tokens for each finish, countdown, turbo and finish sounds, a sound button.
+- **Review fixes:**
+  - The cover's second button said "Watch the trailer" and led to a trailer that is not out. It is now **Play free games**, and a cover line points at Smash and Clash.
+  - Five Monster Manual pictures had grey transparency squares showing through; cleaned with `scripts/clean-checker.py` (run it again after re-importing them).
+  - The walk-about box redrew itself sixty times a second even when off screen; it now sleeps.
+  - Section ambience no longer plays under the two games.
+- Tests: new `tests/arcade.spec.ts` (a bot finishes the stage, guard and power-up rules, start / pause / touch, stamps to prizes to Slot 2, a damaged save, Lyra).
+
 ## Batch 17 — Single Techs, the rally garage, the siege bestiary and a race you can play (2026-12-21)
 
 - **Malakor's Single Techs, in the game:** a new section on `/heroes/malakor` with all eight Single Techs (Aether Surge, Sonic Blade, Biome Tempest, Celestial Aegis, Grand Horizon, Biome Overdrive, Gauntlet of Dawn, Sovereign Horizon), each a clip cut from the owner's battle-sandbox capture (crop to the game view, enemy health panel blurred, 960 × 342, ~1 MB each; `public/media/techs/malakor/`). Gauge costs from the game's `hero_moves.json`. `src/content/techclips.ts`, `src/components/heroes/TechClips.tsx`. His arts list gains the last three Techs.

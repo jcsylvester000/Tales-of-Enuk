@@ -198,3 +198,22 @@
   opacity: 0.55;
   cursor: default;
 }
+
+/* Batch 18 Slot 2: the visitor's arcade save */
+.arcade {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 14px;
+  margin: 14px 0;
+  font-size: 15px;
+}
+.arcade dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+.arcadeLink {
+  display: inline-block;
+  padding: 10px 0;
+  color: inherit;
+}

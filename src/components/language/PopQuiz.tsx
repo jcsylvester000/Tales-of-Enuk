@@ -1,5 +1,6 @@
 "use client";
 
+import { earnStamp } from "@/lib/arcade";
 import { useMemo, useState } from "react";
 import { playBlip, playCancel, playConfirm } from "@/lib/sound";
 import styles from "./language.module.css";
@@ -123,6 +124,7 @@ export function PopQuiz() {
           className={styles.next}
           onClick={() => {
             playBlip();
+            if (i + 1 >= QUESTIONS.length) earnStamp("quiz");
             setI((n) => n + 1);
             setPick(null);
           }}

@@ -1,5 +1,6 @@
 "use client";
 
+import { earnStamp } from "@/lib/arcade";
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { useSettings } from "@/lib/settings";
 import { BUGGIES, STAT_LABELS, cellOf, type Buggy } from "./rally-data";
@@ -35,6 +36,7 @@ function Turntable({ b }: { b: Buggy }) {
   const down = (e: PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     drag.current = { x: e.clientX, k };
+    earnStamp("spin");
     setHeld(true);
   };
   const move = (e: PointerEvent<HTMLDivElement>) => {
@@ -74,6 +76,7 @@ function Turntable({ b }: { b: Buggy }) {
           if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
             e.preventDefault();
             setHeld(true);
+            earnStamp("spin");
             setK((v) => (v + (e.key === "ArrowLeft" ? 1 : b.angles - 1)) % b.angles);
           }
         }}

@@ -1,5 +1,6 @@
 "use client";
 
+import { earnStamp } from "@/lib/arcade";
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { asset } from "@/lib/assets";
@@ -66,8 +67,10 @@ export function PrismPuzzle() {
     const next = tilts.map((t, j) => (j === i ? (t === "/" ? "\\" : "/") : t));
     setTilts(next);
     setMoves((m) => m + 1);
-    if (traceBeam(next).solved) playConfirm();
-    else playBlip();
+    if (traceBeam(next).solved) {
+      playConfirm();
+      earnStamp("prism");
+    } else playBlip();
   };
   const reset = () => {
     setTilts(PRISMS.map((p) => p.start));

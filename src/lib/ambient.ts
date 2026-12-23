@@ -112,6 +112,7 @@ export function startBed(kind: Bed): Ambience | null {
 /** Which bed each section gets (null = silence). */
 export function bedFor(pathname: string): Bed | null {
   if (pathname.startsWith("/media") || pathname.startsWith("/print")) return null;
+  if (pathname === "/quests/smash-and-clash" || pathname === "/quests/rally") return null; // the games play their own
   if (pathname.startsWith("/world") || pathname.startsWith("/bestiary")) return "wind";
   if (pathname.startsWith("/battle")) return "drum";
   return "hearth";

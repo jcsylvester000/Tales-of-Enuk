@@ -1,5 +1,6 @@
 "use client";
 
+import { earnStamp } from "@/lib/arcade";
 import Link from "next/link";
 import { useState } from "react";
 import styles from "@/app/world/places.module.css";
@@ -18,6 +19,7 @@ export function SurpriseTrip({ trips }: { trips: Trip[] }) {
     document.querySelectorAll("[data-picked]").forEach((el) => el.removeAttribute("data-picked"));
     document.querySelector(`[data-dest="${t.id}"]`)?.setAttribute("data-picked", "");
     setPick(t);
+    earnStamp("trip");
   }
   return (
     <div className={styles.agent}>

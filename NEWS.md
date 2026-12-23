@@ -6,6 +6,23 @@ Dispatches from the ENUK – Tales of Luna studio, one per push. Newest first.
 
 ---
 
+## 23 December 2026 — Smash and Clash
+
+**Game development.** The studio has built an old-school arcade side-scroller inside the game: Smash and Clash, with a war raging in the background. Lyra has her new sprites too, walking, running and jumping in eight directions with her staff in hand.
+
+**New on the site**
+
+- **Play Smash and Clash** right here (Side Quests, page 36). Run, jump and slash along the Frostfell Front as Malakor, grab the power-ups, and take on the Ice Behemoth. Can you get an S rank?
+- **The arcade is open.** Four cabinets to play, a stamp card with 13 things to find around the magazine, and a prize counter where your Arcade Tokens buy things for your own shelf. Your progress is on the Memory Card, in Slot 2.
+- **Take Lyra for a walk** on her hero page. Malakor tags along, and there are six moon shards hidden in the snow.
+- **Best times** in the Glass-Dust Rally, one for each cup.
+
+**Coming up.** More stages for Smash and Clash in the game, and more heroes on their feet.
+
+_Concept art and work in progress throughout: these games are light versions of a game still being made, and the finished one will look and play differently. Happy holidays from everyone at Slyderverse Monthly!_
+
+---
+
 ## 21 December 2026 — Start your engines
 
 **Game development.** Big week in the studio. Malakor's eight Single Techs are now fully animated in the battle test room, with layered effects that swirl round him. Three rally buggies have been built as smooth 3D models and turned into sprite stacks, and they have a race to run: the Glass-Dust Rally, round the Mirage Oasis. The siege army has grown too, with a whole new set of beasts for the fortress battles.

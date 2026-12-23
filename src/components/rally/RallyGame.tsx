@@ -1,6 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { addTokens, earnStamp, setBest, useArcade } from "@/lib/arcade";
+import { useSettings } from "@/lib/settings";
+import { playGame } from "@/lib/sound";
 import { BUGGIES, PX_PER_M, RALLY, angleIndex, cellOf, type Buggy } from "./rally-data";
 import styles from "./RallyGame.module.css";
 
@@ -251,6 +254,9 @@ export function RallyGame() {
   const [cup, setCup] = useState(1); // Normal
   const [results, setResults] = useState<{ name: string; time: number; me: boolean }[]>([]);
   const [status, setStatus] = useState("Choose a buggy and a cup, then start the race.");
+  const [prize, setPrize] = useState("");
+  const save = useArcade();
+  const { settings, update } = useSettings();
   const keys = useRef(new Set<string>());
   const touch = useRef({ left: false, right: false, gas: false, brake: false, drift: false });
   const game = useRef<{
@@ -396,8 +402,11 @@ export function RallyGame() {
     const step = () => {
       const racing = phaseRef.current === "race";
       if (!racing) {
+        const tick = Math.ceil(G.count - 0.2);
         G.count -= STEP;
+        if (Math.ceil(G.count - 0.2) < tick && tick <= 4) playGame("count");
         if (G.count <= 0) {
+          playGame("go");
           setPhase("race");
           phaseRef.current = "race";
           G.msg = { text: "GO!", t: 1 };
@@ -480,7 +489,10 @@ export function RallyGame() {
           });
           if (tier >= 0) {
             k.boost = Math.max(k.boost, H.drift_boost[tier]);
-            if (!k.ai) G.msg = { text: ["Turbo!", "Super turbo!", "Ultra turbo!"][tier], t: 0.9 };
+            if (!k.ai) {
+              G.msg = { text: ["Turbo!", "Super turbo!", "Ultra turbo!"][tier], t: 0.9 };
+              playGame("drift");
+            }
           }
           k.drift = -1;
         }
@@ -513,7 +525,10 @@ export function RallyGame() {
           const cy = q.y + tx * pd.lane * RALLY.width * 0.4;
           if ((cx - k.x) ** 2 + (cy - k.y) ** 2 < 2.4 * 2.4 && k.boost < H.pad_boost * 0.6) {
             k.boost = H.pad_boost;
-            if (!k.ai) G.msg = { text: "Boost!", t: 0.8 };
+            if (!k.ai) {
+              G.msg = { text: "Boost!", t: 0.8 };
+              playGame("drift");
+            }
           }
         }
         // progress and laps
@@ -574,6 +589,13 @@ export function RallyGame() {
           .sort((a, b) => a.time - b.time);
         setResults(done);
         const mine = done.findIndex((r) => r.me);
+        const tokens = [6, 4, 3, 2, 1, 1][mine];
+        const best = setBest(`rally:${RALLY.cups[cup].name}`, me.finished, true);
+        addTokens(tokens);
+        earnStamp("rally");
+        if (mine === 0) earnStamp("podium");
+        playGame("clear");
+        setPrize(`${best ? "New best time! " : ""}+${tokens} Arcade ${tokens === 1 ? "Token" : "Tokens"}`);
         setStatus(`Finished ${ORDINAL[mine]} in ${fmt(me.finished)}.`);
         setPhase("done");
         phaseRef.current = "done";
@@ -787,6 +809,9 @@ export function RallyGame() {
                   <input type="radio" name="cup" checked={cup === i} onChange={() => setCup(i)} />
                   <span className={styles.optName}>{c.name}</span>
                   <span className={styles.optNote}>{c.note}</span>
+                  {save.best[`rally:${c.name}`] && (
+                    <span className={styles.optNote}>Best {fmt(save.best[`rally:${c.name}`])}</span>
+                  )}
                 </label>
               ))}
             </fieldset>
@@ -806,6 +831,7 @@ export function RallyGame() {
                 </li>
               ))}
             </ol>
+            <p className={styles.panelSub}>{prize}</p>
             <div className={styles.row}>
               <button type="button" className={styles.go} onClick={start}>
                 Race again
@@ -843,6 +869,15 @@ export function RallyGame() {
       <p id="rally-status" className={styles.status} aria-live="polite" data-testid="rally-status">
         {status}
       </p>
+      <button
+        type="button"
+        className={styles.alt}
+        style={{ justifySelf: "start" }}
+        aria-pressed={settings.sound}
+        onClick={() => update({ sound: !settings.sound })}
+      >
+        Sound {settings.sound ? "on" : "off"}
+      </button>
     </div>
   );
 }

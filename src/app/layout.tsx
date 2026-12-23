@@ -11,6 +11,7 @@ import { CursorTrail } from "@/components/fx/CursorTrail";
 import { Bit16Filter } from "@/components/fx/Bit16Filter";
 import { SoundDirector } from "@/components/sound/SoundDirector";
 import { Konami } from "@/components/eggs/Konami";
+import { ArcadeToast } from "@/components/arcade/ArcadeToast";
 import { IntroFilm } from "@/components/chrome/IntroFilm";
 import { INTRO_BOOT_SCRIPT } from "@/lib/intro";
 import "./globals.css";
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SoundDirector />
           <Konami />
           <IntroFilm />
+          <ArcadeToast />
         </SettingsProvider>
         <CrtOverlay />
         <Bit16Filter />

@@ -18,6 +18,14 @@
   animation: patrol 50s steps(1000) infinite;
   filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.6));
 }
+/* Lyra keeps to his left the whole way: behind him going right, in front coming back. Never on top of him. */
+.walker {
+  --from: 62px;
+}
+.friend {
+  --from: 0px;
+  --to: 62px;
+}
 .right,
 .idle,
 .left {
@@ -37,15 +45,15 @@
 }
 @keyframes patrol {
   0% {
-    transform: translateX(0);
+    transform: translateX(var(--from, 0px));
   }
   44%,
   50% {
-    transform: translateX(calc(100cqw - 69px));
+    transform: translateX(calc(100cqw - 69px - var(--to, 0px)));
   }
   94%,
   100% {
-    transform: translateX(0);
+    transform: translateX(var(--from, 0px));
   }
 }
 @keyframes showRight {

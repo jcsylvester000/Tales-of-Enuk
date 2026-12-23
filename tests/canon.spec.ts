@@ -34,8 +34,8 @@ test("Malakor walks, runs and jumps in the playground", async ({ page }) => {
   await expect(page.getByTestId("pg-run")).toHaveAttribute("aria-pressed", "true");
 });
 
-test("only Malakor has the canon playground", async ({ page }) => {
-  await page.goto("/heroes/lyra");
+test("only heroes with field sheets have the playground", async ({ page }) => {
+  await page.goto("/heroes/vesper");
   await expect(page.getByTestId("motion")).toHaveCount(0);
 });
 

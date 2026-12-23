@@ -16,6 +16,9 @@ const DECORATIVE = [
   "title-bg", // title gate backdrop behind the logo
   "storyboard%2F", // thumbnails inside a button named after the panel, caption printed below (Batch 8.2)
   "garage%2Fparts%2F", // buggy parts with the part name printed underneath (Batch 8.2)
+  "arcade%2Fsmash%2Fcard", // arcade cabinets, the game's name is on the marquee (Batch 18)
+  "dev%2Fglass-dust-rally",
+  "talen-circle",
   "quests%2Fprizes%2F", // prize décor with the prize name printed underneath (Batch 9)
   "quests%2Fpuzzle%2F", // vault props with their name printed underneath, and the puzzle's emitter and door
   "quests%2Fdata-slate", // the VIP slate, named underneath

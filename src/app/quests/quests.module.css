@@ -395,3 +395,29 @@
   height: auto;
   border-radius: 4px;
 }
+
+/* Batch 18 Smash and Clash: the move list */
+.moves {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 18px 32px;
+  margin: 0 0 var(--space-5);
+}
+.moves dt {
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+.moves kbd {
+  margin-left: 6px;
+  padding: 3px 8px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--parchment);
+  background: var(--night);
+  border-radius: 4px;
+}
+.moves dd {
+  margin: 4px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+}

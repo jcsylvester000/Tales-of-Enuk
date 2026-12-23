@@ -179,9 +179,17 @@ export const SECTIONS: Section[] = [
         blurb:
           "Race the Scrap-Forge buggies round the Mirage Oasis in your browser, meet the three new rally buggies, and watch the real thing.",
       },
+      {
+        href: "/quests/smash-and-clash",
+        label: "Smash and Clash",
+        title: "Smash and Clash",
+        page: "36",
+        blurb:
+          "Play the arcade side-scroller in your browser: run, jump and slash across the Frostfell Front as Malakor and face the Ice Behemoth.",
+      },
     ],
   },
-  { href: "/bestiary", label: "Bestiary", title: "Monster Manual", page: "36", blurb: "What waits in the snow." },
+  { href: "/bestiary", label: "Bestiary", title: "Monster Manual", page: "37", blurb: "What waits in the snow." },
   {
     href: "/gallery",
     label: "Gallery",

@@ -10,6 +10,8 @@ import {
   type PointerEvent,
 } from "react";
 import { asset } from "@/lib/assets";
+import { earnStamp } from "@/lib/arcade";
+import { playGame } from "@/lib/sound";
 import styles from "./Playground.module.css";
 
 type Anim = "idle" | "walk" | "run" | "jump";
@@ -37,17 +39,32 @@ function dirOf(dx: number, dy: number): number {
   return (oct + 10) % 8; // right (0) -> row 2, up (2) -> row 4, down (-2) -> row 0 ...
 }
 
+type Hero = "malakor" | "lyra";
+const NAME: Record<Hero, string> = { malakor: "Malakor", lyra: "Lyra" };
+const SHARDS = 6;
+type Spot = { x: number; y: number };
+/** Six moon shards, spread out and away from the middle, where the hero starts. */
+const scatter = (): Spot[] =>
+  Array.from({ length: SHARDS }, (_, i) => {
+    const a = ((i + Math.random() * 0.7) / SHARDS) * Math.PI * 2;
+    const r = 0.27 + Math.random() * 0.16;
+    return { x: 0.5 + Math.cos(a) * r, y: 0.56 + Math.sin(a) * r * 0.9 };
+  });
+
 /**
  * Batch 15 "Take Malakor for a walk": the canon field sprite (DEC-156) on a patch of Frostfell snow.
  * WASD / arrows walk in 8 directions, Shift runs, Space or J jumps: the game's own controls.
  * Touch: the pad and the Run / Jump buttons. Nothing moves until you do.
+ * Batch 18: any hero with field sheets; the other one follows a few steps behind; six moon shards to find. The
+ * loop sleeps while the box is off screen.
  */
-export function Playground() {
+export function Playground({ hero = "malakor" }: { hero?: Hero }) {
+  const pal: Hero = hero === "malakor" ? "lyra" : "malakor";
   const sheets = {
-    idle: asset("malakor-cn-idle"),
-    walk: asset("malakor-cn-walk"),
-    run: asset("malakor-cn-run"),
-    jump: asset("malakor-cn-jump"),
+    idle: asset(`${hero}-cn-idle`),
+    walk: asset(`${hero}-cn-walk`),
+    run: asset(`${hero}-cn-run`),
+    jump: asset(`${hero}-cn-jump`),
   };
   const fw = sheets.walk.frameW ?? 172;
   const fh = sheets.walk.frameH ?? 182;
@@ -58,6 +75,11 @@ export function Playground() {
   const state = useRef({ x: 0.5, y: 0.6, dir: 0, anim: "idle" as Anim, t: 0, jumpT: -1 });
   const [view, setView] = useState({ x: 0.5, y: 0.6, dir: 0, anim: "idle" as Anim, frame: 0 });
   const [run, setRun] = useState(false);
+  const mate = useRef({ x: 0.4, y: 0.6, dir: 0, anim: "idle" as Anim, t: 0 });
+  const [mateView, setMateView] = useState({ x: 0.4, y: 0.6, dir: 0, anim: "idle" as Anim, frame: 0 });
+  const shards = useRef<Spot[]>([]);
+  const [left, setLeft] = useState<Spot[]>([]);
+  const [found, setFound] = useState("");
 
   const jump = useCallback(() => {
     if (state.current.jumpT < 0) state.current.jumpT = 0;
@@ -66,6 +88,10 @@ export function Playground() {
   useEffect(() => {
     let raf = 0;
     let last = performance.now();
+    let walked = 0;
+    shards.current = scatter();
+
+    setLeft(shards.current);
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
@@ -90,6 +116,52 @@ export function Playground() {
         const v = (SPEED * (running ? 1.65 : 1) * dt) / len;
         s.x = Math.min(1, Math.max(0, s.x + (dx * v) / el.clientWidth));
         s.y = Math.min(1, Math.max(0, s.y + (dy * v) / el.clientHeight));
+        walked += dt;
+        if (walked > 1.5) earnStamp("walk");
+        const near = shards.current.findIndex(
+          (p) => Math.hypot((p.x - s.x) * el.clientWidth, (p.y - s.y) * el.clientHeight) < 30,
+        );
+        if (near >= 0) {
+          shards.current = shards.current.filter((_, i) => i !== near);
+          setLeft(shards.current);
+          playGame("pickup");
+          const n = shards.current.length;
+          setFound(n ? `${SHARDS - n} of ${SHARDS} moon shards found.` : "All six moon shards found!");
+          if (!n) {
+            earnStamp("shards");
+            window.setTimeout(() => {
+              shards.current = scatter();
+              setLeft(shards.current);
+            }, 2500);
+          }
+        }
+      }
+      // the friend: walks up when left behind, stands when close
+      const m = mate.current;
+      if (el) {
+        const mx = (s.x - m.x) * el.clientWidth;
+        const my = (s.y - m.y) * el.clientHeight;
+        const d = Math.hypot(mx, my);
+        const go = d > (m.anim === "idle" ? 105 : 80);
+        const fast = d > 190;
+        const now2: Anim = go ? (fast ? "run" : "walk") : "idle";
+        if (now2 !== m.anim) {
+          m.anim = now2;
+          m.t = 0;
+        }
+        m.t += dt;
+        if (go) {
+          const v = SPEED * (fast ? 1.65 : 1) * dt;
+          m.x += ((mx / d) * v) / el.clientWidth;
+          m.y += ((my / d) * v) / el.clientHeight;
+          m.dir = dirOf(mx, my);
+        }
+        const f = Math.floor(m.t * FPS[m.anim]) % 8;
+        setMateView((p) =>
+          p.x === m.x && p.y === m.y && p.dir === m.dir && p.anim === m.anim && p.frame === f
+            ? p
+            : { x: m.x, y: m.y, dir: m.dir, anim: m.anim, frame: f },
+        );
       }
       let anim: Anim = moving ? (running ? "run" : "walk") : "idle";
       if (s.jumpT >= 0) {
@@ -110,8 +182,16 @@ export function Playground() {
       );
       raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    const io = new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(raf);
+      last = performance.now();
+      if (e.isIntersecting) raf = requestAnimationFrame(tick);
+    });
+    if (field.current) io.observe(field.current);
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+    };
   }, []);
 
   const onKey = (e: KeyboardEvent, down: boolean) => {
@@ -134,18 +214,19 @@ export function Playground() {
     pad.current = [0, 0];
   };
 
-  const sheet = sheets[view.anim];
-  const style = {
-    "--sheet": `url(${sheet.src})`,
-    "--fw": `${fw}px`,
-    "--fh": `${fh}px`,
-    "--bx": `${-view.frame * fw}px`,
-    "--by": `${-view.dir * fh}px`,
-    "--sw": `${sheet.width}px`,
-    "--sh": `${sheet.height}px`,
-    left: `${view.x * 100}%`,
-    top: `${view.y * 100}%`,
-  } as CSSProperties;
+  const place = (sheet: { src: string; width: number; height: number }, v: typeof view) =>
+    ({
+      "--sheet": `url(${sheet.src})`,
+      "--fw": `${fw}px`,
+      "--fh": `${fh}px`,
+      "--bx": `${-v.frame * fw}px`,
+      "--by": `${-v.dir * fh}px`,
+      "--sw": `${sheet.width}px`,
+      "--sh": `${sheet.height}px`,
+      left: `${v.x * 100}%`,
+      top: `${v.y * 100}%`,
+      zIndex: Math.round(v.y * 100) + 1,
+    }) as CSSProperties;
   const doing =
     view.anim === "idle" ? "standing" : view.anim === "walk" ? "walking" : view.anim === "run" ? "running" : "jumping";
 
@@ -156,7 +237,7 @@ export function Playground() {
         className={styles.field}
         tabIndex={0}
         role="group"
-        aria-label="Malakor on a patch of snow. Focus here, then use the arrow keys or WASD to walk, Shift to run, Space or J to jump."
+        aria-label={`${NAME[hero]} on a patch of snow. Focus here, then use the arrow keys or WASD to walk, Shift to run, Space or J to jump.`}
         aria-describedby="pg-status"
         onKeyDown={(e) => onKey(e, true)}
         onKeyUp={(e) => onKey(e, false)}
@@ -167,13 +248,29 @@ export function Playground() {
         <span className={styles.hint} aria-hidden>
           Click here, then WASD / arrows · Shift run · Space jump
         </span>
-        <div className={styles.hero} style={style}>
+        {left.map((p) => (
+          <span
+            key={`${p.x}`}
+            className={styles.shard}
+            style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%` }}
+            aria-hidden
+          />
+        ))}
+        <div
+          className={styles.hero}
+          style={place(asset(`${pal}-cn-${mateView.anim}`), mateView)}
+          data-testid="pg-friend"
+        >
+          <span className={styles.shadow} aria-hidden />
+          <span className={styles.sprite} aria-hidden />
+        </div>
+        <div className={styles.hero} style={place(sheets[view.anim], view)}>
           <span className={styles.shadow} aria-hidden />
           <span className={styles.sprite} aria-hidden />
         </div>
       </div>
       <p id="pg-status" className={styles.status} aria-live="polite" data-testid="pg-status">
-        Malakor is {doing}, facing {DIR_LABEL[view.dir]}.
+        {NAME[hero]} is {doing}, facing {DIR_LABEL[view.dir]}. {found || "Six moon shards are hidden in the snow."}
       </p>
       <div className={styles.controls}>
         <div className={styles.pad} role="group" aria-label="Walk">

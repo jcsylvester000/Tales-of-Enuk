@@ -1,4 +1,5 @@
 import generated from "@/content/assets.generated.json";
+import canonField from "@/content/canon-field.generated.json";
 import canonMoves from "@/content/canon-moves.generated.json";
 
 /**
@@ -31,7 +32,15 @@ const canonTable: Record<string, Asset> = Object.fromEntries(
   }),
 );
 
-const table = { ...(generated as Record<string, Asset>), ...canonTable };
+/** Batch 18: canon field sheets cut by scripts/lyra-sheets.py, as `<hero>-cn-<anim>` like Malakor's. */
+const fieldTable: Record<string, Asset> = Object.fromEntries(
+  Object.entries(canonField as Record<string, Omit<Asset, "id">>).map(([name, m]) => {
+    const id = name.replace("-canon-", "-cn-");
+    return [id, { ...m, id }];
+  }),
+);
+
+const table = { ...(generated as Record<string, Asset>), ...canonTable, ...fieldTable };
 
 export function asset(id: string): Asset {
   const a = table[id];

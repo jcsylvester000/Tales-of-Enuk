@@ -1,5 +1,6 @@
 "use client";
 
+import { earnStamp } from "@/lib/arcade";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PixelSprite } from "@/components/fx/PixelSprite";
@@ -64,6 +65,7 @@ export function Konami() {
           document.documentElement.classList.add(styles.shake);
           window.setTimeout(() => document.documentElement.classList.remove(styles.shake), 500);
           playConfirm();
+          window.setTimeout(() => earnStamp("secret"), 0); // not inside the state updater
           setToast(true);
           window.setTimeout(() => setToast(false), 9000);
         }

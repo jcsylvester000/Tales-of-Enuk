@@ -1,6 +1,9 @@
 "use client";
 
 import { useImperativeHandle, useRef, useState, type Ref } from "react";
+import Link from "next/link";
+import { STAMPS } from "@/content/arcade";
+import { useArcade } from "@/lib/arcade";
 import { playCancel } from "@/lib/sound";
 import { useSettings, type Settings } from "@/lib/settings";
 import styles from "./MemoryCard.module.css";
@@ -30,6 +33,9 @@ const ROWS: {
  */
 export function MemoryCard({ ref }: { ref?: Ref<MemoryCardHandle> }) {
   const { settings, update, reducedMotion } = useSettings();
+  const mine = useArcade();
+  const stamps = Object.keys(mine.stamps).length;
+  const played = mine.earned > 0;
   const dialog = useRef<HTMLDialogElement>(null);
   const [draft, setDraft] = useState<Settings>(settings);
   const [phase, setPhase] = useState<Phase>("edit");
@@ -111,12 +117,39 @@ export function MemoryCard({ ref }: { ref?: Ref<MemoryCardHandle> }) {
               ))}
             </ul>
           </section>
-          <section className={`${styles.slot} ${styles.empty}`} aria-label="Slot 2, empty">
+          <section
+            className={`${styles.slot} ${played ? "" : styles.empty}`}
+            aria-label={played ? "Slot 2, your arcade save" : "Slot 2, empty"}
+            data-testid="slot-2"
+          >
             <div className={styles.slotHead}>
               <span className={styles.chip} aria-hidden />
               <b>SLOT 2</b>
+              {played && <span>ENUK · ARCADE</span>}
             </div>
-            <p className={styles.noData}>NO DATA</p>
+            {played ? (
+              <dl className={styles.arcade}>
+                <dt>Stamps</dt>
+                <dd>
+                  {stamps} / {STAMPS.length}
+                </dd>
+                <dt>Tokens</dt>
+                <dd>{mine.tokens}</dd>
+                <dt>Prizes</dt>
+                <dd>{mine.prizes.length}</dd>
+                {mine.best.smash !== undefined && (
+                  <>
+                    <dt>Smash and Clash</dt>
+                    <dd>{mine.best.smash.toLocaleString("en-US")}</dd>
+                  </>
+                )}
+              </dl>
+            ) : (
+              <p className={styles.noData}>NO DATA</p>
+            )}
+            <Link href="/quests/arcade" className={styles.arcadeLink} onClick={() => dialog.current?.close()}>
+              {played ? "Back to the arcade" : "Start a save at the arcade"}
+            </Link>
           </section>
         </div>
 

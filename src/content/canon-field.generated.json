@@ -1,0 +1,52 @@
+{
+  "lyra-canon-idle": {
+    "src": "/assets/pixel/lyra-canon-idle.webp",
+    "width": 1376,
+    "height": 1456,
+    "cols": 8,
+    "rows": 8,
+    "frameW": 172,
+    "frameH": 182,
+    "frames": 8
+  },
+  "lyra-canon-walk": {
+    "src": "/assets/pixel/lyra-canon-walk.webp",
+    "width": 1376,
+    "height": 1456,
+    "cols": 8,
+    "rows": 8,
+    "frameW": 172,
+    "frameH": 182,
+    "frames": 8
+  },
+  "lyra-canon-run": {
+    "src": "/assets/pixel/lyra-canon-run.webp",
+    "width": 1376,
+    "height": 1456,
+    "cols": 8,
+    "rows": 8,
+    "frameW": 172,
+    "frameH": 182,
+    "frames": 8
+  },
+  "lyra-canon-jump": {
+    "src": "/assets/pixel/lyra-canon-jump.webp",
+    "width": 1376,
+    "height": 1456,
+    "cols": 8,
+    "rows": 8,
+    "frameW": 172,
+    "frameH": 182,
+    "frames": 8
+  },
+  "lyra-canon-nav": {
+    "src": "/assets/pixel/lyra-canon-nav.webp",
+    "width": 552,
+    "height": 292,
+    "cols": 8,
+    "rows": 4,
+    "frameW": 69,
+    "frameH": 73,
+    "frames": 8
+  }
+}

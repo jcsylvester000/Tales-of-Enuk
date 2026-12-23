@@ -1,5 +1,6 @@
 "use client";
 
+import { earnStamp } from "@/lib/arcade";
 import { useEffect, useMemo, useState, type DragEvent } from "react";
 import { CODEX_STORAGE_KEY, GLYPHS, type Glyph } from "@/content/talen";
 import { playBlip, playConfirm } from "@/lib/sound";
@@ -56,8 +57,10 @@ export function CodexGame() {
           ? "Codex complete. You can read the Talen!"
           : `Correct: that glyph means ${g.meaning}. ${g.hint}`,
       );
-      if (next.size === GLYPHS.length) playConfirm();
-      else playBlip();
+      if (next.size === GLYPHS.length) {
+        playConfirm();
+        earnStamp("codex");
+      } else playBlip();
     } else {
       setMiss(slotId);
       setHeld(null);

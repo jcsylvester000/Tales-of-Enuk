@@ -103,3 +103,54 @@ export function playPageTurn() {
   src.connect(bp).connect(g).connect(a.destination);
   src.start();
 }
+
+/** Batch 18 Arcade effects for the site's own mini games: short synth blips, silent unless sound is on. */
+export type GameSfx =
+  | "jump"
+  | "slash"
+  | "hit"
+  | "hurt"
+  | "block"
+  | "pickup"
+  | "power"
+  | "burst"
+  | "boom"
+  | "clear"
+  | "count"
+  | "go"
+  | "drift";
+
+function sweep(from: number, to: number, dur: number, type: OscillatorType, gain: number) {
+  const a = audio();
+  if (!a) return;
+  const t = a.currentTime;
+  const osc = a.createOscillator();
+  const g = a.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(from, t);
+  osc.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(gain, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  osc.connect(g).connect(a.destination);
+  osc.start(t);
+  osc.stop(t + dur + 0.02);
+}
+
+export function playGame(kind: GameSfx) {
+  if (!cuesOn) return;
+  if (kind === "jump") sweep(280, 620, 0.12, "square", 0.03);
+  else if (kind === "slash") sweep(1500, 380, 0.09, "sawtooth", 0.025);
+  else if (kind === "hit") sweep(320, 90, 0.09, "square", 0.05);
+  else if (kind === "hurt") sweep(260, 70, 0.28, "sawtooth", 0.06);
+  else if (kind === "block") sweep(1900, 1300, 0.1, "triangle", 0.09);
+  else if (kind === "pickup") {
+    tone(988, 0, 0.07, "square", 0.03);
+    tone(1319, 0.06, 0.12, "square", 0.03);
+  } else if (kind === "power") [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.06, 0.14, "square", 0.04));
+  else if (kind === "burst") sweep(120, 1800, 0.45, "sawtooth", 0.06);
+  else if (kind === "boom") sweep(150, 32, 0.4, "triangle", 0.18);
+  else if (kind === "clear") [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.12, 0.3, "triangle", 0.12));
+  else if (kind === "count") tone(440, 0, 0.15, "square", 0.05);
+  else if (kind === "go") tone(880, 0, 0.4, "square", 0.05);
+  else if (kind === "drift") sweep(500, 1100, 0.3, "sawtooth", 0.04);
+}

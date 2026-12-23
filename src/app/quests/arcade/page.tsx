@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Sticker } from "@/components/magazine/Sticker";
-import { PRIZES } from "@/content/quests";
+import { Cabinets, PrizeCounter, StampCard } from "@/components/arcade/ArcadeHub";
 import { asset } from "@/lib/assets";
 import pages from "../../pages.module.css";
 import styles from "../quests.module.css";
@@ -34,11 +34,34 @@ function Pic({ id, alt, sizes }: { id: string; alt: string; sizes: string }) {
 export default function QuestArcadePage() {
   return (
     <PageTurn>
+      <section className={`${pages.block} ${pages.night}`} id="play" aria-labelledby="play-h">
+        <div>
+          <h2 id="play-h" className={pages.h2}>
+            Insert coin
+          </h2>
+          <p className={pages.lede}>
+            These cabinets really work. Play them right here, earn Arcade Tokens, and take something home from the prize
+            counter below.
+          </p>
+          <Cabinets />
+        </div>
+      </section>
+      <section className={`${pages.block} ${pages.paper} tex-paper`} id="stamps" aria-labelledby="stamps-h">
+        <div>
+          <h2 id="stamps-h" className={pages.h2}>
+            Your stamp card
+          </h2>
+          <p className={pages.lede}>
+            There are things to find on almost every page of this magazine. Each new stamp is worth five tokens.
+          </p>
+          <StampCard />
+        </div>
+      </section>
       <section className={`${pages.block} ${pages.paper} tex-paper`} id="arcade" aria-labelledby="arcade-h">
         <div className={styles.arcade}>
           <div className={styles.arcadeText}>
             <h2 id="arcade-h" className={pages.h2}>
-              The Neo-Luxor arcade
+              The arcade in the game
             </h2>
             <p className={pages.lede}>
               Neo-Luxor runs on two currencies: gold, and Arcade Tokens. Win tokens at the arcade tables, the dune races
@@ -53,7 +76,7 @@ export default function QuestArcadePage() {
               <Sticker tone="ember" tilt={-2}>
                 Still in the works
               </Sticker>{" "}
-              The full line-up of arcade games is still being decided. Concept art only.
+              The game&apos;s own arcade line-up is still being decided. Concept art only.
             </p>
           </div>
           <figure className={styles.hall}>
@@ -66,21 +89,10 @@ export default function QuestArcadePage() {
           </figure>
         </div>
         <div>
-          <h3 className={styles.h3}>At the prize counter</h3>
-          <ul className={styles.prizes}>
-            {PRIZES.map((p) => (
-              <li key={p.id} className={styles.prize} data-prize={p.id}>
-                <Pic id={p.id} alt="" sizes="150px" />
-                <strong>{p.name}</strong>
-                <span>{p.note}</span>
-              </li>
-            ))}
-            <li className={styles.prize}>
-              <Pic id="q-data-slate" alt="" sizes="150px" />
-              <strong>VIP Data Slate</strong>
-              <span>Old records from before the cities. What&apos;s on them? Play and find out.</span>
-            </li>
-          </ul>
+          <h3 className={styles.h3} id="prizes">
+            At the prize counter
+          </h3>
+          <PrizeCounter />
         </div>
       </section>
     </PageTurn>

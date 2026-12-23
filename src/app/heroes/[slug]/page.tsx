@@ -182,24 +182,27 @@ export default async function HeroPage({ params }: PageProps<"/heroes/[slug]">) 
         />
 
         {/* ---------- Batch 15: canon animation (Malakor first; the other heroes follow as their sheets land) ---------- */}
-        {hero.slug === "malakor" && (
+        {(hero.slug === "malakor" || hero.slug === "lyra") && (
           <section className={styles.motion} aria-labelledby="motion-h" data-testid="motion">
             <h2 id="motion-h" className={`${styles.h2} ink-bleed`}>
               Take {hero.name} for a walk
             </h2>
             <p className={styles.motionLede}>
               This is the new {hero.name}, straight from the game: walking, running and jumping in all eight directions,
-              with the same keys you&apos;ll use on the World Map.
+              with the same keys you&apos;ll use on the World Map. {hero.slug === "lyra" ? "Malakor" : "Lyra"} tags
+              along. Can you find all six moon shards?
             </p>
-            <div className={styles.motionGrid}>
-              <Playground />
-              <div className={styles.motionSide}>
-                <h3 className={styles.motionH3}>Basic attack</h3>
-                <ArtsReel id="malakor-canon-regular-attack" label="Basic attack" />
-                <p className={styles.motionNote}>
-                  Click to play. His Signature Art above is the new Vagris Slash: charge, leap, cleave.
-                </p>
-              </div>
+            <div className={hero.slug === "malakor" ? styles.motionGrid : undefined}>
+              <Playground hero={hero.slug} />
+              {hero.slug === "malakor" && (
+                <div className={styles.motionSide}>
+                  <h3 className={styles.motionH3}>Basic attack</h3>
+                  <ArtsReel id="malakor-canon-regular-attack" label="Basic attack" />
+                  <p className={styles.motionNote}>
+                    Click to play. His Signature Art above is the new Vagris Slash: charge, leap, cleave.
+                  </p>
+                </div>
+              )}
             </div>
             <p className={styles.motionNote}>Work in progress: the finished game may look different.</p>
           </section>
