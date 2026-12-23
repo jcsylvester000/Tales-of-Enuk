@@ -10,7 +10,7 @@ export const COVER_LINES_LEFT = [
 
 export const COVER_LINES_RIGHT = [
   { href: "/gallery", title: "Free Fold-out Poster", sub: "Neo-Luxor at Dusk, desktop size" },
-  { href: "/quests/smash-and-clash", title: "Smash and Clash!", sub: "A whole arcade game, free with this issue" },
+  { href: "/arcade/smash-and-clash", title: "Smash and Clash!", sub: "A whole arcade game, free with this issue" },
   { href: "/language", title: "Speak Enukar!", sub: "Say hello in the old tongue of Enuk" },
 ];
 
@@ -19,7 +19,7 @@ export const COVER_NEWS = [
   "Seven heroes revealed inside",
   "Free fold-out poster: Neo-Luxor at Dusk",
   "Play Smash and Clash and the Glass-Dust Rally right here",
-  "Collect all 13 stamps at the arcade",
+  "Collect all 16 stamps at the arcade",
   "Can you read the Talen glyphs?",
   "Platforms and release date to be announced",
 ];

@@ -26,7 +26,7 @@ export function ArcadeToast() {
         <p key={t.id} className={styles.toast}>
           <b>{t.title}</b>
           <span>{t.text}</span>
-          <Link href="/quests/arcade#stamps">See your stamp card</Link>
+          <Link href="/arcade#stamps">See your stamp card</Link>
         </p>
       ))}
     </div>

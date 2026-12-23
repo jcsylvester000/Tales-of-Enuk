@@ -147,7 +147,7 @@ export function MemoryCard({ ref }: { ref?: Ref<MemoryCardHandle> }) {
             ) : (
               <p className={styles.noData}>NO DATA</p>
             )}
-            <Link href="/quests/arcade" className={styles.arcadeLink} onClick={() => dialog.current?.close()}>
+            <Link href="/arcade" className={styles.arcadeLink} onClick={() => dialog.current?.close()}>
               {played ? "Back to the arcade" : "Start a save at the arcade"}
             </Link>
           </section>

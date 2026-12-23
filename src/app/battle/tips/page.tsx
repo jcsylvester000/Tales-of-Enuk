@@ -32,7 +32,7 @@ export default function BattleTipsPage() {
           </ul>
           <p className={styles.next}>
             Know your enemy:{" "}
-            <Link href="/bestiary" transitionTypes={["page-forward"]}>
+            <Link href="/battle/bestiary" transitionTypes={["page-forward"]}>
               open the Monster Manual
             </Link>
             .

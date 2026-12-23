@@ -72,7 +72,7 @@ test("tech cards: Chrono Flash and Siege Barrage with the right pairs, Triple hi
 });
 
 test("monster manual: 15 silhouettes; reveal by keyboard, remembered after reload", async ({ page }) => {
-  await page.goto("/bestiary");
+  await page.goto("/battle/bestiary");
   const reveal = page.getByRole("button", { name: /^Reveal entry/ });
   await expect(reveal).toHaveCount(15);
   await reveal.first().focus();
@@ -86,7 +86,7 @@ test("monster manual: 15 silhouettes; reveal by keyboard, remembered after reloa
 });
 
 test("no sideways scroll on the battle and bestiary pages", async ({ page }) => {
-  for (const url of ["/battle", "/bestiary"]) {
+  for (const url of ["/battle", "/battle/bestiary"]) {
     await page.goto(url);
     await page.waitForTimeout(400);
     expect(

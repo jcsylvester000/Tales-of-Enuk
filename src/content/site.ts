@@ -84,6 +84,24 @@ export const SECTIONS: Section[] = [
     title: "Meet the Seven",
     page: "12",
     blurb: "Seven strangers, one failing world.",
+    tabs: [
+      {
+        href: "/heroes",
+        label: "Meet the Seven",
+        title: "Meet the Seven",
+        page: "12",
+        blurb:
+          "Seven strangers, one failing world. Pick a hero, read their file and see how they fight, walk and talk.",
+      },
+      {
+        href: "/heroes/which-hero-are-you",
+        label: "Which hero are you?",
+        title: "Which hero are you?",
+        page: "25",
+        blurb:
+          "Seven questions, no wrong answers. Take the Slyderverse quiz and find out which hero of Enuk you would be.",
+      },
+    ],
   },
   {
     href: "/battle",
@@ -91,7 +109,7 @@ export const SECTIONS: Section[] = [
     short: "Battle",
     title: "Battle Strategy Guide",
     page: "26",
-    blurb: "Turn order, Techs and the seven affinities.",
+    blurb: "Turn order, Techs, the seven affinities and the Monster Manual.",
     tabs: [
       {
         href: "/battle",
@@ -124,30 +142,29 @@ export const SECTIONS: Section[] = [
         blurb:
           "Power Tips for the battle system of ENUK – Tales of Luna, from elements to the Gauge, straight from the game's own rules.",
       },
+      {
+        href: "/battle/bestiary",
+        label: "Monster Manual",
+        title: "Monster Manual",
+        page: "30",
+        blurb: "Fifteen things that live in the snow of Frostfell Rim, each one a shadow until you turn its card over.",
+      },
     ],
   },
   {
     href: "/quests",
     label: "Side Quests",
     short: "Quests",
-    title: "Side Quests & Mini-Games",
-    page: "30",
-    blurb: "Arcade tokens, buried vaults, bounty hunts and a puzzle to try.",
+    title: "Side Quests",
+    page: "31",
+    blurb: "Odd jobs, buried vaults, bounty hunts, sieges and a puzzle to try.",
     tabs: [
       {
         href: "/quests",
         label: "Quest Board",
         title: "The quest board",
-        page: "30",
-        blurb: "Side quests pinned up in town across Enuk: three early jobs that will not spoil a thing.",
-      },
-      {
-        href: "/quests/arcade",
-        label: "Neo-Luxor Arcade",
-        title: "The Neo-Luxor arcade",
         page: "31",
-        blurb:
-          "Arcade Tokens, the dune races and the Grand Arena, and a prize counter full of décor for your fortress.",
+        blurb: "Side quests pinned up in town across Enuk: three early jobs that will not spoil a thing.",
       },
       {
         href: "/quests/vaults",
@@ -171,25 +188,41 @@ export const SECTIONS: Section[] = [
         page: "34",
         blurb: "Plan the walls, place the turrets and traps, then hold the line, round after round.",
       },
+    ],
+  },
+  {
+    href: "/arcade",
+    label: "Arcade",
+    title: "The Arcade",
+    page: "35",
+    blurb: "Real games you can play right here, a stamp card, and a prize counter.",
+    tabs: [
       {
-        href: "/quests/rally",
-        label: "Glass-Dust Rally",
-        title: "Glass-Dust Rally",
+        href: "/arcade",
+        label: "Play & Prizes",
+        title: "Play & Prizes",
         page: "35",
         blurb:
-          "Race the Scrap-Forge buggies round the Mirage Oasis in your browser, meet the three new rally buggies, and watch the real thing.",
+          "The cabinets, today's mystery creature, your stamp card and the prize counter: earn Arcade Tokens and spend them on your own shelf.",
       },
       {
-        href: "/quests/smash-and-clash",
+        href: "/arcade/smash-and-clash",
         label: "Smash and Clash",
         title: "Smash and Clash",
         page: "36",
         blurb:
           "Play the arcade side-scroller in your browser: run, jump and slash across the Frostfell Front as Malakor and face the Ice Behemoth.",
       },
+      {
+        href: "/arcade/rally",
+        label: "Glass-Dust Rally",
+        title: "Glass-Dust Rally",
+        page: "37",
+        blurb:
+          "Race the Scrap-Forge buggies round the Mirage Oasis in your browser, meet the three new rally buggies, and watch the real thing.",
+      },
     ],
   },
-  { href: "/bestiary", label: "Bestiary", title: "Monster Manual", page: "37", blurb: "What waits in the snow." },
   {
     href: "/gallery",
     label: "Gallery",

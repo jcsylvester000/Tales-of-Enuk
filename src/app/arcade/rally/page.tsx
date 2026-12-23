@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import pages from "../../pages.module.css";
-import styles from "../quests.module.css";
+import styles from "../../quests/quests.module.css";
 import { PageTurn } from "@/components/chrome/PageTurn";
 import { tabByHref } from "@/content/site";
 import { RallyGame } from "@/components/rally/RallyGame";
 import { BuggyTurntable } from "@/components/rally/BuggyTurntable";
 
-const tab = tabByHref("/quests/rally");
+const tab = tabByHref("/arcade/rally");
 
 export const metadata: Metadata = {
   title: tab.title,

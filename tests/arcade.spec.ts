@@ -67,7 +67,7 @@ test("Smash and Clash: guard stops a hit from the front, not from behind; a hit 
 });
 
 test("Smash and Clash starts, takes the keyboard, pauses and resumes", async ({ page, isMobile }) => {
-  await page.goto("/quests/smash-and-clash");
+  await page.goto("/arcade/smash-and-clash");
   await page.getByTestId("smash-start").click();
   const box = page.getByTestId("smash");
   await expect(box).toHaveAttribute("data-phase", "play", { timeout: 15000 });
@@ -96,7 +96,7 @@ test("a stamp pays tokens, tokens buy a prize, and Slot 2 remembers", async ({ p
   await page.goto("/world/destinations");
   await page.getByTestId("surprise").click();
   await expect(page.getByTestId("arcade-toast")).toContainText("Pack Your Bags");
-  await page.goto("/quests/arcade");
+  await page.goto("/arcade");
   await expect(page.getByTestId("tokens")).toHaveText("5");
   await expect(page.getByTestId("stamp-card")).toContainText(`1 of ${STAMPS.length} stamps`);
   await page.getByRole("button", { name: /Dune Racer Trophy/ }).click({ force: true }); // aria-disabled, still explains itself
@@ -116,7 +116,7 @@ test("a damaged arcade save is ignored, not fatal", async ({ page }) => {
   await page.addInitScript(() =>
     localStorage.setItem("enuk.arcade.v1", '{"tokens":"lots","stamps":7,"best":null,"prizes":{}}'),
   );
-  await page.goto("/quests/arcade");
+  await page.goto("/arcade");
   await expect(page.getByTestId("tokens")).toHaveText("0");
 });
 

@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Sticker } from "@/components/magazine/Sticker";
 import { Cabinets, PrizeCounter, StampCard } from "@/components/arcade/ArcadeHub";
+import { Daily } from "@/components/daily/Daily";
 import { asset } from "@/lib/assets";
-import pages from "../../pages.module.css";
-import styles from "../quests.module.css";
+import pages from "../pages.module.css";
+import styles from "../quests/quests.module.css";
 import { PageTurn } from "@/components/chrome/PageTurn";
 import { tabByHref } from "@/content/site";
 
-const tab = tabByHref("/quests/arcade");
+const tab = tabByHref("/arcade");
 
 export const metadata: Metadata = {
   title: tab.title,
@@ -46,6 +47,7 @@ export default function QuestArcadePage() {
           <Cabinets />
         </div>
       </section>
+      <Daily />
       <section className={`${pages.block} ${pages.paper} tex-paper`} id="stamps" aria-labelledby="stamps-h">
         <div>
           <h2 id="stamps-h" className={pages.h2}>

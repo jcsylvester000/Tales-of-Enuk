@@ -1,5 +1,17 @@
 # Changelog
 
+## Batch 19 — The Arcade, the Index, today's page and the hero quiz (2026-12-23)
+
+- **Sections reorganised.** The **Arcade** is a section of its own (`/arcade` page 35, `/arcade/smash-and-clash` 36, `/arcade/rally` 37); Side Quests keeps the quest board, vaults, Hunt and sieges (31–34). The **Monster Manual** is the fifth page of the Battle Guide (`/battle/bestiary`, page 30). The nav still has nine tabs. Old addresses (`/quests/arcade`, `/quests/rally`, `/quests/smash-and-clash`, `/bestiary`) redirect permanently (`next.config.ts`).
+- **The Index** (`src/components/index/`): magnifier button in the nav bar, or Ctrl+K / Cmd+K. 76 entries: pages, heroes, places, monsters and Techs, printed like a back-of-the-magazine index with page numbers. Type to narrow, arrow keys to walk, Enter to go, and "Open me at a random page". Downloaded only when opened.
+- **Today's page** (`src/components/daily/`, on the cover and in the Arcade): a creature in silhouette with one guess a day, and an Enukar phrase. Both change at the visitor's own midnight. 3 tokens for a right guess, 1 for trying; days in a row are counted.
+- **Which hero are you?** (`/heroes/which-hero-are-you`, page 25; `src/content/hero-quiz.ts`): seven questions, a result card, a runner-up, share or copy. Every hero is first in four answers and second in four; a test plays all 16,384 papers to check that anyone can win.
+- **The contents keep your place:** pages read in each section and in the whole issue, a folded corner on finished sections, and a link back to the page you were last on. The contents grid is now two full rows of five.
+- **Three new stamps** (16 in all): Good Eye, Know Thyself, Cover to Cover.
+- The reading place, daily guess and quiz result live in the same browser-only save as the arcade (`enuk.arcade.v1`), so "Erase my arcade save" clears them too. Nothing is sent anywhere.
+- The subscribe card that falls out of the cover steps aside while today's page is on screen.
+- Tests: new `tests/engage.spec.ts`.
+
 ## Batch 18 — Smash and Clash, the arcade, and Lyra on her feet (2026-12-23)
 
 - **New page: Side Quests → Smash and Clash** (`/quests/smash-and-clash`, page 36; the Monster Manual moves to 37). Stage 1 of the game's arcade side-scroller (DEC-170) on a 2D canvas: the game's own level grid, movement numbers, damage table, four power-ups and the Ice Behemoth. Run, double jump, wall kick, dash, three-hit combo with Sonic Blades, spin, guard, Aether Burst, checkpoints, five lives, S to C ranks. Keyboard and touch. Left out: stages 2 and 3, wall dash, drop-through ledges.

@@ -12,7 +12,7 @@ const tab = tabByHref("/quests");
 
 /** Old one-page anchors (/quests#arcade …) → their new pages. */
 const LEGACY = {
-  arcade: "/quests/arcade",
+  arcade: "/arcade",
   vaults: "/quests/vaults",
   hunt: "/quests/hunt",
   sieges: "/quests/sieges",

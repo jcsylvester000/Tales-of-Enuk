@@ -57,7 +57,7 @@ export default function GalleryGaragePage() {
             <p className={styles.lede}>
               Three of the garage&apos;s buggies have been built as smooth 3D models and turned into sprite stacks for
               the game: grab one and spin it. Then take one out on the{" "}
-              <Link href="/quests/rally">Glass-Dust Rally</Link> track.
+              <Link href="/arcade/rally">Glass-Dust Rally</Link> track.
             </p>
             <BuggyTurntable />
           </div>

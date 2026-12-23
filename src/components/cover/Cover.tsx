@@ -65,7 +65,7 @@ export function Cover() {
               Wishlist
             </Button>
             {/* Batch 18: was "Watch the trailer", which led to a trailer that is not out yet */}
-            <Button href="/quests/arcade" variant="pixel" transitionTypes={["page-forward"]}>
+            <Button href="/arcade" variant="pixel" transitionTypes={["page-forward"]}>
               Play free games
             </Button>
           </div>

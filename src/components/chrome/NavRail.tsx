@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { SECTIONS, SUBSCRIBE, sectionFor } from "@/content/site";
 import { asset } from "@/lib/assets";
 import { NavWalker } from "./NavWalker";
+import { IndexButton } from "@/components/index/IndexButton";
 import { MobileMenu } from "./MobileMenu";
 import { SettingsRow } from "./SettingsRow";
 import styles from "./NavRail.module.css";
@@ -54,6 +55,7 @@ export function NavRail() {
           </ul>
         </nav>
         <div className={styles.end}>
+          <IndexButton />
           <SettingsRow compact />
           <Link
             href={SUBSCRIBE.href}

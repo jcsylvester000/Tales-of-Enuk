@@ -12,21 +12,32 @@ export type StampId =
   | "manual"
   | "trip"
   | "spin"
+  | "daily"
+  | "hero"
+  | "reader"
   | "secret";
 
 export const STAMPS: { id: StampId; name: string; how: string; href?: string }[] = [
-  { id: "smash", name: "Behemoth Beater", how: "Clear the stage in Smash and Clash.", href: "/quests/smash-and-clash" },
-  { id: "smash-s", name: "Untouchable", how: "Clear Smash and Clash with an S rank.", href: "/quests/smash-and-clash" },
-  { id: "rally", name: "Sand in the Gears", how: "Finish a Glass-Dust Rally race.", href: "/quests/rally" },
-  { id: "podium", name: "Dune Champion", how: "Win a Glass-Dust Rally race.", href: "/quests/rally" },
+  { id: "smash", name: "Behemoth Beater", how: "Clear the stage in Smash and Clash.", href: "/arcade/smash-and-clash" },
+  { id: "smash-s", name: "Untouchable", how: "Clear Smash and Clash with an S rank.", href: "/arcade/smash-and-clash" },
+  { id: "rally", name: "Sand in the Gears", how: "Finish a Glass-Dust Rally race.", href: "/arcade/rally" },
+  { id: "podium", name: "Dune Champion", how: "Win a Glass-Dust Rally race.", href: "/arcade/rally" },
   { id: "prism", name: "Let There Be Light", how: "Open the vault door with the sun beam.", href: "/quests/vaults" },
   { id: "codex", name: "Glyph Reader", how: "Match every glyph in the Talen Codex.", href: "/language/talen" },
   { id: "quiz", name: "Tongue-Tied No More", how: "Finish the Enukar pop quiz.", href: "/language" },
   { id: "walk", name: "Snow on Your Boots", how: "Take a hero for a walk.", href: "/heroes/lyra" },
   { id: "shards", name: "Moonlight Collector", how: "Find all six moon shards in the snow.", href: "/heroes/lyra" },
-  { id: "manual", name: "Field Researcher", how: "Reveal a creature in the Monster Manual.", href: "/bestiary" },
+  { id: "manual", name: "Field Researcher", how: "Reveal a creature in the Monster Manual.", href: "/battle/bestiary" },
   { id: "trip", name: "Pack Your Bags", how: "Let us pick your destination.", href: "/world/destinations" },
   { id: "spin", name: "Kicking the Tyres", how: "Turn a rally buggy round.", href: "/gallery/garage" },
+  { id: "daily", name: "Good Eye", how: "Name the creature of the day.", href: "/arcade#today" },
+  {
+    id: "hero",
+    name: "Know Thyself",
+    how: "Find out which hero you are.",
+    href: "/heroes/which-hero-are-you",
+  },
+  { id: "reader", name: "Cover to Cover", how: "Open every page of this issue.", href: "/#contents" },
   { id: "secret", name: "Old Code, Old Friend", how: "A secret. Players of a certain age know it by heart." },
 ];
 
@@ -53,7 +64,7 @@ export interface Cabinet {
 }
 export const CABINETS: Cabinet[] = [
   {
-    href: "/quests/smash-and-clash",
+    href: "/arcade/smash-and-clash",
     name: "Smash and Clash",
     line: "Malakor, one sword, and an Ice Behemoth at the end of the level.",
     controls: "Side-scroller. Keyboard or touch.",
@@ -62,7 +73,7 @@ export const CABINETS: Cabinet[] = [
     stamp: "smash",
   },
   {
-    href: "/quests/rally",
+    href: "/arcade/rally",
     name: "Glass-Dust Rally",
     line: "Three laps round the Mirage Oasis against five rivals.",
     controls: "Racing. Keyboard or touch.",

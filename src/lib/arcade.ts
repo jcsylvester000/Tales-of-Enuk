@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { STAMPS, type StampId } from "@/content/arcade";
+import { allPages } from "@/content/site";
 
 /**
  * Batch 18 The visitor's own save (Memory Card slot 2): stamps, Arcade Tokens, best scores and prizes.
@@ -14,9 +15,18 @@ export interface ArcadeSave {
   stamps: Partial<Record<StampId, string>>; // id -> ISO date
   best: Record<string, number>; // "smash" = high score; "rally:<cup>" = best time in seconds
   prizes: string[];
+  /** Batch 19: pages of the issue already opened, and the last one (for "pick up where you left off"). */
+  read: string[];
+  last?: string;
+  /** Batch 19: the creature of the day. `day` is a local day number, `pick` the enemy id that was guessed. */
+  daily?: { day: number; pick: string; streak: number };
+  /** Batch 19: the hero the quiz matched, by slug. */
+  hero?: string;
 }
 export const ARCADE_KEY = "enuk.arcade.v1";
-const EMPTY: ArcadeSave = { tokens: 0, earned: 0, stamps: {}, best: {}, prizes: [] };
+const EMPTY: ArcadeSave = { tokens: 0, earned: 0, stamps: {}, best: {}, prizes: [], read: [] };
+
+const PAGES = allPages().map((p) => p.href);
 
 let save: ArcadeSave | null = null;
 const subs = new Set<() => void>();
@@ -42,6 +52,13 @@ function read(): ArcadeSave {
         stamps,
         best,
         prizes: Array.isArray(raw.prizes) ? raw.prizes.filter((p) => typeof p === "string") : [],
+        read: Array.isArray(raw.read) ? PAGES.filter((h) => raw.read!.includes(h)) : [],
+        last: PAGES.find((h) => h === raw.last),
+        daily:
+          raw.daily && num(raw.daily.day) && typeof raw.daily.pick === "string"
+            ? { day: raw.daily.day, pick: raw.daily.pick, streak: Math.max(1, num(raw.daily.streak)) }
+            : undefined,
+        hero: typeof raw.hero === "string" ? raw.hero : undefined,
       };
     }
   } catch {
@@ -99,6 +116,41 @@ export function buyPrize(id: string, price: number): boolean {
   if (s.prizes.includes(id) || s.tokens < price) return false;
   write({ ...s, tokens: s.tokens - price, prizes: [...s.prizes, id] });
   return true;
+}
+
+/** Batch 19 Remember that a page of the issue was opened. Reading all of them earns a stamp. */
+export function markRead(href: string) {
+  if (!PAGES.includes(href)) return;
+  const s = read();
+  const fresh = !s.read.includes(href);
+  const last = href === "/" ? s.last : href;
+  if (!fresh && last === s.last) return;
+  write({ ...s, last, read: fresh ? [...s.read, href] : s.read });
+  if (read().read.length === PAGES.length) earnStamp("reader");
+}
+
+/** Today as a local day number, so the daily page turns over at the visitor's own midnight. */
+export function today(): number {
+  const d = new Date();
+  return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+}
+
+export const DAILY_RIGHT = 3;
+export const DAILY_WRONG = 1;
+
+/** One guess a day. Coming back the next day keeps the streak, right or wrong. */
+export function guessDaily(day: number, pick: string, right: boolean) {
+  const s = read();
+  if (s.daily?.day === day) return;
+  const streak = s.daily?.day === day - 1 ? s.daily.streak + 1 : 1;
+  const n = right ? DAILY_RIGHT : DAILY_WRONG;
+  write({ ...s, daily: { day, pick, streak }, tokens: s.tokens + n, earned: s.earned + n });
+  if (right) earnStamp("daily");
+}
+
+export function setHero(slug: string) {
+  write({ ...read(), hero: slug });
+  earnStamp("hero");
 }
 
 export function resetArcade() {

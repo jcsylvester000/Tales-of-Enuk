@@ -4,9 +4,9 @@ import { SmashClash } from "@/components/arcade/SmashClash";
 import { PageTurn } from "@/components/chrome/PageTurn";
 import { tabByHref } from "@/content/site";
 import pages from "../../pages.module.css";
-import styles from "../quests.module.css";
+import styles from "../../quests/quests.module.css";
 
-const tab = tabByHref("/quests/smash-and-clash");
+const tab = tabByHref("/arcade/smash-and-clash");
 
 export const metadata: Metadata = {
   title: tab.title,
@@ -65,7 +65,7 @@ export default function SmashPage() {
           <p className={pages.lede}>
             Glowing orbs hold one power at a time: Sonic Storm, the Gauntlet of Dawn (it breaks cracked walls), Tempest
             Boots or a Celestial Ward. Get hit and you lose it. Clear the stage quickly and without falling for an S
-            rank, then spend your tokens at <Link href="/quests/arcade#prizes">the prize counter</Link>.
+            rank, then spend your tokens at <Link href="/arcade#prizes">the prize counter</Link>.
           </p>
         </div>
       </section>

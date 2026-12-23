@@ -144,7 +144,7 @@ test("the rally buggies turn with the arrow keys", async ({ page }) => {
 
 test("the web rally starts, counts down and drives", async ({ page, isMobile }) => {
   test.skip(isMobile, "keyboard driving; the touch pad is covered by the a11y run");
-  await page.goto("/quests/rally");
+  await page.goto("/arcade/rally");
   await page.getByTestId("rally-start").click();
   await expect(page.getByTestId("rally-status")).toContainText("Go!", { timeout: 8000 });
   await page.getByRole("application", { name: /Glass-Dust Rally/ }).focus();

@@ -1,6 +1,7 @@
 import { PageTurn } from "@/components/chrome/PageTurn";
 import { TitleGate } from "@/components/cover/TitleGate";
 import { Cover } from "@/components/cover/Cover";
+import { Daily } from "@/components/daily/Daily";
 import { ContentsStrip } from "@/components/cover/ContentsStrip";
 import { FalloutCard } from "@/components/cover/FalloutCard";
 import { AttractMode } from "@/components/cover/AttractMode";
@@ -41,6 +42,7 @@ export default function Home() {
         <main id="main">
           <Cover />
           <ContentsStrip />
+          <Daily quiz />
         </main>
       </PageTurn>
       <FalloutCard />

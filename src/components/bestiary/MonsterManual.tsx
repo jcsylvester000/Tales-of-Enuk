@@ -81,6 +81,7 @@ function Card({ e, n, open, onFlip }: { e: Enemy; n: number; open: boolean; onFl
   const no = String(n).padStart(3, "0");
   return (
     <li
+      id={e.id}
       className={styles.cell}
       data-open={open ? "y" : "n"}
       data-boss={e.boss ? "y" : "n"}

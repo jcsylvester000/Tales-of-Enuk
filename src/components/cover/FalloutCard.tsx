@@ -37,9 +37,19 @@ export function FalloutCard() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Batch 19: the card stands aside while "Today's page" is on screen, so it never covers something you can play.
+  const [aside, setAside] = useState(false);
+  useEffect(() => {
+    const el = document.getElementById("today");
+    if (state !== "falling" || !el) return;
+    const io = new IntersectionObserver(([e]) => setAside(e.isIntersecting), { rootMargin: "-25% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [state]);
+
   if (state !== "falling") return null;
   return (
-    <aside className={styles.card} aria-label="Subscribe card">
+    <aside className={styles.card} data-aside={aside ? "" : undefined} aria-label="Subscribe card">
       <button
         type="button"
         className={styles.close}

@@ -4,9 +4,9 @@ import { PRIZES, SIDE_QUESTS } from "../src/content/quests";
 /** Side Quests & Mini-Games (/quests). */
 test("quests pages: quest board, prize counter, dungeon floors, Hunt and sieges", async ({ page }) => {
   await page.goto("/quests");
-  await expect(page.getByRole("heading", { level: 1, name: "Side Quests & Mini-Games" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Side Quests" })).toBeVisible();
   await expect(page.locator("[data-quest]")).toHaveCount(SIDE_QUESTS.length);
-  await page.goto("/quests/arcade");
+  await page.goto("/arcade");
   await expect(page.locator("[data-prize]")).toHaveCount(PRIZES.length);
   await expect(page.getByText(/can.t swap them for gold/)).toBeVisible();
   await page.goto("/quests/vaults");

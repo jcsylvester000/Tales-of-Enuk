@@ -54,7 +54,7 @@ export function Cabinets() {
   );
 }
 
-/** The stamp card: thirteen things to do round the magazine. */
+/** The stamp card: things to do round the magazine. */
 export function StampCard() {
   const save = useArcade();
   const got = STAMPS.filter((s) => save.stamps[s.id]).length;
@@ -150,9 +150,9 @@ export function PrizeCounter() {
           </ul>
         )}
       </div>
-      {save.earned > 0 && (
+      {(save.earned > 0 || save.read.length > 0) && (
         <p className={styles.reset}>
-          Your stamps, scores and prizes are saved in this browser only.{" "}
+          Your stamps, scores, prizes and pages read are saved in this browser only.{" "}
           {sure ? (
             <>
               <button

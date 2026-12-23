@@ -14,7 +14,14 @@ const nextConfig: NextConfig = {
   },
   // The Talen Codex moved into the Language section (2026-12-15); keep old links working.
   async redirects() {
-    return [{ source: "/codex", destination: "/language/talen", permanent: true }];
+    return [
+      { source: "/codex", destination: "/language/talen", permanent: true },
+      // Batch 19: the Arcade became a section; the Monster Manual joined the Battle Guide.
+      { source: "/quests/arcade", destination: "/arcade", permanent: true },
+      { source: "/quests/rally", destination: "/arcade/rally", permanent: true },
+      { source: "/quests/smash-and-clash", destination: "/arcade/smash-and-clash", permanent: true },
+      { source: "/bestiary", destination: "/battle/bestiary", permanent: true },
+    ];
   },
   turbopack: {
     rules: {

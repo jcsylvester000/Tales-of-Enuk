@@ -42,7 +42,7 @@ test("old one-page links with #anchors forward to the new pages", async ({ page 
     ["/world#neo-luxor", /\/world\/meridian#neo-luxor$/],
     ["/world#guide", /\/world\/guide$/],
     ["/gallery#garage", /\/gallery\/garage$/],
-    ["/quests#arcade", /\/quests\/arcade$/],
+    ["/quests#arcade", /\/arcade$/],
   ] as const) {
     await page.goto(from);
     await expect(page, from).toHaveURL(to);

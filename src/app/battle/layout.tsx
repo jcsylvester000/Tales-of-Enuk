@@ -7,7 +7,7 @@ import styles from "./battle.module.css";
 const section = sectionByHref("/battle");
 const tabs = section.tabs!;
 
-/** Batch 10 The Battle Strategy Guide as four pages under one masthead. */
+/** Batch 10 The Battle Strategy Guide as five pages under one masthead. */
 export default function BattleLayout({ children }: { children: ReactNode }) {
   return (
     <main id="main" className={styles.page}>

@@ -4,24 +4,25 @@ import { PageTurn } from "@/components/chrome/PageTurn";
 import { MonsterManual } from "@/components/bestiary/MonsterManual";
 import { PowerTip } from "@/components/magazine/PowerTip";
 import { ENEMIES } from "@/content/enemies";
-import { sectionByHref } from "@/content/site";
+import { tabByHref } from "@/content/site";
 import styles from "./bestiary.module.css";
 
-const section = sectionByHref("/bestiary");
+const tab = tabByHref("/battle/bestiary");
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/bestiary" },
-  title: section.title,
-  description: `${section.blurb} ${ENEMIES.length} foes of Frostfell Rim, from the field guide of the game's own journal.`,
+  alternates: { canonical: "/battle/bestiary" },
+  title: tab.title,
+  description: tab.blurb,
 };
 
 export default function BestiaryPage() {
   return (
     <PageTurn>
-      <main id="main" className={`${styles.page} tex-parchment`}>
+      <section className={`${styles.page} tex-parchment`} aria-labelledby="manual-h">
         <header className={styles.head}>
-          <span className={styles.kicker}>Monster Manual · Page {section.page}</span>
-          <h1 className={styles.h1}>{section.title}</h1>
+          <h2 id="manual-h" className={styles.h1}>
+            {tab.title}
+          </h2>
           <p className={styles.deck}>
             {ENEMIES.length} things that live in the snow of Frostfell Rim. Every card starts as a shadow. Tap one to
             read its entry, and see how many you can fill in.
@@ -37,13 +38,13 @@ export default function BestiaryPage() {
             <p>
               How elements work:{" "}
               <Link href="/battle" transitionTypes={["page-back"]}>
-                the Battle Strategy Guide
+                the Affinity Wheel
               </Link>
               .
             </p>
           </div>
         </div>
-      </main>
+      </section>
     </PageTurn>
   );
 }

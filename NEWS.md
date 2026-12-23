@@ -6,13 +6,27 @@ Dispatches from the ENUK – Tales of Luna studio, one per push. Newest first.
 
 ---
 
+## 23 December 2026 — An issue worth coming back to
+
+**On the site.** We have rearranged the magazine and given you reasons to open it again tomorrow.
+
+- **The Arcade has its own place in the menu** (page 35), with Smash and Clash and the Glass-Dust Rally right beside the prize counter. The Monster Manual has moved into the Battle Strategy Guide (page 30). Old links still work.
+- **Today's page.** A new creature in shadow every day: one guess, and Arcade Tokens if you name it. There is an Enukar phrase to learn each day too.
+- **Which hero are you?** Seven questions and one answer (page 25). Tell us who you got.
+- **The Index.** Press the magnifier (or Ctrl+K) and look up any hero, place, monster or page. Or let the magazine fall open at random.
+- **It keeps your place.** The contents page remembers what you have read and where you stopped. There are three new stamps, 16 in all.
+
+_Most of the art here is concept art and work in progress, and will look different in the finished game._
+
+---
+
 ## 23 December 2026 — Smash and Clash
 
 **Game development.** The studio has built an old-school arcade side-scroller inside the game: Smash and Clash, with a war raging in the background. Lyra has her new sprites too, walking, running and jumping in eight directions with her staff in hand.
 
 **New on the site**
 
-- **Play Smash and Clash** right here (Side Quests, page 36). Run, jump and slash along the Frostfell Front as Malakor, grab the power-ups, and take on the Ice Behemoth. Can you get an S rank?
+- **Play Smash and Clash** right here (the Arcade, page 36). Run, jump and slash along the Frostfell Front as Malakor, grab the power-ups, and take on the Ice Behemoth. Can you get an S rank?
 - **The arcade is open.** Four cabinets to play, a stamp card with 13 things to find around the magazine, and a prize counter where your Arcade Tokens buy things for your own shelf. Your progress is on the Memory Card, in Slot 2.
 - **Take Lyra for a walk** on her hero page. Malakor tags along, and there are six moon shards hidden in the snow.
 - **Best times** in the Glass-Dust Rally, one for each cup.
