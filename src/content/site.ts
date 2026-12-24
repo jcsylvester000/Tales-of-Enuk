@@ -1,5 +1,5 @@
 /**
- * The magazine's table of contents. Every route is a page of Slyderverse Monthly, Issue #01,
+ * The magazine's table of contents. Every route is a page of Slyderverse Monthly, Issue #02,
  * so the nav, the folio and the contents page all read from this one list.
  */
 export interface Section {
@@ -67,7 +67,7 @@ export const SECTIONS: Section[] = [
         title: "Destinations: the Enuk travel guide",
         page: "09",
         blurb:
-          "Eleven places to visit in Enuk, from snowy Frostfell Post to neon Neo-Luxor. Pick a postcard and see what's waiting when you get there.",
+          "Twelve places to visit in Enuk, from snowy Frostfell Post to neon Neo-Luxor. Pick a postcard and see what's waiting when you get there.",
       },
       {
         href: "/world/guide",
@@ -83,7 +83,7 @@ export const SECTIONS: Section[] = [
     label: "Heroes",
     title: "Meet the Seven",
     page: "12",
-    blurb: "Seven strangers, one failing world.",
+    blurb: "Seven strangers, one failing world, and the four who came before.",
     tabs: [
       {
         href: "/heroes",
@@ -92,6 +92,14 @@ export const SECTIONS: Section[] = [
         page: "12",
         blurb:
           "Seven strangers, one failing world. Pick a hero, read their file and see how they fight, walk and talk.",
+      },
+      {
+        href: "/heroes/first-heroes",
+        label: "The First Heroes",
+        title: "The First Heroes",
+        page: "13",
+        blurb:
+          "Rhogar, Sirocca, Maren and Thessaly: the four who went down into the mountain two hundred years before the game begins.",
       },
       {
         href: "/heroes/which-hero-are-you",
@@ -236,7 +244,7 @@ export const SECTIONS: Section[] = [
         title: "Fold-out posters",
         page: "38",
         blurb:
-          "Thirteen pieces of key art and side-quest cards from ENUK – Tales of Luna. Unfold one and take it home as a wallpaper.",
+          "Seventeen pieces of key art, anime art and side-quest cards from ENUK – Tales of Luna. Unfold one and take it home as a wallpaper.",
       },
       {
         href: "/gallery/storyboards",
@@ -341,7 +349,7 @@ export const SECTIONS: Section[] = [
         title: "Free demo disc",
         page: "49",
         blurb:
-          "Spin the demo disc that came taped to the cover of Slyderverse Monthly #01: the trailer and the sampler tape, one click each.",
+          "Spin the demo disc that came taped to the cover of Slyderverse Monthly #02: the trailer and the sampler tape, one click each.",
       },
       {
         href: "/media/tape",
@@ -463,8 +471,8 @@ export const SUBSCRIBE: Section = {
 
 export const ISSUE = {
   magazine: "Slyderverse Monthly",
-  number: "#01",
-  edition: "World Premiere",
+  number: "#02",
+  edition: "Christmas Edition",
   coverPrice: "$4.99 US / $6.50 CAN",
 } as const;
 

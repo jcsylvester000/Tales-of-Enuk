@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { asset } from "@/lib/assets";
 import { TurnRibbon } from "@/components/battle/TurnRibbon";
 import { PageTurn } from "@/components/chrome/PageTurn";
 import { tabByHref } from "@/content/site";
@@ -26,6 +28,18 @@ export default function BattleTurnsPage() {
             heroes&apos; moves and watch the queue reshuffle.
           </p>
           <TurnRibbon />
+          <figure className={styles.screen}>
+            <Image
+              src={asset("game-battle-screen").src}
+              alt="The battle screen: turn order down the left, three ice crawlers across from Malakor and Lyra, and a menu of Attack, Special Move, Cast, Defend, Item and Wait."
+              width={960}
+              height={540}
+              sizes="(max-width: 1000px) 92vw, 960px"
+            />
+            <figcaption>
+              The new battle screen, from the game this month. The faces on the left are the queue. Work in progress.
+            </figcaption>
+          </figure>
         </div>
       </section>
     </PageTurn>

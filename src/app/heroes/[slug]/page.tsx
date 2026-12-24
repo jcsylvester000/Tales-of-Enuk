@@ -15,7 +15,7 @@ import { Playground } from "@/components/heroes/Playground";
 import { TechClips } from "@/components/heroes/TechClips";
 import { MALAKOR_TECHS, type TechClip } from "@/content/techclips";
 import { Particles } from "@/components/fx/Particles";
-import { DOUBLE_TECHS, HEROES, STAT_KEYS, TRIPLE_COUNTS, gradeFor, heroBySlug } from "@/content/heroes";
+import { DOUBLE_TECHS, HEROES, STAT_KEYS, TRIPLE_COUNTS, gradeFor, heroBySlug, type HeroSlug } from "@/content/heroes";
 import { asset } from "@/lib/assets";
 import styles from "./hero.module.css";
 
@@ -51,6 +51,17 @@ const CANON_REEL: Record<string, string> = { malakor: "malakor-canon-vagris-slas
 
 /** Batch 17: heroes whose Single Techs have been filmed in the game. */
 const TECH_CLIPS: Record<string, TechClip[]> = { malakor: MALAKOR_TECHS };
+
+/** Batch 20: what each hero is doing in the two anime poses (alt text). */
+const ANIME_POSE: Record<HeroSlug, [string, string]> = {
+  malakor: ["head down, sword at his side, scarf flying", "raising his glowing gauntlet"],
+  lyra: ["looking back over her shoulder with her staff", "thrusting her staff forward as it flares"],
+  vesper: ["holding a violet flame in her palm", "arms spread, ringed by violet fire"],
+  kaelen: ["braced behind his great shield", "swinging a huge stone hammer"],
+  bardock: ["resting on his fists with a bird on his head", "throwing a giant punch"],
+  cera: ["kneeling with her cannon, grinning through her goggles", "firing her cannon straight at us"],
+  syd: ["a burning, frozen broadsword over his shoulder", "driving the sword down in a leap"],
+};
 
 export default async function HeroPage({ params }: PageProps<"/heroes/[slug]">) {
   const { slug } = await params;
@@ -180,6 +191,30 @@ export default async function HeroPage({ params }: PageProps<"/heroes/[slug]">) 
             </div>
           }
         />
+
+        {/* ---------- Batch 20: poses from the anime opening ---------- */}
+        <section className={styles.anime} aria-labelledby="anime-h" data-testid="anime-poses">
+          <h2 id="anime-h" className={styles.h2Night}>
+            {hero.name} in the anime opening
+          </h2>
+          <ul>
+            {[1, 2].map((n) => {
+              const a = asset(`anime-${hero.slug}-${n}`);
+              return (
+                <li key={n} data-pose={n}>
+                  <Image
+                    src={a.src}
+                    alt={`Anime art of ${hero.name}, ${ANIME_POSE[hero.slug][n - 1]}`}
+                    width={a.width}
+                    height={a.height}
+                    sizes="(max-width: 700px) 90vw, 560px"
+                  />
+                </li>
+              );
+            })}
+          </ul>
+          <Link href="/media/footage">Watch the anime opening</Link>
+        </section>
 
         {/* ---------- Batch 15: canon animation (Malakor first; the other heroes follow as their sheets land) ---------- */}
         {(hero.slug === "malakor" || hero.slug === "lyra") && (

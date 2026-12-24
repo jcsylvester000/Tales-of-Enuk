@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { INTRO, INTRO_REPLAY_EVENT } from "@/lib/intro";
+import { FILMS, INTRO, INTRO_REPLAY_EVENT, type FilmId } from "@/lib/intro";
 import styles from "./IntroFilm.module.css";
 
 type Phase = "idle" | "playing" | "waiting" | "leaving" | "done";
@@ -18,6 +18,9 @@ export function IntroFilm() {
   const video = useRef<HTMLVideoElement>(null);
   const skipRef = useRef<HTMLButtonElement>(null);
   const box = useRef<HTMLDivElement>(null);
+  const back = useRef<HTMLElement | null>(null); // where focus was before a replay
+  const [film, setFilm] = useState<FilmId>("intro");
+  const [replays, setReplays] = useState(0);
   const [phase, setPhase] = useState<Phase>("idle");
   const [muted, setMuted] = useState(true);
 
@@ -57,6 +60,8 @@ export function IntroFilm() {
       // Hand focus to the title screen when it is next, else to the top of the page.
       const next = document.querySelector<HTMLElement>("[data-gate-start]");
       if (next && root.dataset.gate === "show") next.focus({ preventScroll: true });
+      else back.current?.focus({ preventScroll: true });
+      back.current = null;
     };
     if (reduced) end();
     else {
@@ -77,18 +82,27 @@ export function IntroFilm() {
     return () => window.cancelAnimationFrame(id);
   }, [start]);
 
-  // "Watch the intro" elsewhere on the site.
+  // Asked for elsewhere on the site: the buttons on the From the Game page, and the idle cover (IdleFilm).
   useEffect(() => {
-    const replay = () => {
-      document.documentElement.dataset.intro = "show";
-      window.requestAnimationFrame(() => {
-        skipRef.current?.focus({ preventScroll: true });
-        void start();
-      });
+    const replay = (e: Event) => {
+      const root = document.documentElement;
+      if (root.dataset.intro === "show") return; // one film at a time
+      root.dataset.intro = "show";
+      back.current = document.activeElement as HTMLElement | null;
+      setFilm((e as CustomEvent<FilmId>).detail ?? "intro");
+      setReplays((n) => n + 1);
     };
     window.addEventListener(INTRO_REPLAY_EVENT, replay);
     return () => window.removeEventListener(INTRO_REPLAY_EVENT, replay);
-  }, [start]);
+  }, []);
+  useEffect(() => {
+    if (!replays) return;
+    const id = window.requestAnimationFrame(() => {
+      skipRef.current?.focus({ preventScroll: true });
+      void start();
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [replays, start]);
 
   // While the film is up it owns the keyboard: Esc / Enter / Space skip, Tab stays inside.
   const up = phase === "playing" || phase === "waiting" || phase === "leaving";
@@ -122,22 +136,23 @@ export function IntroFilm() {
       className={`${styles.intro} ${phase === "leaving" ? styles.leaving : ""}`}
       role="dialog"
       aria-modal="true"
-      aria-label="ENUK – Tales of Luna intro film"
+      aria-label={film === "anime" ? "ENUK – Tales of Luna anime opening" : "ENUK – Tales of Luna intro film"}
       data-testid="intro"
       data-phase={phase}
     >
       <video
+        key={film}
         ref={video}
         className={styles.film}
         playsInline
         preload="none"
-        poster={phase === "waiting" ? INTRO.poster : undefined}
+        poster={phase === "waiting" ? FILMS[film].poster : undefined}
         onEnded={finish}
         onClick={finish}
         aria-hidden
       >
-        <source src={INTRO.srcSmall} type="video/mp4" media="(max-width: 760px)" />
-        <source src={INTRO.src} type="video/mp4" />
+        <source src={FILMS[film].srcSmall} type="video/mp4" media="(max-width: 760px)" />
+        <source src={FILMS[film].src} type="video/mp4" />
       </video>
       <div className={styles.bar}>
         {phase === "waiting" ? (

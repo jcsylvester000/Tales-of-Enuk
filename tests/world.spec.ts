@@ -4,12 +4,12 @@ test.beforeEach(async ({ page }) => {
   await skipGate(page);
 });
 
-test("atlas: eleven pins at canon positions, ring buttons zoom and dim the rest", async ({ page, isMobile }) => {
+test("atlas: twelve pins at canon positions, ring buttons zoom and dim the rest", async ({ page, isMobile }) => {
   await page.goto("/world");
   await expect(page.getByRole("heading", { level: 1, name: "The Three Rings of Enuk" })).toBeVisible();
   const atlas = page.locator("section[aria-labelledby=atlas-h]");
   const pins = atlas.locator("button[aria-label*=', ']");
-  await expect(pins).toHaveCount(11);
+  await expect(pins).toHaveCount(12);
   // Frostfell Post is at (612, 155) on the 1254 px official map (data/world/enuk_world.json)
   const post = atlas.getByRole("button", { name: "Frostfell Post, Frostfell Rim" });
   await expect(post).toHaveAttribute("style", /left:\s?48\.80\d*%/);
@@ -74,7 +74,7 @@ test("three ring pages, ten towns and the dungeon, nothing past Chapter IV", asy
     ids.push(...(await page.locator("[id^=ring-] li[id]").evaluateAll((els) => els.map((e) => e.id))));
   }
   ids.sort();
-  expect(ids).toHaveLength(11);
+  expect(ids).toHaveLength(12);
   // Only the approved surface places (the spoiler list itself stays out of this public repo)
   expect(ids).toEqual([
     "aethel-sol",
@@ -84,6 +84,7 @@ test("three ring pages, ten towns and the dungeon, nothing past Chapter IV", asy
     "kael-tora",
     "mirage-oasis",
     "neo-luxor",
+    "northern-wilds",
     "scrap-forge",
     "solitude-outpost",
     "stonehaven-basin",

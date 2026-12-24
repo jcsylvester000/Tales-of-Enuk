@@ -15,7 +15,7 @@ export default function GalleryLayout({ children }: { children: ReactNode }) {
       <PageHead
         kicker={`Gallery · Pages ${tabs[0].page}–${tabs.at(-1)!.page}`}
         title={section.title}
-        deck="Thirteen pieces of key art straight from the studio wall, a dev-diary page of storyboards and a trip to the buggy garage. Unfold your favourite poster and take it home as a wallpaper."
+        deck="Seventeen pieces of key art straight from the studio wall, a dev-diary page of storyboards and a trip to the buggy garage. Unfold your favourite poster and take it home as a wallpaper."
         accent="var(--glow)"
         tabs={<SectionTabs label={section.title} tabs={tabs} tone="night" />}
       />

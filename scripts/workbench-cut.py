@@ -26,6 +26,8 @@ SRC = os.path.join(
     "5 - Final Application/Enuk - Tales/art/incoming/Story Board Art - 12-13-2026/Work Bench 3D Asset/"
     "Locations and Levels/Frostfell Region - Chapter 2",
 )
+# Batch 20: the Solitude Outpost sheets sit in their own folder
+SRC2 = os.path.join(ROOT, "5 - Final Application/Enuk - Tales/art/incoming/Solitude Outpost 3d - 12-23-2026")
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "public", "assets", "workbench")
 JSON = os.path.join(HERE, "..", "src", "content", "workbench.generated.json")
@@ -35,6 +37,8 @@ VIEWS = ["front", "right", "back", "left", "top", "3d"]
 # id -> kinds to cut. "views" = turntable (6 pictures), "parts" = whole exploded sheet keyed,
 # "tile" = first square swatch, "sheet" = whole keyed sheet, "photo" = whole picture as is.
 PICK = {
+    **{f"SB{i:02d}": ["views"] if i == 3 else ["views", "parts"] for i in range(1, 12)},
+    "SM01": ["views", "parts"],
     **{f"FB0{i}": ["views", "parts"] for i in range(1, 10)},
     "FB11": ["views", "parts"],
     **{k: ["views"] for k in ["FW01", "FW02", "FW03", "FW04", "FW05"]},
@@ -49,8 +53,7 @@ PICK = {
 
 
 def find(code, kind):
-    for d in sorted(os.listdir(SRC)):
-        p = os.path.join(SRC, d)
+    for p in [os.path.join(s, d) for s in (SRC, SRC2) if os.path.isdir(s) for d in sorted(os.listdir(s))]:
         if not os.path.isdir(p):
             continue
         for f in sorted(os.listdir(p)):

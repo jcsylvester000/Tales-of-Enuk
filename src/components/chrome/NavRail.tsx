@@ -68,6 +68,7 @@ export function NavRail() {
           <MobileMenu />
         </div>
       </div>
+      <span className={styles.lights} aria-hidden />
       <NavWalker />
     </header>
   );

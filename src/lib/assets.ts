@@ -1,5 +1,6 @@
 import generated from "@/content/assets.generated.json";
 import canonField from "@/content/canon-field.generated.json";
+import issue02 from "@/content/issue02.generated.json";
 import canonMoves from "@/content/canon-moves.generated.json";
 
 /**
@@ -40,7 +41,13 @@ const fieldTable: Record<string, Asset> = Object.fromEntries(
   }),
 );
 
-const table = { ...(generated as Record<string, Asset>), ...canonTable, ...fieldTable };
+/** Batch 20: the Christmas cover, the anime hero poses and the Frostfell captures (scripts/issue02-assets.py). */
+const table = {
+  ...(generated as Record<string, Asset>),
+  ...(issue02 as Record<string, Asset>),
+  ...canonTable,
+  ...fieldTable,
+};
 
 export function asset(id: string): Asset {
   const a = table[id];

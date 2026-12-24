@@ -343,7 +343,7 @@
 .pinLabel {
   position: absolute;
   left: 50%;
-  bottom: calc(100% + 6px);
+  top: calc(100% + 4px); /* below the pin: above it, the label hid the next pin north */
   translate: -50% 0;
   white-space: nowrap;
   font-family: var(--font-pixel);

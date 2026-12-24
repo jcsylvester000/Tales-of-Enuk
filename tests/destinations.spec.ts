@@ -36,10 +36,10 @@ test("a destination page: postcard, what to expect, sights, day and night, and i
   const tabs = page.getByRole("navigation", { name: /The Three Rings of Enuk: pages/ });
   await expect(tabs.getByRole("link", { name: /Frostfell Rim/ })).toHaveAttribute("aria-current", "true");
   await page
-    .getByRole("link", { name: /Glacial Fissure/ })
+    .getByRole("link", { name: /Northern Wilds/ })
     .last()
     .click();
-  await expect(page).toHaveURL(/\/world\/frostfell\/glacial-fissure$/);
+  await expect(page).toHaveURL(/\/world\/frostfell\/northern-wilds$/);
 });
 
 test("a ring page links each place to its travel page", async ({ page }) => {

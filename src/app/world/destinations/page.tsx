@@ -43,7 +43,7 @@ export default function DestinationsPage() {
               Where to go in Enuk
             </h2>
             <p className={styles.welcome}>
-              Eleven destinations, three rings, one very long walk. Pick a postcard to see what&apos;s waiting when you
+              Twelve destinations, three rings, one very long walk. Pick a postcard to see what&apos;s waiting when you
               get there: the town, the dungeons, the places you&apos;ll fight and what to pack.
             </p>
           </div>

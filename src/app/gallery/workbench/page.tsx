@@ -40,7 +40,8 @@ export default function GalleryWorkbenchPage() {
             <p className={styles.lede}>
               Frostfell is being rebuilt in 3D. Before anyone models a house, the artists paint it from the front, both
               sides, the back and the top, then pull it apart into roofs, doors, chimneys and lamps, so every piece can
-              be built and fitted back together. Here&apos;s their workbench. Pick something up and turn it round.
+              be built and fitted back together. Here&apos;s their workbench, now with twelve buildings from Solitude
+              Outpost next door. Pick something up and turn it round.
             </p>
             <div className={wb.stickerRow}>
               <Sticker tone="ember">Work in progress</Sticker>

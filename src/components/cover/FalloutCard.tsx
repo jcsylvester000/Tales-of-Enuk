@@ -59,7 +59,7 @@ export function FalloutCard() {
         ×
       </button>
       <p className={styles.kicker}>Business reply card</p>
-      <p className={styles.title}>Don&apos;t miss Issue #02!</p>
+      <p className={styles.title}>Don&apos;t miss Issue #03!</p>
       <p className={styles.body}>Get word the moment ENUK – Tales of Luna launches.</p>
       <Link
         href="/subscribe"

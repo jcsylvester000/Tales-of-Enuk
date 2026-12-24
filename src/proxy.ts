@@ -3,7 +3,7 @@ import { HEROES } from "@/content/heroes";
 import { RINGS } from "@/content/regions";
 
 const KNOWN: Record<string, Set<string>> = {
-  heroes: new Set([...HEROES.map((h) => h.slug), "which-hero-are-you"]),
+  heroes: new Set([...HEROES.map((h) => h.slug), "which-hero-are-you", "first-heroes"]),
   world: new Set([...RINGS.map((r) => r.id), "guide", "destinations"]), // Batch 10: /world/<ring> and /world/guide
 };
 

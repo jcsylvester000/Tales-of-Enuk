@@ -1,30 +1,34 @@
 /**
- * Cover copy for Slyderverse Monthly #01. Spoiler-free by design: every line teases a section,
- * none explains the story. Checked in the copy pass (C-01): every claim points at a page that backs it.
+ * Cover copy for Slyderverse Monthly #02, the Christmas Edition. Spoiler-free by design: every line teases a page,
+ * none explains the story. Every claim points at a page that backs it.
  */
-export const COVER_LINES_LEFT = [
-  { href: "/heroes", title: "7 Heroes Revealed!", sub: "Full character files inside", big: true },
-  { href: "/world", title: "Map of the Rings", sub: "Frostfell, the Heartlands and the Sunken Meridian, charted" },
-  { href: "/battle/tips", title: "Power Tips", sub: "Master the Affinity Wheel before your first boss" },
-];
-
-export const COVER_LINES_RIGHT = [
-  { href: "/gallery", title: "Free Fold-out Poster", sub: "Neo-Luxor at Dusk, desktop size" },
+export const COVER_LINES = [
+  {
+    href: "/media/footage",
+    title: "The Anime Opening!",
+    sub: "Seventeen seconds, seven heroes, zero chill",
+    big: true,
+  },
+  { href: "/world/frostfell/northern-wilds", title: "Into the Northern Wilds", sub: "A new place to get lost in" },
+  { href: "/media/footage#ost-h", title: "Eight songs inside", sub: "Six of them new, straight from the game" },
+  { href: "/gallery", title: "Free Christmas poster", sub: "The whole party in their winter best" },
+  { href: "/heroes/first-heroes", title: "The First Heroes", sub: "Four names, one door, two hundred years ago" },
   { href: "/arcade/smash-and-clash", title: "Smash and Clash!", sub: "A whole arcade game, free with this issue" },
-  { href: "/language", title: "Speak Enukar!", sub: "Say hello in the old tongue of Enuk" },
 ];
 
 export const COVER_NEWS = [
-  "Issue #01 on sale now",
-  "Seven heroes revealed inside",
-  "Free fold-out poster: Neo-Luxor at Dusk",
-  "Play Smash and Clash and the Glass-Dust Rally right here",
-  "Collect all 16 stamps at the arcade",
-  "Can you read the Talen glyphs?",
+  "Merry Christmas from everyone in Enuk",
+  "Issue #02, the Christmas Edition, on sale now",
+  "Watch the anime opening",
+  "New on the map: the Northern Wilds",
+  "Who were the First Heroes?",
+  "Twelve Solitude Outpost buildings on the Workbench",
+  "Six new songs from the game",
+  "Collect all 17 stamps at the arcade",
   "Platforms and release date to be announced",
 ];
 
 export const ISSUE_BOX = {
-  lines: ["Issue #01", "World Premiere", "Collector's Edition"],
+  lines: ["Issue #02", "Christmas Edition", "Holiday Special"],
   displayUntil: "Display until Jan 31",
 };

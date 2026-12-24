@@ -35,3 +35,5 @@ All fonts are self-hosted from the `@fontsource` packages and are licensed under
 ## Software
 
 Next.js, React, Tailwind CSS, Motion, Embla Carousel, Howler.js, sharp and Playwright, each under its own open-source licence (see `node_modules/<package>/LICENSE`).
+
+Batch 20 (Issue #02): the Christmas cover, the anime opening (`public/media/intro/enuk-anime*`), its artwork, the prologue art and the six new tracks in `public/media/music/` were made by the studio for the game. The site re-encodes them for the web.

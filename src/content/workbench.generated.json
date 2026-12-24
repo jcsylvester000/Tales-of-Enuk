@@ -1382,5 +1382,468 @@
       "width": 958,
       "height": 1016
     }
+  },
+  "SB01": {
+    "views": {
+      "front": {
+        "src": "/assets/workbench/sb01-front.webp",
+        "width": 533,
+        "height": 444
+      },
+      "right": {
+        "src": "/assets/workbench/sb01-right.webp",
+        "width": 287,
+        "height": 443
+      },
+      "back": {
+        "src": "/assets/workbench/sb01-back.webp",
+        "width": 508,
+        "height": 444
+      },
+      "left": {
+        "src": "/assets/workbench/sb01-left.webp",
+        "width": 392,
+        "height": 444
+      },
+      "top": {
+        "src": "/assets/workbench/sb01-top.webp",
+        "width": 507,
+        "height": 345
+      },
+      "3d": {
+        "src": "/assets/workbench/sb01-3d.webp",
+        "width": 539,
+        "height": 446
+      }
+    },
+    "parts": {
+      "src": "/assets/workbench/sb01-parts.webp",
+      "width": 1216,
+      "height": 1024
+    }
+  },
+  "SB02": {
+    "views": {
+      "front": {
+        "src": "/assets/workbench/sb02-front.webp",
+        "width": 515,
+        "height": 408
+      },
+      "right": {
+        "src": "/assets/workbench/sb02-right.webp",
+        "width": 317,
+        "height": 408
+      },
+      "back": {
+        "src": "/assets/workbench/sb02-back.webp",
+        "width": 491,
+        "height": 406
+      },
+      "left": {
+        "src": "/assets/workbench/sb02-left.webp",
+        "width": 382,
+        "height": 409
+      },
+      "top": {
+        "src": "/assets/workbench/sb02-top.webp",
+        "width": 614,
+        "height": 317
+      },
+      "3d": {
+        "src": "/assets/workbench/sb02-3d.webp",
+        "width": 694,
+        "height": 458
+      }
+    },
+    "parts": {
+      "src": "/assets/workbench/sb02-parts.webp",
+      "width": 1400,
+      "height": 948
+    }
+  },
+  "SB03": {
+    "views": {
+      "front": {
+        "src": "/assets/workbench/sb03-front.webp",
+        "width": 366,
+        "height": 515
+      },
+      "right": {
+        "src": "/assets/workbench/sb03-right.webp",
+        "width": 254,
+        "height": 515
+      },
+      "back": {
+        "src": "/assets/workbench/sb03-back.webp",
+        "width": 320,
+        "height": 515
+      },
+      "left": {
+        "src": "/assets/workbench/sb03-left.webp",
+        "width": 294,
+        "height": 515
+      },
+      "top": {
+        "src": "/assets/workbench/sb03-top.webp",
+        "width": 317,
+        "height": 292
+      },
+      "3d": {
+        "src": "/assets/workbench/sb03-3d.webp",
+        "width": 372,
+        "height": 486
+      }
+    }
+  },
+  "SB04": {
+    "views": {
+      "front": {
+        "src": "/assets/workbench/sb04-front.webp",
+        "width": 401,
+        "height": 449
+      },
+      "right": {
+        "src": "/assets/workbench/sb04-right.webp",
+        "width": 256,
+        "height": 454
+      },
+      "back": {
+        "src": "/assets/workbench/sb04-back.webp",
+        "width": 413,
+        "height": 448
+      },
+      "left": {
+        "src": "/assets/workbench/sb04-left.webp",
+        "width": 252,
+        "height": 454
+      },
+      "top": {
+        "src": "/assets/workbench/sb04-top.webp",
+        "width": 411,
+        "height": 269
+      },
+      "3d": {
+        "src": "/assets/workbench/sb04-3d.webp",
+        "width": 413,
+        "height": 442
+      }
+    },
+    "parts": {
+      "src": "/assets/workbench/sb04-parts.webp",
+      "width": 1400,
+      "height": 979
+    }
+  },
+  "SB05": {
+    "views": {
+      "front": {
+        "src": "/assets/workbench/sb05-front.webp",
+        "width": 499,
+        "height": 405
+      },
+      "right": {
+        "src": "/assets/workbench/sb05-right.webp",
+        "width": 346,
+        "height": 406
+      },
+      "back": {
+        "src": "/assets/workbench/sb05-back.webp",
+        "width": 425,
+        "height": 403
+      },
+      "left": {
+        "src": "/assets/workbench/sb05-left.webp",
+        "width": 363,
+        "height": 406
+      },
+      "top": {
+        "src": "/assets/workbench/sb05-top.webp",
+        "width": 442,
+        "height": 418
+      },
+      "3d": {
+        "src": "/assets/workbench/sb05-3d.webp",
+        "width": 539,
+        "height": 480
+      }
+    },
+    "parts": {
+      "src": "/assets/workbench/sb05-parts.webp",
+      "width": 1400,
+      "height": 700
+    }
+  },
+  "SB06": {
+    "views": {
+      "front": {
+        "src": "/assets/workbench/sb06-front.webp",
+        "width": 537,
+        "height": 439
+      },
+      "right": {
+        "src": "/assets/workbench/sb06-right.webp",
+        "width": 346,
+        "height": 427
+      },
+      "back": {
+        "src": "/assets/workbench/sb06-back.webp",
+        "width": 502,
+        "height": 428
+      },
+      "left": {
+        "src": "/assets/workbench/sb06-left.webp",
+        "width": 370,
+        "height": 427
+      },
+      "top": {
+        "src": "/assets/workbench/sb06-top.webp",
+        "width": 553,
+        "height": 418
+      },
+      "3d": {
+        "src": "/assets/workbench/sb06-3d.webp",
+        "width": 578,
+        "height": 461
+      }
+    },
+    "parts": {
+      "src": "/assets/workbench/sb06-parts.webp",
+      "width": 1400,
+      "height": 706
+    }
+  },
+  "SB07": {
+    "views": {
+      "front": {
+        "src": "/assets/workbench/sb07-front.webp",
+        "width": 540,
+        "height": 442
+      },
+      "right": {
+        "src": "/assets/workbench/sb07-right.webp",
+        "width": 280,
+        "height": 442
+      },
+      "back": {
+        "src": "/assets/workbench/sb07-back.webp",
+        "width": 530,
+        "height": 442
+      },
+      "left": {
+        "src": "/assets/workbench/sb07-left.webp",
+        "width": 318,
+        "height": 442
+      },
+      "top": {
+        "src": "/assets/workbench/sb07-top.webp",
+        "width": 543,
+        "height": 306
+      },
+      "3d": {
+        "src": "/assets/workbench/sb07-3d.webp",
+        "width": 519,
+        "height": 432
+      }
+    },
+    "parts": {
+      "src": "/assets/workbench/sb07-parts.webp",
+      "width": 1400,
+      "height": 700
+    }
+  },
+  "SB08": {
+    "views": {
+      "front": {
+        "src": "/assets/workbench/sb08-front.webp",
+        "width": 650,
+        "height": 383
+      },
+      "right": {
+        "src": "/assets/workbench/sb08-right.webp",
+        "width": 215,
+        "height": 387
+      },
+      "back": {
+        "src": "/assets/workbench/sb08-back.webp",
+        "width": 631,
+        "height": 381
+      },
+      "left": {
+        "src": "/assets/workbench/sb08-left.webp",
+        "width": 217,
+        "height": 387
+      },
+      "top": {
+        "src": "/assets/workbench/sb08-top.webp",
+        "width": 605,
+        "height": 332
+      },
+      "3d": {
+        "src": "/assets/workbench/sb08-3d.webp",
+        "width": 669,
+        "height": 435
+      }
+    },
+    "parts": {
+      "src": "/assets/workbench/sb08-parts.webp",
+      "width": 1400,
+      "height": 692
+    }
+  },
+  "SB09": {
+    "views": {
+      "front": {
+        "src": "/assets/workbench/sb09-front.webp",
+        "width": 504,
+        "height": 484
+      },
+      "right": {
+        "src": "/assets/workbench/sb09-right.webp",
+        "width": 235,
+        "height": 483
+      },
+      "back": {
+        "src": "/assets/workbench/sb09-back.webp",
+        "width": 485,
+        "height": 482
+      },
+      "left": {
+        "src": "/assets/workbench/sb09-left.webp",
+        "width": 298,
+        "height": 482
+      },
+      "top": {
+        "src": "/assets/workbench/sb09-top.webp",
+        "width": 555,
+        "height": 474
+      },
+      "3d": {
+        "src": "/assets/workbench/sb09-3d.webp",
+        "width": 605,
+        "height": 506
+      }
+    },
+    "parts": {
+      "src": "/assets/workbench/sb09-parts.webp",
+      "width": 1400,
+      "height": 973
+    }
+  },
+  "SB10": {
+    "views": {
+      "front": {
+        "src": "/assets/workbench/sb10-front.webp",
+        "width": 376,
+        "height": 485
+      },
+      "right": {
+        "src": "/assets/workbench/sb10-right.webp",
+        "width": 278,
+        "height": 485
+      },
+      "back": {
+        "src": "/assets/workbench/sb10-back.webp",
+        "width": 353,
+        "height": 483
+      },
+      "left": {
+        "src": "/assets/workbench/sb10-left.webp",
+        "width": 271,
+        "height": 484
+      },
+      "top": {
+        "src": "/assets/workbench/sb10-top.webp",
+        "width": 411,
+        "height": 467
+      },
+      "3d": {
+        "src": "/assets/workbench/sb10-3d.webp",
+        "width": 483,
+        "height": 513
+      }
+    },
+    "parts": {
+      "src": "/assets/workbench/sb10-parts.webp",
+      "width": 1400,
+      "height": 940
+    }
+  },
+  "SB11": {
+    "views": {
+      "front": {
+        "src": "/assets/workbench/sb11-front.webp",
+        "width": 390,
+        "height": 441
+      },
+      "right": {
+        "src": "/assets/workbench/sb11-right.webp",
+        "width": 334,
+        "height": 441
+      },
+      "back": {
+        "src": "/assets/workbench/sb11-back.webp",
+        "width": 419,
+        "height": 441
+      },
+      "left": {
+        "src": "/assets/workbench/sb11-left.webp",
+        "width": 332,
+        "height": 441
+      },
+      "top": {
+        "src": "/assets/workbench/sb11-top.webp",
+        "width": 427,
+        "height": 430
+      },
+      "3d": {
+        "src": "/assets/workbench/sb11-3d.webp",
+        "width": 521,
+        "height": 499
+      }
+    },
+    "parts": {
+      "src": "/assets/workbench/sb11-parts.webp",
+      "width": 1400,
+      "height": 938
+    }
+  },
+  "SM01": {
+    "views": {
+      "front": {
+        "src": "/assets/workbench/sm01-front.webp",
+        "width": 522,
+        "height": 479
+      },
+      "right": {
+        "src": "/assets/workbench/sm01-right.webp",
+        "width": 236,
+        "height": 464
+      },
+      "back": {
+        "src": "/assets/workbench/sm01-back.webp",
+        "width": 493,
+        "height": 475
+      },
+      "left": {
+        "src": "/assets/workbench/sm01-left.webp",
+        "width": 273,
+        "height": 463
+      },
+      "top": {
+        "src": "/assets/workbench/sm01-top.webp",
+        "width": 585,
+        "height": 392
+      },
+      "3d": {
+        "src": "/assets/workbench/sm01-3d.webp",
+        "width": 563,
+        "height": 520
+      }
+    },
+    "parts": {
+      "src": "/assets/workbench/sm01-parts.webp",
+      "width": 1400,
+      "height": 927
+    }
   }
 }

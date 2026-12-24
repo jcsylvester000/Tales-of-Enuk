@@ -22,7 +22,7 @@ export type RingId = "frostfell" | "heartlands" | "meridian";
 export interface Place {
   id: string;
   name: string;
-  kind: "Town" | "Outpost" | "Fortress" | "Dungeon";
+  kind: "Town" | "Outpost" | "Fortress" | "Dungeon" | "Wilds";
   p: [number, number]; // pixel position on the world map
   hook: string;
   crest?: string; // asset id
@@ -91,11 +91,19 @@ export const RINGS: Ring[] = [
         hook: "A walled trading post on the tundra. Haldor works the forge; Marta keeps the stove lit.",
       },
       {
+        id: "northern-wilds",
+        name: "Northern Wilds",
+        kind: "Wilds",
+        p: [579, 121],
+        crest: "northern-wilds-crest",
+        hook: "Deep pine country between the Post and the Fissure. The elk used to come here.",
+      },
+      {
         id: "glacial-fissure",
         name: "Glacial Fissure",
         kind: "Dungeon",
         p: [428, 134],
-        photo: "wp03-glacial-fissure",
+        crest: "fissure-crest",
         hook: "A crack in the ice west of the Post, deep enough to swallow a road. Pack draughts.",
       },
       {

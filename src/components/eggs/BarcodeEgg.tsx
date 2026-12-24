@@ -38,8 +38,8 @@ export function BarcodeEgg({ children, className }: { children: ReactNode; class
             <dd>A game by Sly · Slyderverse</dd>
             <dt>Story, world and art direction</dt>
             <dd>Sly</dd>
-            <dt>Slyderverse Monthly #01</dt>
-            <dd>Written and built for the game&apos;s premiere</dd>
+            <dt>Slyderverse Monthly #02</dt>
+            <dd>The Christmas Edition, written and built with cold hands</dd>
             <dt>Special thanks</dt>
             <dd>Everyone who reads the small print on a barcode</dd>
           </dl>

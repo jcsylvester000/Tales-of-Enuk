@@ -26,8 +26,8 @@ test("the gate asks before any sound", async ({ page }) => {
 test("cover lines and the contents strip link to their sections", async ({ page }) => {
   await skipGate(page);
   await page.goto("/");
-  await page.getByRole("link", { name: /Map of the Rings/ }).click();
-  await expect(page).toHaveURL(/\/world$/);
+  await page.getByRole("link", { name: /Free Christmas poster/ }).click();
+  await expect(page).toHaveURL(/\/gallery$/);
   await page.goto("/");
   const contents = page.getByRole("region", { name: "In this issue" });
   await contents.getByRole("link", { name: /Meet the Seven/ }).click();

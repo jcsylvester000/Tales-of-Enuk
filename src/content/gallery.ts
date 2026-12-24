@@ -14,6 +14,26 @@ export interface GalleryItem {
 
 export const GALLERY: GalleryItem[] = [
   {
+    id: "xmas-cover",
+    kind: "Wallpaper",
+    alt: "Merry Christmas from Enuk: the seven heroes in scarves, Santa hats and holly under a lit tree in a snowy village.",
+  },
+  {
+    id: "anime-all-seven",
+    kind: "Wallpaper",
+    alt: "Anime art: all seven heroes charge towards us through a splash of water in front of a huge orange sun.",
+  },
+  {
+    id: "anime-great-moon",
+    kind: "Wallpaper",
+    alt: "Anime art: a giant full moon over snowy mountains, with a ruined tower and thin clouds.",
+  },
+  {
+    id: "anime-burning-desert",
+    kind: "Wallpaper",
+    alt: "Anime art: a blood-red sunset over dunes, with giant broken gears half buried on the horizon.",
+  },
+  {
     id: "wp02-frostfell-first-snow",
     kind: "Wallpaper",
     alt: "Malakor walks out of Frostfell Post under the aurora as the first snow falls on the village.",

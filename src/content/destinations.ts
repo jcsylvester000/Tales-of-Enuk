@@ -16,6 +16,13 @@ export interface Shot {
   alt: string;
 }
 
+/** A capture from the game in development. */
+export interface GameShot {
+  id: string;
+  caption: string;
+  alt: string;
+}
+
 export interface Destination {
   place: string; // Place id in regions.ts
   ring: RingId;
@@ -29,6 +36,8 @@ export interface Destination {
   danger: 1 | 2 | 3 | 4 | 5;
   pack: string;
   shots: Shot[];
+  /** Batch 20: captures from the game as it runs today. */
+  game?: GameShot[];
   /** Batch 13: a link to more about this place elsewhere in the issue. */
   more?: { href: string; label: string };
 }
@@ -55,6 +64,28 @@ export const DESTINATIONS: Destination[] = [
     danger: 1,
     pack: "A thick cloak. Everything else you can buy in the square.",
     more: { href: "/gallery/workbench", label: "Turn the town's buildings round on the Workbench" },
+    game: [
+      {
+        id: "game-post-gate",
+        caption: "Through the gate. The buildings are solid now, so the camera can swing all the way round the town.",
+        alt: "Frostfell Post in the game: a curved log palisade, two gate towers with violet banners and snowy houses behind.",
+      },
+      {
+        id: "game-post-square",
+        caption: "The square, with the statue right in the middle where it belongs.",
+        alt: "Two heroes stand before a tall stone statue on a snowy cobbled square with townsfolk around them.",
+      },
+      {
+        id: "game-post-night",
+        caption: "Lamps lit, gate shut, lights in the sky.",
+        alt: "Frostfell's gate from inside at night, with green lights in a dark blue sky.",
+      },
+      {
+        id: "game-map-night",
+        caption: "The bridge south of town, on the world map after dark.",
+        alt: "The world map at night: a stone bridge over a frozen river, leading to a glowing walled town.",
+      },
+    ],
     shots: [
       {
         id: "lv-towns-21",
@@ -74,6 +105,41 @@ export const DESTINATIONS: Destination[] = [
     ],
   },
   {
+    place: "northern-wilds",
+    ring: "frostfell",
+    postcard: "game-wilds-cave",
+    postcardAlt:
+      "The Northern Wilds in the game: a hero stands in a snowy clearing before a cave mouth hung with blue icicles, ringed by pines.",
+    night: {
+      id: "game-wilds-camp",
+      alt: "The hunting camp at night: a small fire and tents on a snowy shelf among dark blue pines.",
+    },
+    welcome:
+      "Pine forest, deep snow and one road north. There's a warm camp near the start, a scouts' lookout further up, and a ring of blank standing stones on the ridge that nobody will explain. Bring a friend, and count your friends now and then.",
+    expect: [
+      "A hunting camp with the fire still lit",
+      "Glowing waystones that point the way",
+      "Three treasure chests, one of them in a broken wagon",
+      "Frost-Bite Crawlers, which do not mind the cold",
+    ],
+    danger: 2,
+    pack: "Snowshoes, a lantern, and something to leave a trail with.",
+    more: { href: "/gallery/workbench", label: "See the camp and the waystones on the Workbench" },
+    game: [
+      {
+        id: "game-wilds-road",
+        caption: "The road north. The elk go round.",
+        alt: "A hero on a wide snowy trail between a hunting camp and a broken wagon, with pines on both sides.",
+      },
+      {
+        id: "game-wilds-ring",
+        caption: "The ring on the ridge. Every stone is perfectly smooth.",
+        alt: "A hero stands in a glowing circle in the snow, ringed by tall blank stones, before a wall of blue ice.",
+      },
+    ],
+    shots: [],
+  },
+  {
     place: "glacial-fissure",
     ring: "frostfell",
     postcard: "lv-dungeons-01",
@@ -90,6 +156,28 @@ export const DESTINATIONS: Destination[] = [
     danger: 3,
     pack: "Something warm to drink, and a healthy fear of icicles.",
     more: { href: "/gallery/workbench", label: "See the Fissure being built on the Workbench" },
+    game: [
+      {
+        id: "game-fissure-mouth",
+        caption: "The way in. Your breath freezes about here.",
+        alt: "A small hero stands in a blue ice hall with a round cave mouth glowing behind.",
+      },
+      {
+        id: "game-fissure-altar",
+        caption: "Echo Hollow, and the altar at the top of its steps.",
+        alt: "A hero looks up at a glowing altar on wide steps, ringed by pillars and blue crystals.",
+      },
+      {
+        id: "game-fissure-stairs",
+        caption: "Three levels, joined by stairs. Down is the easy direction.",
+        alt: "A long blue staircase runs down between dark ice walls to a frozen lake.",
+      },
+      {
+        id: "game-fissure-cavern",
+        caption: "The deepest cavern. We told you to look up.",
+        alt: "On a frozen lake, a huge antlered beast hangs still inside a bubble of light while a hero faces it.",
+      },
+    ],
     shots: [
       {
         id: "lv-dungeons-02",
@@ -129,6 +217,28 @@ export const DESTINATIONS: Destination[] = [
     ],
     danger: 2,
     pack: "Thin gloves for the hot railings.",
+    game: [
+      {
+        id: "game-solitude",
+        caption: "Down the walkway and into town. Lava on the right; do stay on the walkway.",
+        alt: "Solitude Outpost in the game: brass pipe houses and rails around a long iron walkway in a dark cavern.",
+      },
+      {
+        id: "game-solitude-lift",
+        caption: "The lift tower. It's the only way up, so be nice to the people who run it.",
+        alt: "A tall brass lift tower between a striped market stall and stone houses.",
+      },
+      {
+        id: "game-solitude-kessel",
+        caption: "Brunhild Kessel sells the best edge under the tundra, and she'll tell you so.",
+        alt: "A red-haired smith holding a glowing blade speaks in a dialogue box, in front of her pipe-shaped forge.",
+      },
+      {
+        id: "game-solitude-night",
+        caption: "Night in the deep: the lamps carry the town.",
+        alt: "Solitude at night, lit only by orange windows, lamps and a teal crystal glow.",
+      },
+    ],
     shots: [
       {
         id: "lv-dungeons-04",

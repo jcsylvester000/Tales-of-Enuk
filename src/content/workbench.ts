@@ -34,7 +34,7 @@ export interface Piece {
 }
 
 export interface Shelf {
-  id: "town" | "walls" | "wilds" | "fissure" | "map";
+  id: "town" | "solitude" | "walls" | "wilds" | "fissure" | "map";
   label: string;
   pieces: Piece[];
 }
@@ -62,6 +62,24 @@ export const SHELVES: Shelf[] = [
       piece("FB08", "Gatehouse", "Two towers and the town gate between them."),
       piece("FB09", "Watchtower", "A ladder, a lantern and a long way down."),
       piece("FB11", "Chrono-Obelisk", "The save point. Touch it and the rings spin."),
+    ],
+  },
+  {
+    id: "solitude",
+    label: "Solitude Outpost",
+    pieces: [
+      piece("SB01", "Kessel's Pipe-Forge", "A smithy inside a giant pipe. The fire never goes out."),
+      piece("SB02", "Boilerhouse bunks", "Somebody turned a boiler on its side and moved in."),
+      piece("SB03", "Steam condenser", "Makes drinking water out of steam. Mind the tap."),
+      piece("SB04", "Lift tower and cage", "The way in and out of town. Hold the rail."),
+      piece("SB05", "Pipe house", "A round house for a round pipe. Washing line included."),
+      piece("SB06", "Pipe house with a balcony", "The deluxe model, with a window you can see the lava from."),
+      piece("SB07", "Market scaffold", "Two floors of shopping. The ladder is part of the fun."),
+      piece("SB08", "Market stalls", "Three awnings, one long bargain."),
+      piece("SB09", "Talen temple", "Carved into the cavern wall, lit from inside."),
+      piece("SB10", "Stilt house", "Up on the top tier, away from the heat."),
+      piece("SB11", "Timber market house", "Slate roof, striped awning, fresh fruit somehow."),
+      piece("SM01", "Guard post at the lift", "Sandbags, spears and a gong. Say hello before you walk past."),
     ],
   },
   {

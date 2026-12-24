@@ -2,92 +2,60 @@ import Image from "next/image";
 import { asset } from "@/lib/assets";
 import { Masthead } from "@/components/magazine/Masthead";
 import { CoverLine } from "@/components/magazine/CoverLine";
-import { Starburst } from "@/components/magazine/Starburst";
 import { Marquee } from "@/components/magazine/Marquee";
 import { Particles } from "@/components/fx/Particles";
 import { Button } from "@/components/ui/Button";
-import { COVER_LINES_LEFT, COVER_LINES_RIGHT, COVER_NEWS } from "@/content/cover";
+import { COVER_LINES, COVER_NEWS } from "@/content/cover";
 import { IssueBox } from "./IssueBox";
 import styles from "./Cover.module.css";
 
 /**
- * G-03 / G-04 / G-05 The magazine cover. One orchestrated load sequence: the key art fades up,
- * the masthead letters drop in, the logo flares, cover lines flip in from the edges, and the
- * starbursts pop last. The whole sequence waits while the title gate is up.
+ * The magazine cover. Batch 20, Issue #02: the Christmas picture is the cover. It carries its own logo, greeting and
+ * all seven faces, so nothing is printed over them: the masthead sits above it, the buttons on the snow at its foot
+ * and the cover lines on a gift-wrap band below. The load sequence still waits for the title gate and the film.
  */
 export function Cover() {
-  const art = asset("wp06-neo-luxor-at-dusk");
-  const logo = asset("logo");
+  const art = asset("xmas-cover");
   return (
-    <section className={`${styles.cover} tex-scanlines`} aria-label="Cover: Slyderverse Monthly, Issue #01">
-      <Image
-        src={art.src}
-        alt="Cover art: the seven heroes stand together on a neon-lit plaza in Neo-Luxor at sunset."
-        fill
-        priority
-        quality={60}
-        sizes="100vw"
-        className={styles.art}
-      />
-      <div className={styles.shade} aria-hidden />
-      <div className={styles.sparkles} aria-hidden>
-        <Particles kind="sparkles" density={0.35} seed={5} />
-      </div>
-
-      <div className={styles.grid}>
-        <div className={styles.mast}>
-          <Masthead />
-        </div>
-        <div className={styles.issue}>
+    <section className={styles.cover} aria-label="Cover: Slyderverse Monthly, Issue #02, Christmas Edition">
+      <div className={styles.front}>
+        <div className={styles.top}>
+          <div className={styles.mast}>
+            <Masthead />
+          </div>
           <IssueBox />
         </div>
-
-        <div className={styles.left}>
-          {COVER_LINES_LEFT.map((l, i) => (
-            <CoverLine key={l.href} {...l} from="left" delay={1500 + i * 160} />
-          ))}
-        </div>
-
-        <div className={styles.logoWrap}>
-          <div className={styles.scrim} aria-hidden />
+        <div className={styles.picture}>
           <Image
-            src={logo.src}
-            alt="ENUK – Tales of Luna"
-            width={logo.width}
-            height={logo.height}
+            src={art.src}
+            alt="ENUK – Tales of Luna. Merry Christmas, from all of us to all of you: the seven heroes in scarves, Santa hats and holly, with presents and a lit tree in a snowy village at night."
+            fill
             priority
-            sizes="(max-width: 760px) 86vw, 640px" // QA-03: matches the title gate logo
-            className={styles.logo}
+            quality={75}
+            sizes="100vw"
+            className={styles.art}
           />
-          <p className={styles.tagline}>A world of golden light, and the shadow that pays for it.</p>
+          <div className={styles.snow} aria-hidden>
+            <Particles kind="snow" density={0.6} seed={25} />
+          </div>
           <div className={styles.ctas}>
             <Button href="/subscribe" transitionTypes={["page-forward"]}>
               Wishlist
             </Button>
-            {/* Batch 18: was "Watch the trailer", which led to a trailer that is not out yet */}
             <Button href="/arcade" variant="pixel" transitionTypes={["page-forward"]}>
               Play free games
             </Button>
           </div>
         </div>
-
-        <div className={styles.right}>
-          {COVER_LINES_RIGHT.map((l, i) => (
-            <CoverLine key={l.href} {...l} from="right" delay={1580 + i * 160} />
-          ))}
-        </div>
-
-        <div className={styles.burstA}>
-          <Starburst href="/heroes" size={176} tilt={10}>
-            Exclusive first look!
-          </Starburst>
-        </div>
-        <div className={styles.burstB}>
-          <Starburst tone="ember" size={128} tilt={-12}>
-            HD-2D RPG
-          </Starburst>
-        </div>
       </div>
+
+      <ul className={styles.lines}>
+        {COVER_LINES.map((l, i) => (
+          <li key={l.href}>
+            <CoverLine {...l} delay={1200 + i * 120} />
+          </li>
+        ))}
+      </ul>
 
       <div className={styles.news}>
         <Marquee label="Hot news" items={COVER_NEWS} />

@@ -1,4 +1,4 @@
-import { skipGate, test, expect, noIntro } from "./helpers";
+import { skipGate, test, expect } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
   await skipGate(page);
@@ -57,33 +57,6 @@ test("hidden pages are not indexed and not linked from the menus", async ({ page
   const links = page.locator('a[href="/editors-desk"], a[href="/fan/frostfell-shrine"]');
   expect(await links.count()).toBe(1);
   expect(await links.evaluate((a) => !!a.closest("dialog"))).toBe(true);
-});
-
-test("attract mode never runs under reduced motion", async ({ browser }) => {
-  const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
-  await noIntro(ctx);
-  await ctx.addInitScript(() => localStorage.setItem("enuk.settings.v1", JSON.stringify({ seenGate: true })));
-  const page = await ctx.newPage();
-  await page.clock.install();
-  await page.goto("/", { waitUntil: "networkidle" });
-  await page.clock.runFor(35_000);
-  await expect(page.getByTestId("attract")).toHaveCount(0);
-  await ctx.close();
-});
-
-test("attract mode starts after 30 s idle on the cover and any input stops it", async ({ browser, isMobile }) => {
-  test.skip(isMobile, "desktop-only feature; covered by the desktop project");
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  await noIntro(ctx);
-  await ctx.addInitScript(() => localStorage.setItem("enuk.settings.v1", JSON.stringify({ seenGate: true })));
-  const page = await ctx.newPage();
-  await page.clock.install();
-  await page.goto("/", { waitUntil: "networkidle" }); // let the page hydrate before time jumps
-  await page.clock.runFor(31_000);
-  await expect(page.getByTestId("attract")).toBeVisible();
-  await page.keyboard.press("Shift");
-  await expect(page.getByTestId("attract")).toHaveCount(0);
-  await ctx.close();
 });
 
 test("sound: Memory Card has an Ambience switch, and nothing plays while Sound is off", async ({ page }) => {

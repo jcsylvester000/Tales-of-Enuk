@@ -6,6 +6,27 @@ Dispatches from the ENUK – Tales of Luna studio, one per push. Newest first.
 
 ---
 
+## 25 December 2026 — Merry Christmas from Enuk
+
+**Issue #02 is here: the Christmas Edition.** The whole party has put on scarves and Santa hats for the cover, and there are lights along the menu.
+
+**Game development.** The game has a new anime opening: seventeen seconds, all seven heroes, their names in Enukar letters. The first part of the story has been built, from the prologue onwards. And Frostfell has been rebuilt: Frostfell Post, Solitude Outpost, the Northern Wilds and the Glacial Fissure are now solid places you can walk all the way round.
+
+**New on the site**
+
+- **The anime opening.** Leave the cover alone for ten seconds and it plays. It's also on the From the Game page (page 51).
+- **The First Heroes** (page 13). Rhogar, Sirocca, Maren and Thessaly: who they were, and the Legend, told by lantern light.
+- **Six new songs** from the game's soundtrack, eight in all.
+- **The Northern Wilds** joins the map, with its own travel page. The other Frostfell places have new pictures straight from the game.
+- **Solitude on the Workbench:** twelve buildings to spin, eleven to take apart.
+- **Anime art** on every hero's page, and four new pictures in the Gallery, including the Christmas cover. All free to download.
+
+**Coming up.** More of the prologue.
+
+_Most of the art here is concept art and work in progress, and will look different in the finished game. Merry Christmas, from all of us to all of you!_
+
+---
+
 ## 23 December 2026 — An issue worth coming back to
 
 **On the site.** We have rearranged the magazine and given you reasons to open it again tomorrow.

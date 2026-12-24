@@ -15,6 +15,7 @@ export type StampId =
   | "daily"
   | "hero"
   | "reader"
+  | "legend"
   | "secret";
 
 export const STAMPS: { id: StampId; name: string; how: string; href?: string }[] = [
@@ -37,6 +38,7 @@ export const STAMPS: { id: StampId; name: string; how: string; href?: string }[]
     how: "Find out which hero you are.",
     href: "/heroes/which-hero-are-you",
   },
+  { id: "legend", name: "By Lantern Light", how: "Hear the Legend to its end.", href: "/heroes/first-heroes" },
   { id: "reader", name: "Cover to Cover", how: "Open every page of this issue.", href: "/#contents" },
   { id: "secret", name: "Old Code, Old Friend", how: "A secret. Players of a certain age know it by heart." },
 ];

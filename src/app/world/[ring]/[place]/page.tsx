@@ -64,6 +64,7 @@ export default async function DestinationPage({ params }: PageProps<"/world/[rin
 
         <Postcard
           name={place.name}
+          captured={d.postcard.startsWith("game-")}
           stamp={`Ring ${ring.numeral} · ${place.kind}`}
           postmark={`Chapter ${ring.chapter}`}
           day={{ ...day, alt: d.postcardAlt }}
@@ -134,6 +135,35 @@ export default async function DestinationPage({ params }: PageProps<"/world/[rin
                 );
               })}
             </ul>
+          </section>
+        )}
+
+        {d.game && (
+          <section className={styles.sights} aria-labelledby="game-h">
+            <h3 id="game-h" className={styles.h3}>
+              {place.name} in the game, right now
+            </h3>
+            <ul className={`${styles.shots} ${styles.two}`} data-testid="game-shots">
+              {d.game.map((s, n) => {
+                const a = asset(s.id);
+                return (
+                  <li key={s.id} style={{ "--tilt": `${n % 2 ? -0.6 : 0.6}deg` } as CSSProperties}>
+                    <figure className={styles.shot}>
+                      <span className={styles.tag}>From the game</span>
+                      <Image
+                        src={a.src}
+                        alt={s.alt}
+                        width={a.width}
+                        height={a.height}
+                        sizes="(max-width: 700px) 92vw, (max-width: 1200px) 46vw, 560px"
+                      />
+                      <figcaption>{s.caption}</figcaption>
+                    </figure>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className={styles.wip}>Work in progress: the finished game will look different.</p>
           </section>
         )}
 

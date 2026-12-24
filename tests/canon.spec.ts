@@ -41,8 +41,8 @@ test("only heroes with field sheets have the playground", async ({ page }) => {
 
 test("game footage and soundtrack are served and load on demand", async ({ page, request }) => {
   await page.goto("/media/footage");
-  await expect(page.locator("main video")).toHaveCount(3);
-  await expect(page.locator("audio")).toHaveCount(2);
+  await expect(page.locator("main video")).toHaveCount(4);
+  await expect(page.locator("audio")).toHaveCount(8);
   for (const m of await page.locator("main video, main audio").all()) {
     await expect(m).toHaveAttribute("preload", "none");
   }
@@ -104,7 +104,7 @@ test("the From the Game page lists the intro and can replay it full screen", asy
   await page.goto("/media/footage");
   await expect(page.getByRole("heading", { name: "Intro videos" })).toBeVisible();
   await expect(page.getByTestId("clip-intro-20").locator("video")).toHaveAttribute("preload", "none");
-  await page.getByTestId("intro-replay").click();
+  await page.getByTestId("replay-intro").click();
   await expect(page.getByTestId("intro")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("intro")).toBeHidden();

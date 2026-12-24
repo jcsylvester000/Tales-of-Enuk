@@ -4,7 +4,7 @@ import { Cover } from "@/components/cover/Cover";
 import { Daily } from "@/components/daily/Daily";
 import { ContentsStrip } from "@/components/cover/ContentsStrip";
 import { FalloutCard } from "@/components/cover/FalloutCard";
-import { AttractMode } from "@/components/cover/AttractMode";
+import { IdleFilm } from "@/components/cover/IdleFilm";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site-url";
 
@@ -46,7 +46,7 @@ export default function Home() {
         </main>
       </PageTurn>
       <FalloutCard />
-      <AttractMode />
+      <IdleFilm />
     </>
   );
 }

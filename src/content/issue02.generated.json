@@ -1,0 +1,354 @@
+{
+  "xmas-cover": {
+    "id": "xmas-cover",
+    "src": "/assets/issue02/xmas-cover.webp",
+    "width": 1672,
+    "height": 941,
+    "title": "Merry Christmas from Enuk",
+    "download": "/assets/issue02/xmas-cover-download.jpg"
+  },
+  "anime-all-seven": {
+    "id": "anime-all-seven",
+    "src": "/assets/issue02/anime-all-seven.webp",
+    "width": 1672,
+    "height": 941,
+    "title": "All Seven, Running",
+    "download": "/assets/issue02/anime-all-seven-download.jpg"
+  },
+  "anime-great-moon": {
+    "id": "anime-great-moon",
+    "src": "/assets/issue02/anime-great-moon.webp",
+    "width": 1672,
+    "height": 941,
+    "title": "The Great Moon",
+    "download": "/assets/issue02/anime-great-moon-download.jpg"
+  },
+  "anime-burning-desert": {
+    "id": "anime-burning-desert",
+    "src": "/assets/issue02/anime-burning-desert.webp",
+    "width": 1672,
+    "height": 941,
+    "title": "The Burning Desert",
+    "download": "/assets/issue02/anime-burning-desert-download.jpg"
+  },
+  "anime-malakor-1": {
+    "id": "anime-malakor-1",
+    "src": "/assets/issue02/anime-malakor-1.webp",
+    "width": 665,
+    "height": 720
+  },
+  "anime-malakor-2": {
+    "id": "anime-malakor-2",
+    "src": "/assets/issue02/anime-malakor-2.webp",
+    "width": 607,
+    "height": 720
+  },
+  "anime-lyra-1": {
+    "id": "anime-lyra-1",
+    "src": "/assets/issue02/anime-lyra-1.webp",
+    "width": 523,
+    "height": 720
+  },
+  "anime-lyra-2": {
+    "id": "anime-lyra-2",
+    "src": "/assets/issue02/anime-lyra-2.webp",
+    "width": 791,
+    "height": 720
+  },
+  "anime-syd-1": {
+    "id": "anime-syd-1",
+    "src": "/assets/issue02/anime-syd-1.webp",
+    "width": 708,
+    "height": 720
+  },
+  "anime-syd-2": {
+    "id": "anime-syd-2",
+    "src": "/assets/issue02/anime-syd-2.webp",
+    "width": 628,
+    "height": 720
+  },
+  "anime-vesper-1": {
+    "id": "anime-vesper-1",
+    "src": "/assets/issue02/anime-vesper-1.webp",
+    "width": 532,
+    "height": 720
+  },
+  "anime-vesper-2": {
+    "id": "anime-vesper-2",
+    "src": "/assets/issue02/anime-vesper-2.webp",
+    "width": 785,
+    "height": 720
+  },
+  "anime-cera-1": {
+    "id": "anime-cera-1",
+    "src": "/assets/issue02/anime-cera-1.webp",
+    "width": 600,
+    "height": 720
+  },
+  "anime-cera-2": {
+    "id": "anime-cera-2",
+    "src": "/assets/issue02/anime-cera-2.webp",
+    "width": 654,
+    "height": 720
+  },
+  "anime-kaelen-1": {
+    "id": "anime-kaelen-1",
+    "src": "/assets/issue02/anime-kaelen-1.webp",
+    "width": 786,
+    "height": 720
+  },
+  "anime-kaelen-2": {
+    "id": "anime-kaelen-2",
+    "src": "/assets/issue02/anime-kaelen-2.webp",
+    "width": 644,
+    "height": 720
+  },
+  "anime-bardock-1": {
+    "id": "anime-bardock-1",
+    "src": "/assets/issue02/anime-bardock-1.webp",
+    "width": 755,
+    "height": 720
+  },
+  "anime-bardock-2": {
+    "id": "anime-bardock-2",
+    "src": "/assets/issue02/anime-bardock-2.webp",
+    "width": 746,
+    "height": 720
+  },
+  "game-fissure-mouth": {
+    "id": "game-fissure-mouth",
+    "src": "/assets/issue02/game-fissure-mouth.webp",
+    "width": 960,
+    "height": 478
+  },
+  "game-fissure-altar": {
+    "id": "game-fissure-altar",
+    "src": "/assets/issue02/game-fissure-altar.webp",
+    "width": 960,
+    "height": 478
+  },
+  "game-fissure-cavern": {
+    "id": "game-fissure-cavern",
+    "src": "/assets/issue02/game-fissure-cavern.webp",
+    "width": 960,
+    "height": 478
+  },
+  "game-fissure-stairs": {
+    "id": "game-fissure-stairs",
+    "src": "/assets/issue02/game-fissure-stairs.webp",
+    "width": 960,
+    "height": 500
+  },
+  "game-wilds-road": {
+    "id": "game-wilds-road",
+    "src": "/assets/issue02/game-wilds-road.webp",
+    "width": 960,
+    "height": 500
+  },
+  "game-wilds-ring": {
+    "id": "game-wilds-ring",
+    "src": "/assets/issue02/game-wilds-ring.webp",
+    "width": 960,
+    "height": 500
+  },
+  "game-wilds-cave": {
+    "id": "game-wilds-cave",
+    "src": "/assets/issue02/game-wilds-cave.webp",
+    "width": 960,
+    "height": 500
+  },
+  "game-wilds-camp": {
+    "id": "game-wilds-camp",
+    "src": "/assets/issue02/game-wilds-camp.webp",
+    "width": 960,
+    "height": 500
+  },
+  "game-post-gate": {
+    "id": "game-post-gate",
+    "src": "/assets/issue02/game-post-gate.webp",
+    "width": 1280,
+    "height": 666
+  },
+  "game-post-side": {
+    "id": "game-post-side",
+    "src": "/assets/issue02/game-post-side.webp",
+    "width": 640,
+    "height": 333
+  },
+  "game-post-night": {
+    "id": "game-post-night",
+    "src": "/assets/issue02/game-post-night.webp",
+    "width": 640,
+    "height": 333
+  },
+  "game-post-square": {
+    "id": "game-post-square",
+    "src": "/assets/issue02/game-post-square.webp",
+    "width": 960,
+    "height": 500
+  },
+  "game-solitude": {
+    "id": "game-solitude",
+    "src": "/assets/issue02/game-solitude.webp",
+    "width": 1280,
+    "height": 666
+  },
+  "game-solitude-lift": {
+    "id": "game-solitude-lift",
+    "src": "/assets/issue02/game-solitude-lift.webp",
+    "width": 640,
+    "height": 333
+  },
+  "game-solitude-night": {
+    "id": "game-solitude-night",
+    "src": "/assets/issue02/game-solitude-night.webp",
+    "width": 640,
+    "height": 333
+  },
+  "game-solitude-kessel": {
+    "id": "game-solitude-kessel",
+    "src": "/assets/issue02/game-solitude-kessel.webp",
+    "width": 960,
+    "height": 540
+  },
+  "game-battle-screen": {
+    "id": "game-battle-screen",
+    "src": "/assets/issue02/game-battle-screen.webp",
+    "width": 960,
+    "height": 540
+  },
+  "game-map-night": {
+    "id": "game-map-night",
+    "src": "/assets/issue02/game-map-night.webp",
+    "width": 1100,
+    "height": 572
+  },
+  "fissure-crest": {
+    "id": "fissure-crest",
+    "src": "/assets/issue02/fissure-crest.webp",
+    "width": 384,
+    "height": 384
+  },
+  "northern-wilds-crest": {
+    "id": "northern-wilds-crest",
+    "src": "/assets/issue02/northern-wilds-crest.webp",
+    "width": 384,
+    "height": 384
+  },
+  "first-rhogar": {
+    "id": "first-rhogar",
+    "src": "/assets/issue02/first-rhogar.webp",
+    "width": 704,
+    "height": 820
+  },
+  "first-rhogar-idle": {
+    "id": "first-rhogar-idle",
+    "src": "/assets/issue02/first-rhogar-idle.webp",
+    "width": 3360,
+    "height": 180,
+    "frames": 24,
+    "frameW": 140,
+    "frameH": 180,
+    "cols": 24,
+    "rows": 1
+  },
+  "first-sirocca": {
+    "id": "first-sirocca",
+    "src": "/assets/issue02/first-sirocca.webp",
+    "width": 700,
+    "height": 820
+  },
+  "first-sirocca-idle": {
+    "id": "first-sirocca-idle",
+    "src": "/assets/issue02/first-sirocca-idle.webp",
+    "width": 3360,
+    "height": 180,
+    "frames": 24,
+    "frameW": 140,
+    "frameH": 180,
+    "cols": 24,
+    "rows": 1
+  },
+  "first-maren": {
+    "id": "first-maren",
+    "src": "/assets/issue02/first-maren.webp",
+    "width": 760,
+    "height": 820
+  },
+  "first-maren-idle": {
+    "id": "first-maren-idle",
+    "src": "/assets/issue02/first-maren-idle.webp",
+    "width": 3360,
+    "height": 180,
+    "frames": 24,
+    "frameW": 140,
+    "frameH": 180,
+    "cols": 24,
+    "rows": 1
+  },
+  "first-thessaly": {
+    "id": "first-thessaly",
+    "src": "/assets/issue02/first-thessaly.webp",
+    "width": 590,
+    "height": 820
+  },
+  "first-thessaly-idle": {
+    "id": "first-thessaly-idle",
+    "src": "/assets/issue02/first-thessaly-idle.webp",
+    "width": 3360,
+    "height": 180,
+    "frames": 24,
+    "frameW": 140,
+    "frameH": 180,
+    "cols": 24,
+    "rows": 1
+  },
+  "legend-1": {
+    "id": "legend-1",
+    "src": "/assets/issue02/legend-1.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "legend-2": {
+    "id": "legend-2",
+    "src": "/assets/issue02/legend-2.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "legend-3": {
+    "id": "legend-3",
+    "src": "/assets/issue02/legend-3.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "legend-4": {
+    "id": "legend-4",
+    "src": "/assets/issue02/legend-4.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "legend-5": {
+    "id": "legend-5",
+    "src": "/assets/issue02/legend-5.webp",
+    "width": 1280,
+    "height": 721
+  },
+  "legend-6": {
+    "id": "legend-6",
+    "src": "/assets/issue02/legend-6.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "first-seal": {
+    "id": "first-seal",
+    "src": "/assets/issue02/first-seal.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "first-summit": {
+    "id": "first-summit",
+    "src": "/assets/issue02/first-summit.webp",
+    "width": 1280,
+    "height": 720
+  }
+}

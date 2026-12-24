@@ -1,11 +1,9 @@
-/* ---------- The cover ---------- */
+/* ---------- The cover (Batch 20: Issue #02, the Christmas Edition) ---------- */
 .cover {
   position: relative;
-  min-height: calc(100dvh - var(--nav-h));
   overflow: hidden;
   isolation: isolate;
-  display: flex;
-  flex-direction: column;
+  background: #14203f;
 }
 /* G-04: the whole load sequence waits while the title gate (or, Batch 16, the intro film) is up */
 :global(:root[data-gate="show"]) .cover,
@@ -19,124 +17,66 @@
   animation-play-state: paused !important;
 }
 
+/* Masthead and picture together fill the first screen; the cover lines wait just below it. */
+.front {
+  display: flex;
+  flex-direction: column;
+  min-height: 480px;
+  height: calc(100dvh - var(--nav-h));
+  max-height: 72vw; /* never taller than the picture and its masthead need */
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 18px var(--space-5) 14px;
+}
+.mast :global(h1) {
+  font-size: clamp(30px, 4.7vw, 74px);
+}
+/* one line across the top of the page */
+.mast :global(h1 > span > span) {
+  display: inline-block;
+}
+.mast :global(h1 > span > span + span) {
+  margin-left: 0.28em;
+}
+.picture {
+  position: relative;
+  flex: 1;
+  min-height: 38vw; /* enough of the picture for every face */
+  border-top: 4px solid var(--gold);
+  border-bottom: 4px solid var(--gold);
+}
 .art {
   object-fit: cover;
-  object-position: 50% 35%;
-  z-index: -3;
+  object-position: 50% 0;
   animation: artIn 900ms var(--ease-out) both;
 }
 @keyframes artIn {
   from {
     opacity: 0;
-    transform: scale(1.06);
   }
 }
-.shade {
+.snow {
   position: absolute;
   inset: 0;
-  z-index: -2;
-  background: linear-gradient(
-    180deg,
-    rgb(18 26 46 / 0.88) 0,
-    rgb(18 26 46 / 0.1) 30%,
-    rgb(18 26 46 / 0.05) 58%,
-    rgb(18 26 46 / 0.92) 100%
-  );
-}
-.sparkles {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-
-.grid {
-  flex: 1;
-  width: 100%;
-  max-width: var(--page-max);
-  margin: 0 auto;
-  padding: var(--space-5) var(--space-6) var(--space-6);
-  display: grid;
-  grid-template-columns: minmax(260px, 1fr) minmax(320px, 1.3fr) minmax(260px, 1fr);
-  grid-template-rows: auto 1fr auto;
-  grid-template-areas:
-    "mast mast issue"
-    "left logo right"
-    "burstB . burstA";
-  column-gap: var(--space-5);
-  position: relative;
-}
-.mast {
-  grid-area: mast;
-}
-.issue {
-  grid-area: issue;
-  justify-self: end;
-  align-self: start;
-}
-.left {
-  grid-area: left;
-  align-self: center;
-}
-.right {
-  grid-area: right;
-  align-self: center;
-}
-.logoWrap {
-  grid-area: logo;
-  position: relative;
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: var(--space-4);
-  text-align: center;
-}
-.scrim {
-  position: absolute;
-  inset: -12% -18%;
-  z-index: -1;
-  background: radial-gradient(
-    closest-side,
-    rgb(10 14 28 / 0.93),
-    rgb(10 14 28 / 0.72) 55%,
-    rgb(10 14 28 / 0.3) 80%,
-    transparent
-  );
-}
-.logo {
-  width: min(520px, 100%);
-  height: auto;
-  animation: logoFlare 1100ms var(--ease-out) 950ms both;
-}
-@keyframes logoFlare {
-  0% {
-    opacity: 0;
-    transform: scale(0.92);
-    filter: drop-shadow(0 0 0 rgb(47 166 184 / 0)) brightness(2.2);
-  }
-  45% {
-    opacity: 1;
-    filter: drop-shadow(0 0 40px rgb(191 246 255 / 0.95)) brightness(1.6);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-    filter: drop-shadow(0 0 22px rgb(47 166 184 / 0.6)) brightness(1);
-  }
-}
-.tagline {
-  font-family: var(--font-lore);
-  font-style: italic;
-  font-size: clamp(18px, 1.6vw, 22px);
-  color: var(--parchment);
-  text-shadow: 0 2px 6px var(--black);
-  animation: fadeUp 700ms var(--ease-out) 1700ms both;
+  pointer-events: none;
 }
 .ctas {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
   justify-content: center;
-  animation: fadeUp 700ms var(--ease-out) 1900ms both;
+  animation: fadeUp 700ms var(--ease-out) 1000ms both;
 }
 @keyframes fadeUp {
   from {
@@ -144,22 +84,19 @@
     transform: translateY(10px);
   }
 }
-.burstA {
-  grid-area: burstA;
-  justify-self: end;
-  margin-top: -60px;
-  animation: burstPop 520ms var(--ease-pop) 2300ms both;
+
+/* Gift wrap: red paper with a gold stripe, one cover line to each fold */
+.lines {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-6);
+  margin: 0;
+  padding: var(--space-6) max(var(--space-5), (100% - var(--page-max)) / 2 + var(--space-5));
+  list-style: none;
+  background: repeating-linear-gradient(115deg, #8e1f24 0 46px, #7d181f 46px 92px, var(--brass) 92px 96px);
 }
-.burstB {
-  grid-area: burstB;
-  justify-self: end;
-  margin-top: -40px;
-  animation: burstPop 520ms var(--ease-pop) 2450ms both;
-}
-@keyframes burstPop {
-  from {
-    transform: scale(0);
-  }
+.lines :global(a) {
+  margin-bottom: 0;
 }
 .news {
   position: relative;
@@ -213,44 +150,45 @@
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1100px) {
-  .grid {
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      "mast issue"
-      "logo logo"
-      "left right"
-      "burstB burstA";
-    row-gap: var(--space-5);
+@media (max-width: 1000px) {
+  .lines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 760px) {
-  .grid {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "mast"
-      "logo"
-      "left"
-      "right"
-      "issue";
-    padding: var(--space-4) var(--space-4) var(--space-6);
+  /* The whole picture, uncropped, with the buttons under it: all seven faces stay in view. */
+  .front {
+    display: block;
+    height: auto;
+    min-height: 0;
+    max-height: none;
   }
-  .issue {
-    justify-self: start;
+  .top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-4) var(--space-4);
   }
-  .right :global(a) {
+  .mast :global(h1) {
+    font-size: clamp(30px, 11.4vw, 76px);
+  }
+  .mast :global(h1 > span > span) {
+    display: block;
+  }
+  .mast :global(h1 > span > span + span) {
     margin-left: 0;
-    text-align: left;
   }
-  .burstA {
-    position: absolute;
-    right: 8px;
-    top: 120px;
-    margin: 0;
-    transform: scale(0.62);
-    transform-origin: top right;
+  .picture {
+    min-height: 0;
+    aspect-ratio: 1672 / 941;
+    margin-bottom: 84px;
+    border-bottom: 4px solid var(--gold);
   }
-  .burstB {
-    display: none;
+  .ctas {
+    bottom: -72px;
+  }
+  .lines {
+    grid-template-columns: 1fr;
+    padding: var(--space-5) var(--space-4);
   }
 }

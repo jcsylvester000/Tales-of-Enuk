@@ -17,12 +17,14 @@ export function Postcard({
   postmark,
   day,
   night,
+  captured = false,
 }: {
   name: string;
   stamp: string;
   postmark: string;
   day: Pic;
   night?: Pic;
+  captured?: boolean; // a capture from the game, not concept art
 }) {
   const [dark, setDark] = useState(false);
   return (
@@ -61,7 +63,10 @@ export function Postcard({
         </span>
       </div>
       <figcaption className={styles.caption}>
-        <span>Storyboard concept art. The finished game will look different.</span>
+        <span>
+          {captured ? "Captured in the game, a work in progress." : "Storyboard concept art."} The finished game will
+          look different.
+        </span>
         {night && (
           <button
             type="button"

@@ -2,7 +2,7 @@
 
 import { useRef, type SyntheticEvent } from "react";
 import { CLIPS, INTROS, TRACKS, type Clip } from "@/content/footage";
-import { INTRO, INTRO_REPLAY_EVENT } from "@/lib/intro";
+import { INTRO, playFilm } from "@/lib/intro";
 import styles from "./GameFootage.module.css";
 
 /**
@@ -49,17 +49,19 @@ export function GameFootage() {
         <h2 id="intros-h" className={styles.groupH}>
           Intro videos
         </h2>
-        {INTROS.map((c) => clip(c, "intro film"))}
-        <p>
-          <button
-            type="button"
-            className={styles.replay}
-            onClick={() => window.dispatchEvent(new Event(INTRO_REPLAY_EVENT))}
-            data-testid="intro-replay"
-          >
-            Watch it full screen, like when you arrive
-          </button>
-        </p>
+        {INTROS.map((c) => (
+          <div key={c.id} className={styles.film}>
+            {clip(c, "intro film")}
+            <button
+              type="button"
+              className={styles.replay}
+              onClick={() => playFilm(c.film)}
+              data-testid={`replay-${c.film}`}
+            >
+              {c.again}
+            </button>
+          </div>
+        ))}
       </section>
       <section className={styles.clips} aria-labelledby="clips-h">
         <h2 id="clips-h" className={styles.groupH}>
@@ -73,17 +75,19 @@ export function GameFootage() {
           From the soundtrack
         </h2>
         <p className={styles.musicLede}>
-          Two tracks the game uses right now, recorded for it rather than played by your browser like the sampler tape.
+          Eight tracks the game uses right now, six of them new this Christmas. No singing, so hum along however you
+          like.
         </p>
         <ul className={styles.tracks}>
           {TRACKS.map((t, n) => (
             <li key={t.id} className={styles.track} data-testid={`track-${t.id}`}>
               <span className={styles.side} aria-hidden>
-                {n === 0 ? "A" : "B"}
+                {n + 1}
               </span>
               <div className={styles.trackBody}>
                 <span className={styles.trackTitle}>
                   {t.title} <span className={styles.len}>{t.length}</span>
+                  {t.fresh && <span className={styles.fresh}>New</span>}
                 </span>
                 <span className={styles.where}>{t.where}</span>
                 <audio controls preload="none" src={t.src} onPlay={solo} aria-label={`${t.title}, ${t.length}`} />

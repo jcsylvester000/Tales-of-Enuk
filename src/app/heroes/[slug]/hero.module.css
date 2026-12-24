@@ -430,3 +430,52 @@
   line-height: 1.45;
   color: var(--text-on-night);
 }
+/* Batch 20: two poses from the anime opening, on speed lines in the hero's colour like the film */
+.anime {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-5) 0;
+}
+.anime ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+.anime li {
+  display: grid;
+  place-items: end center;
+  height: clamp(300px, 36vw, 500px);
+  overflow: hidden;
+  border: 4px solid var(--black);
+  background: repeating-conic-gradient(
+    from 0deg at 50% 62%,
+    var(--hero) 0 5deg,
+    color-mix(in srgb, var(--hero), var(--black) 28%) 5deg 10deg
+  );
+}
+.anime li[data-pose="2"] {
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    color-mix(in srgb, var(--hero), var(--black) 72%) 0 7deg,
+    color-mix(in srgb, var(--hero), var(--black) 56%) 7deg 9deg
+  );
+}
+.anime img {
+  width: auto;
+  max-width: 96%;
+  height: 96%;
+  object-fit: contain;
+  object-position: bottom;
+}
+.anime a {
+  font-weight: 800;
+  color: var(--gold);
+}
+@media (max-width: 700px) {
+  .anime ul {
+    grid-template-columns: 1fr;
+  }
+}

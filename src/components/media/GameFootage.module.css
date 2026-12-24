@@ -145,3 +145,31 @@
   outline: 3px solid var(--glow);
   outline-offset: 2px;
 }
+/* Batch 20 */
+.film {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+.film figure {
+  width: 100%;
+}
+.fresh {
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--white);
+  background: var(--ember-deep);
+}
+@media (min-width: 900px) {
+  .tracks {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-6);
+  }
+  .track:nth-child(2) {
+    padding-top: 0;
+    border-top: 0;
+  }
+}

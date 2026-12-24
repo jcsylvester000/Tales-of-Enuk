@@ -1,5 +1,16 @@
 # Changelog
 
+## Batch 20 — Issue #02, the Christmas Edition (2026-12-25)
+
+- **Cover:** the Christmas picture, with nothing printed over it. Masthead in one line above, buttons at its foot, six cover lines on a gift-wrap band below. On phones the whole picture shows. Fairy lights along the nav bar. Issue number, edition, barcode, page titles and share card updated (`ISSUE` in `site.ts`, `cover.ts`, `og/issue02.jpg`).
+- **Idle film:** `IdleFilm.tsx` replaces the hero-page attract mode. After 10 seconds with no input on the cover or title screen the anime opening plays full screen at 25 % volume; Enter, Esc, tap or Skip ends it. Not on other pages (people are reading), not under reduced motion or Data Saver, and not twice without input in between. The arrival film is unchanged. `FILMS` and `playFilm()` in `src/lib/intro.ts`.
+- **The First Heroes** (`/heroes/first-heroes`, page 13): the four prologue heroes with backstories, Arts and idle sprites, and the Legend as a six-picture lantern show (`src/content/first-heroes.ts`, `src/components/legend/`). New stamp: By Lantern Light (17 in all).
+- **From the Game:** the anime opening and six new tracks.
+- **Frostfell:** new place, the Northern Wilds (12 destinations); "in the game, right now" captures on four travel pages; new crests; Solitude Outpost shelf on the Workbench (12 pieces); the new battle screen on the Turn Clock page. Map labels now sit under their pins.
+- **Gallery:** four new downloads (17 pieces). **Hero pages:** two anime poses each.
+- Pictures come from `scripts/issue02-assets.py` (sizes in `src/content/issue02.generated.json`); the Solitude sheets from `scripts/workbench-cut.py`.
+- Tests: new `tests/christmas.spec.ts`; the attract-mode tests are gone with it.
+
 ## Batch 19 — The Arcade, the Index, today's page and the hero quiz (2026-12-23)
 
 - **Sections reorganised.** The **Arcade** is a section of its own (`/arcade` page 35, `/arcade/smash-and-clash` 36, `/arcade/rally` 37); Side Quests keeps the quest board, vaults, Hunt and sieges (31–34). The **Monster Manual** is the fifth page of the Battle Guide (`/battle/bestiary`, page 30). The nav still has nine tabs. Old addresses (`/quests/arcade`, `/quests/rally`, `/quests/smash-and-clash`, `/bestiary`) redirect permanently (`next.config.ts`).

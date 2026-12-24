@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react"
 import { TECH_CARDS } from "@/content/battle";
 import { DESTINATIONS, destinationHref } from "@/content/destinations";
 import { ENEMIES } from "@/content/enemies";
+import { FIRST_HEROES } from "@/content/first-heroes";
 import { HEROES } from "@/content/heroes";
 import { RINGS } from "@/content/regions";
 import { BACK_PAGES, SECTIONS, SUBSCRIBE, allPages, pageFor } from "@/content/site";
@@ -39,6 +40,14 @@ function build(): Entry[] {
       words: `${h.title} ${h.role} ${h.race} ${h.elements.join(" ")}`,
     }),
   );
+  for (const h of FIRST_HEROES)
+    out.push({
+      name: h.name,
+      kind: "Hero",
+      href: `/heroes/first-heroes#${h.id}`,
+      page: pageFor("/heroes/first-heroes")!.page,
+      words: `${h.title} warden prologue legend`,
+    });
   for (const r of RINGS)
     for (const p of r.places) {
       const d = DESTINATIONS.find((x) => x.place === p.id);

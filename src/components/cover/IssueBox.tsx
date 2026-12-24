@@ -28,7 +28,7 @@ export function IssueBox() {
             ) : null,
           )}
         </svg>
-        <span>0 12026 00001 4</span>
+        <span>0 12026 00002 5</span>
       </BarcodeEgg>
     </div>
   );
